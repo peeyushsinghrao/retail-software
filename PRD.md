@@ -22,7 +22,7 @@ Confirmed by the master prompt: pilot is a multi-counter supermarket in Chittorg
 |---|---|---|---|---|
 | U-01 | Decisions and corrections in the ChatGPT conversation; V1 files | May override anything here | Owner | All priorities |
 | U-02 | Number of counters, staff, SKUs, bills/day, peak bills/hour | Capacity targets, licence tiers, sync design | Owner / store | NFR targets, D-08 |
-| U-03 | Store network: wired LAN? Wi-Fi? how often does the internet fail? | Decides whether counters can see each other offline | Owner / store | D-08 |
+| U-03 | Store network: wired LAN? Wi-Fi? how often does the internet fail? **Still open:** the Gate 5 answer was "We will setup supabase", which is a cloud choice, not the store network | Decides whether counters can see each other offline | Owner / store | D-08 |
 | U-04 | Exact models: scanners, printers (58/80 mm, interface), cash drawers, scales (protocol), pole display | Hardware drivers and test plan | Store | HW-001–008 |
 | U-05 | Barcode formats for loose/weighed goods (prefix, weight vs price embedded, check digits) | Scale workflow | Store / scale vendor | POS-005 |
 | U-06 | GST registration: regular or composition; annual turnover band; B2B share | Tax mode, e-invoicing relevance | Owner + CA | GST-001, GST-007 |
@@ -33,7 +33,7 @@ Confirmed by the master prompt: pilot is a multi-counter supermarket in Chittorg
 | U-11 | Credit (udhaar) policy: customer count, limits, lock-days, interest, who approves | Khata rules | Owner | CUS |
 | U-12 | Returns and discount policy; approval limits | Permission matrix | Owner | POS-008, POS-013 |
 | U-13 | Is loyalty required for the pilot? | Scope | Owner | LOY |
-| U-14 | Development team size/availability, budget, pilot date, Windows version of store PCs | Phase estimates | Owner | `phases.md` |
+| U-14 | Development team size/availability, budget, pilot date, Windows version of store PCs. **Partly answered (Gate 5):** owner + Claude only; no fixed pilot date; budget and Windows version unknown | Phase estimates | Owner | `phases.md` |
 | U-15 | Who supports the store (remote access, hours), data-residency preference | Support model, hosting | Owner | SUP-001 |
 | U-16 | Is a second store planned within 12 months? | Multi-store priority | Owner | INV-013 |
 

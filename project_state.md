@@ -53,6 +53,7 @@ Playwright (runtime) is available. Connector tools for Gmail, Google Drive, Supa
 23 repositories inspected at the level stated in `research.md` §4 (tags, last commit, LICENSE, README head, file list). No source code was reviewed or run. No skill or tool from them was installed. The one skill-list correction: `open-gsd/gsd-core` is the live upstream; `gsd-build/get-shit-done` is an archived redirect (verified in its README).
 
 ## 7. Decisions awaiting the owner
+- Gate 5 answers received: team = owner + Claude (scheduled as 1 engineer until measured); pilot date = none fixed; "We will setup supabase" (recorded as TRD D-15; not a store-network answer). **Still open:** U-03 store network; whether Supabase means managed cloud only or something more; budget. No Supabase project has been created.
 - Gate 3 answers: unknowns U-01–U-16 and decisions O-01–O-07 in `PRD.md` §2.1 and §9. The assumed defaults are listed there.
 - Still outstanding: the conversation export and V1 files (section 3). Gate 1 and Gate 2 results are provisional until they arrive.
 - Whether to proceed to Gate 3 (product definition) on the same basis, or first obtain the pilot-store facts (hardware models, GST registration type, languages, current software, team size).

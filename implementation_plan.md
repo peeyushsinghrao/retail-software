@@ -6,7 +6,7 @@ Status: **PROPOSED, not approved. No production code exists and none may be writ
 
 1. **Approve Phase 0 only** (`phases.md` §4 P0; 7 / 11 / 17 person-weeks, the sum of the work packages in §3). Approval of P0 is not approval of P1 or later phases; each phase gets its own approval after its predecessor's exit report.
 2. Approve or amend the defaults assumed since Gate 3: PRD §9 (O-01…O-07) and TRD decisions D-01…D-14 (all `PROPOSED`).
-3. Provide, when possible: team size and availability, pilot date (U-14); store network (U-03); device models (U-04); GST registration type (U-06). Phase 0 can start without them but its re-estimate will be less certain.
+3. Answered at Gate 5: team is owner + Claude, no fixed pilot date, Supabase for the cloud (D-15, meaning to confirm). Still needed when possible: **store network (U-03)**; device models (U-04); GST registration type (U-06); budget and Windows version of store PCs. Phase 0 can start without them but its re-estimate will be less certain.
 4. Approve starting the external lead-time items in P0: a Windows code-signing certificate, an accountant and a CA engaged for review, and pilot hardware procurement.
 
 ## 2. How work will be run
@@ -59,8 +59,9 @@ Sum L/M/H = 6.5 / 10.8 / 17.3 pw, rounded to the phase total 7 / 11 / 17 in `pha
 | R10 | Store staff do not adopt; shortcut map rejected | Medium | High | Early cashier trials in P2; adjustable map | Usability findings |
 | R11 | Key loss locks the owner out of encrypted data | Low | Severe | Recovery-key ceremony, restore drill | Drill |
 | R12 | Competitor claims turn out stronger than assumed | Medium | Medium | Hands-on trials; measured differentiation | Trial results |
-| R13 | Single-person dependency (bus factor) | High if one engineer | High | Documentation in repo; reproducible builds | |
+| R13 | Single-person dependency (bus factor); the stated team is the owner plus Claude | High | High | Documentation in repo; reproducible builds | |
 | R14 | Third-party skill/plugin supply-chain risk | Low–Medium | High | Not installed by default; pin, read, approve | |
+| R16 | Supabase dependency: cost, region/data residency, pooler limits, lock-in; hosting of the sync gateway | Medium | Medium | S-04 spike; keep Postgres-portable schema; self-host exit path; owner approves plan and region before creating a project | Spike findings, quote |
 | R15 | Pricing does not cover support and hosting | Medium | High | Unit-economics model in P8; start tracking support effort in the pilot | |
 
 ## 6. Decisions and inputs needed before each phase
@@ -74,7 +75,7 @@ Sum L/M/H = 6.5 / 10.8 / 17.3 pw, rounded to the phase total 7 / 11 / 17 in `pha
 | P4 | U-02, U-03 (counters, network); decision on hub PC |
 | P5 | U-07 (current software, export samples), U-09 (languages), U-06 (GST type), certificate, store schedule |
 | P6 | U-13 (loyalty), provider choices, pilot feedback |
-| P7 | Hosting and budget approval; D-05, D-06 settled |
+| P7 | Supabase plan, region and budget approved by the owner; D-05, D-06, D-15 settled |
 | P8 | Pricing strategy inputs (§8 of `PRD.md`, `research.md` §2 gaps) |
 
 ## 7. Cross-document consistency check

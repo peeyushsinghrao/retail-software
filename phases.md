@@ -7,7 +7,7 @@ Status: **PROPOSED, not approved.** Dependency-based roadmap built from `PRD.md`
 - Unit: **person-week (pw)** = one week of one engineer fluent in Rust, TypeScript and React. Three values per phase: **L** (things go well), **M** (likely), **H** (typical setbacks). They are my judgement from the scope in `PRD.md`/`TRD.md` (`INFERRED`); **no team velocity, no prototype and no pilot data exist yet.** The Phase 0 spikes will replace guesses with measurements, and this file must be re-estimated at the end of Phase 0.
 - Included: implementation, automated tests, documentation, review, bug fixing within the phase. AI-assisted coding is **not** assumed to reduce effort until measured.
 - Excluded: external lead times (§6), the store's calendar time for parallel running, mobile P1 beyond Phase 7, and P2 items.
-- Team size and pilot date are unknown (U-14). §3 therefore shows calendar time for several team sizes using stated factors, not a single promise.
+- Owner answers (Gate 5): team is **the owner directing plus Claude**, **no fixed pilot date** (plan by gates, not dates), cloud on Supabase (TRD D-15). The store network is still unknown (U-03). Because real throughput of this setup is unmeasured, it is scheduled as **1 engineer** until Phase 0 measures actual velocity; §3 still shows other team sizes for comparison.
 
 ## 2. Phases and dependencies
 
@@ -45,7 +45,7 @@ Calendar weeks = pw ÷ (engineers × 0.8 productive fraction × team efficiency)
 | 4 | 22 | 34 | 50 |
 | 6 | 16 | 24 | 35 |
 
-Reading: V1's 18 weeks is reachable only with about six engineers and optimistic effort, and it still excludes external lead times. With one engineer the pilot is roughly two years away. The cheapest way to move the date is cutting scope (§7), not adding people late.
+Reading: V1's 18 weeks is reachable only with about six engineers and optimistic effort, and it still excludes external lead times. With one engineer (the stated setup) the likely case is about 108 weeks (roughly two years); how much AI-assisted implementation shortens this is unmeasured, and Phase 0 should measure it. The cheapest way to move the date is cutting scope (§7), not adding people late.
 
 ## 4. Phase definitions
 
@@ -126,7 +126,7 @@ Reading: V1's 18 weeks is reachable only with about six engineers and optimistic
 ### P7 — Cloud, Web Admin and mobile
 - **Goal:** multi-tenant cloud, remote visibility and owner mobile experience.
 - **Scope:** Fastify modular monolith, PostgreSQL with RLS (S-04 spike first), identity and device auth, sync gateway, PG queue, reports read models, backups to cloud, Web Admin, Flutter owner app (Android/iOS), notifications, security hardening, tenant export/retention, webhook signing.
-- **Dependencies:** P4 protocol; D-05/D-06 decisions; hosting choice; owner approval for hosting spend.
+- **Dependencies:** P4 protocol; D-05/D-06/D-15 decisions; Supabase plan, region and spend approved by the owner (no project exists yet).
 - **Skills:** `supabase:supabase-postgres-best-practices` as general Postgres guidance (no Supabase service use without approval); `security-review`; `code-review`; `frontend-design`.
 - **Risks:** pooled-connection tenant leakage; mobile store review; hosting cost.
 - **Testing:** tenant isolation suite across API, jobs, exports, webhooks; load tests; mobile device matrix; penetration test by a third party (X).
