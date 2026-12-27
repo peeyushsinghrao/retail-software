@@ -2,7 +2,7 @@
 
 A multi-tenant, offline-first retail operating system. Pilot market: a multi-counter supermarket in Chittorgarh, Rajasthan, India.
 
-**Status:** Planning. Gate 0 (context recovery) incomplete; Gates 1–3 first pass done from the master prompt alone. No production code until the owner approves `implementation_plan.md`.
+**Status:** Planning. Gate 0 (context recovery) incomplete; Gates 1–4 first pass done from the master prompt alone. No production code until the owner approves `implementation_plan.md`.
 
 | File | Purpose |
 |---|---|
@@ -12,4 +12,6 @@ A multi-tenant, offline-first retail operating system. Pilot market: a multi-cou
 | `audit.md` | Gate 1 audit: findings, severities, open architecture decisions. |
 | `research.md` | Gate 2: source register, competitor benchmark with evidence labels, GST/compliance register, repository evaluation. |
 | `PRD.md` | Gate 3 draft: personas, workflows, prioritised requirements, pilot scope, unknowns, owner decisions. |
-| `TRD.md`, `design.md`, `phases.md`, `implementation_plan.md` | Not yet written (Gates 4–5). |
+| `TRD.md` | Gate 4 draft: decisions, domain rules, data model, posting matrix, sync, security, spikes. |
+| `design.md` | Gate 4 draft: tokens, shortcut map, platform behaviour, screen specifications. |
+| `phases.md`, `implementation_plan.md` | Not yet written (Gate 5). |

@@ -40,6 +40,8 @@ Status of every recommendation: `PROPOSED` unless stated. Nothing here is an app
 
 ## 2. Open architecture decisions
 
+Gate 4 put a proposed resolution for each of these into `TRD.md` §2 (same D-numbers, plus D-09 to D-14). They remain unapproved.
+
 | ID | Decision needed | Options | Leaning (not decided) |
 |---|---|---|---|
 | D-01 | How to keep money/tax/costing rules identical across desktop, web, mobile and server | (a) one Rust core compiled to native, WASM and mobile bindings; (b) TypeScript core everywhere except Flutter; (c) separate implementations plus shared golden vectors | (c) as a floor for sure; (a) worth a spike because it removes divergence at the source. Needs cost/complexity evidence. |

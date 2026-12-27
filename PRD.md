@@ -289,7 +289,7 @@ Pilot exit criteria (proposed): see §8.
 |---|---|---|
 | O-01 | Approve P0/P1/P2 and pilot scope above | As written |
 | O-02 | Batch/expiry depth for pilot: capture + FEFO + expired-sale block, or lighter | Capture + FEFO + block |
-| O-03 | Offline guarantee between counters in one store: (a) full shared view over LAN; (b) each counter independent, reconcile on reconnect | Cannot choose until U-03 answered; design (a) if wired LAN exists |
+| O-03 | Offline guarantee between counters in one store: (a) full shared view over LAN; (b) each counter independent, reconcile on reconnect | Cannot choose until U-03 answered; design (a) if wired LAN exists. **Gate 4 applied this default:** store hub with island-mode fallback (`TRD.md` D-08, §7.7) |
 | O-04 | Costing policy (A04, D-03) | Actual batch cost for batch items; accountant to confirm |
 | O-05 | Pilot includes loyalty? | No (P1) |
 | O-06 | Return without invoice in pilot? | No (P1) |
