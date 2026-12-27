@@ -1,6 +1,9 @@
 [workspace]
 resolver = "2"
 members = ["crates/kosh-core", "crates/kosh-hw", "crates/kosh-store"]
+# apps/counter/src-tauri is NOT a member: Tauri needs GTK/WebKit on Linux, which this
+# environment does not have. It is built and type-checked by the Windows CI job instead.
+exclude = ["apps/counter/src-tauri"]
 
 [workspace.package]
 edition = "2021"
