@@ -135,3 +135,40 @@ Playwright (runtime) is available. Connector tools for Gmail, Google Drive, Supa
 | M6 Gateway, Supabase | Not started | |
 | M4/M7/M8 Back office, owner apps, P1 | Not started | |
 | M9 Quality and final ledger | Not started | |
+
+
+### M6 — cloud gateway and Supabase (2026-12-27)
+
+Built: `services/gateway` (Fastify + Zod + node-postgres), PostgreSQL schema with forced RLS,
+append-only event log, server-side re-pricing of every sale through the kosh-core WASM engine,
+quarantine, variance cases, read-model pull by `server_version`.
+
+**Verified here** (commands run, output read):
+- 13 integration tests against local PostgreSQL 16, all passing: replay x100 -> one event;
+  out-of-order gap refused with the missing sequence named; tampered total quarantined with
+  its reason and never stored; cross-tenant read returns nothing and cross-tenant write is
+  refused by RLS; no tenant set -> no rows (fails closed); pooled-connection tenant leak;
+  append-only event log; revoked device's events held, not dropped; unknown device refused;
+  malformed batch rejected with a reason.
+- Mutation testing on the gateway: 4 deliberate defects introduced. 3 were caught
+  immediately. **1 was not**: disabling the transaction-scoped tenant setting still passed,
+  because the leak test exercised raw queries rather than `withTenant`. The test was rewritten
+  to use the real path, now fails on that mutation and passes on the fix. Recorded because the
+  original test gave false assurance.
+- Two bugs found by these tests and fixed: the stock upsert had an inverted sign, so a sale
+  *increased* stock; and `SUM` over `bigint` returned money as strings.
+
+**Done on the hosted project:** Supabase project `koshos-pilot` created, Mumbai
+(`ap-south-1`), free tier, ref `nltgouzpnrochlffpalw`. Schema applied; all nine tables report
+RLS enabled; security advisors clean after pinning `search_path` on `current_tenant()` and
+`refuse_mutation()` (the advisor flagged this, and `current_tenant()` is what every isolation
+policy calls).
+
+**Not done, and required before any real data:**
+- Device authentication. Requests carry tenant and device *headers*, which identify but do not
+  authenticate. Certificate or signed-token auth is specified and not implemented. The gateway
+  must not face the public internet until it is.
+- The `kosh_app` NOBYPASSRLS role has not been created on the hosted project; Supabase's own
+  roles bypass RLS.
+- The isolation guarantees were verified against local PostgreSQL, not against the hosted
+  project.

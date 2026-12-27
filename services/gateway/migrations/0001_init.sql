@@ -136,8 +136,12 @@ CREATE TABLE audit_log (
 
 -- Read the tenant for this transaction. Returns NULL when unset, so every policy below
 -- fails closed: no context means no rows, never all rows.
+-- search_path is pinned: this function is what every isolation policy calls, and with a
+-- mutable search_path a role that can prepend a schema could change what it resolves to.
 CREATE OR REPLACE FUNCTION current_tenant() RETURNS uuid
-LANGUAGE sql STABLE AS $$
+LANGUAGE sql STABLE
+SET search_path = pg_catalog, public
+AS $$
   SELECT nullif(current_setting('app.tenant_id', true), '')::uuid
 $$;
 
@@ -162,7 +166,9 @@ CREATE POLICY tenant_self ON tenant USING (id = current_tenant()) WITH CHECK (id
 
 -- Events are a record of what happened. They are never edited or deleted.
 CREATE OR REPLACE FUNCTION refuse_mutation() RETURNS trigger
-LANGUAGE plpgsql AS $$
+LANGUAGE plpgsql
+SET search_path = pg_catalog, public
+AS $$
 BEGIN
   RAISE EXCEPTION '% is append-only', TG_TABLE_NAME;
 END $$;

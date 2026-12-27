@@ -50,3 +50,24 @@ lose what it recorded.
 them; it does not authenticate them. Certificate or signed-token authentication is specified
 in the TRD and is **not implemented** — the gateway must not face the public internet until
 it is.
+
+## The hosted project
+
+A Supabase project exists for the pilot:
+
+| | |
+|---|---|
+| Name | `koshos-pilot` |
+| Region | `ap-south-1` (Mumbai), as approved |
+| Plan | Free tier |
+| Project ref | `nltgouzpnrochlffpalw` |
+| Schema | `0001_init.sql` and the `search_path` fix applied; all nine tables report RLS enabled |
+| Security advisors | none outstanding |
+
+No keys, passwords or connection strings are in this repository, and none should be added.
+The gateway reads `DATABASE_URL` from the environment.
+
+**Not yet done on the hosted project:** the `kosh_app` role from `0002_roles.sql` has not been
+created there, so nothing connects to it yet. Supabase's own roles bypass RLS, so the gateway
+must use a `NOBYPASSRLS` role before it carries real data. Tests above run against local
+PostgreSQL, which is where the isolation guarantees were actually verified.
