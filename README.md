@@ -2,7 +2,7 @@
 
 A multi-tenant, offline-first retail operating system. Pilot market: a multi-counter supermarket in Chittorgarh, Rajasthan, India.
 
-**Status:** Planning. Gate 0 (context recovery) incomplete; Gates 1–5 first pass done from the master prompt alone. No production code until the owner approves `implementation_plan.md`.
+**Status:** Build started 2026-12-27 after owner approval (pilot + P1 scope). Phase 0 spikes done; milestones M1+ in progress, logged in `project_state.md` §12 onward. Gate 0 (context recovery) still incomplete: no ChatGPT transcript or V1 files were ever supplied.
 
 | File | Purpose |
 |---|---|

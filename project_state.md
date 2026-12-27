@@ -88,9 +88,9 @@ Playwright (runtime) is available. Connector tools for Gmail, Google Drive, Supa
 | 0 Context | Done | Existing docs read; same gaps as before (no V1 files, no transcript) |
 | 1 Inventory | **Done**: 64 repositories (42 supplied, 17 owner-added, 5 found by GitHub search), all exist | `research.md` B1; `tools/reference_repos.txt`; clones in `reference-repos/` (git-ignored) |
 | 2 Licence audit | **Done for top-level licences** (read from files; 10 that GitHub could not classify read by hand) | `research.md` B1. Not done: transitive dependencies of selected libraries, OCR model licences, per-module OCA licences |
-| 3 Source inspection | **Partial**: 9 repos at L3 (implementation files read), the rest L1/L2 | `research.md` B2 with file paths and commits |
+| 3 Source inspection | **Partial**: 8 repos at L3 (implementation files read; an earlier line said 9, corrected), the rest L1/L2 | `research.md` B2 with file paths and commits |
 | 4 Subsystem comparison | Done on the inspected evidence | `research.md` B2, `integration_manifest.md` |
-| 5 Foundation selection | **Proposed: option D** (KoshOS edge + Odoo Community back office), 82/100 vs B 76, C 68, A 67 | `TRD.md` §18; needs spike F-1 and owner decisions |
+| 5 Foundation selection | **Undecided after F-1.** The earlier 82/100 is withdrawn; recalculated D 68.2, B 65.2, C 61.4, A 52.6 (judgement, inside error) | `TRD.md` §18; spike F-2 approved (see §12) |
 | 6 Integration strategy | Proposed manifest, nothing copied | `integration_manifest.md`; `THIRD_PARTY_NOTICES.md` and `sbom.cdx.json` reflect only what is in the repo today |
 | 7–12 | Not started | Depend on the foundation decision |
 
@@ -99,7 +99,7 @@ Playwright (runtime) is available. Connector tools for Gmail, Google Drive, Supa
 **Skill discovery (re-run for this phase):** none of gravitas*, ui-ux-pro-max, design-system, ux-design, tailwind-design-system, framer-motion, qa, playwright skill, gsd-*, reverse-engineer-anything, security-audit, architecture-decision, create-architecture, qa-plan, regression-suite, perf-profile, generative_ui, run-workflow, gdrive, grill-me, teamwork is installed. Skills used in this mission: none (GitHub search via `gh api`, git, Python scripts).
 
 **Decisions awaiting the owner (this mission):**
-1. Foundation: approve option D and spike F-1, or choose B (fastest pilot on stock Odoo) or C (current custom plan).
+1. (Answered) Foundation: native counter and ledger first; spike F-2 early; per-domain Odoo-or-native decided by F-2.
 2. Licensing model: B for KoshOS's own components, D-hybrid if Odoo is adopted (lawyer to confirm).
 3. If D: retire or keep Supabase (D-15); accept session-level books in Odoo or require per-sale moves; host Odoo where.
 4. Permission to run third-party code in isolation (F-1, upstream tests).
@@ -116,3 +116,9 @@ Playwright (runtime) is available. Connector tools for Gmail, Google Drive, Supa
 | Recommendation | Not to decide yet; keep native counter work (Phases 0–2 unaffected); run narrow spike **F-2** before Phase 3 (needs owner approval) |
 | Cleaned up | Odoo server process and the PostgreSQL cluster started for the spike were stopped; the browser profile was removed; `reference-repos/` and the Odoo checkout remain git-ignored/outside the repo |
 | Honest gaps | Not executed: ERPNext; Odoo's own test suite; e-invoice/e-way bill; GSTR; two real offline browser counters; POS expiry blocking; upgrades; multi-company; accountant review of any accounting result; real wkhtmltopdf (placeholder used) |
+
+## 12. Owner approvals for the build run (2026-12-27)
+- Approved: production code on `claude/inspiring-goldberg-2t2sjs` for **pilot (P0) plus P1 scope**; reuse of permissively licensed repository code where licences allow ("fork or take only what is needed": GPL/AGPL code is still never copied into proprietary components).
+- Foundation: "do whatever is best" for custom + F-2 + Odoo, so: native counter, ledger and rules engine first; F-2 run early; each back-office domain gets exactly one implementation (Odoo or native) chosen by F-2.
+- Cloud: create a Supabase project, **free tier, Mumbai region**; stop and ask if Mumbai is unavailable. Development and tests use local PostgreSQL.
+- Plan of record: `/root/.claude/plans/` run plan (milestones M0–M9); progress is logged below as each milestone finishes.

@@ -39,3 +39,6 @@ ERPNext, POS Awesome, india-compliance (GPL); KLiK PoS, Metabase core, OCA modul
 
 ## Rules for any future copy
 1. Licence decision recorded here **before** any copy. 2. Copied code keeps its header, licence and NOTICE, plus a modification note and the upstream commit. 3. One canonical implementation per business rule. 4. GPL/AGPL code never enters proprietary KoshOS components. 5. `THIRD_PARTY_NOTICES.md` and `sbom.cdx.json` are regenerated in the same commit.
+
+## Spikes
+`spikes/f1/` holds KoshOS-authored scripts that drive an externally installed Odoo 19.0 (LGPL-3) for evaluation only. It contains no Odoo source; Odoo itself is not distributed with KoshOS.
