@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KoshOS mock-up: Owner dashboard (SCR-04)</title><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="app.css">
+<script>const t=new URLSearchParams(location.search).get('theme');if(t)document.documentElement.dataset.theme=t;</script></head><body class="w1440"><header class="strip"><div class="who"><b>Sample Mart</b><span>Owner view</span><span>Updated 2 min ago</span></div><div class="chips"><span class="chip ok">All counters synced</span></div></header>
+<main class="dash"><section class="ledger"><h1>Today's books</h1>
+<table class="cart"><tbody>
+<tr><td>Sales before GST</td><td class="num amt">₹ 39,000.00</td><td><span class="chip ok">Verified</span></td></tr>
+<tr><td>Returns and cancelled bills</td><td class="num">-₹ 1,700.00</td><td><span class="chip ok">Verified</span></td></tr>
+<tr class="rule"><td>Net sales before GST</td><td class="num amt">₹ 37,300.00</td><td></td></tr>
+<tr><td>Cost of goods sold (batch cost at time of sale)</td><td class="num">-₹ 30,000.00</td><td><span class="chip ok">Verified</span></td></tr>
+<tr class="rule"><td>Gross profit</td><td class="num amt">₹ 7,300.00</td><td><span class="chip ok">Verified</span></td></tr>
+<tr><td>Estimated operating profit</td><td class="num">₹ 4,100.00</td><td><span class="chip info">Estimate</span></td></tr>
+<tr class="memo"><td>GST collected today (owed to the government, not income)</td><td class="num">₹ 1,865.00</td><td><span class="chip ok">Verified</span></td></tr></tbody></table>
+<p class="hint">Sales are not profit. Estimates use last month's average running costs and are shown separately.</p></section>
+<section class="attn"><h2>Needs attention</h2><ol class="rank">
+<li><span class="chip bad">Stock</span><div><b>Sunflower Oil 1 L is at -1</b>Two sales after the last count. Count the shelf and the store room.</div><button class="ghost sm">Investigate</button></li>
+<li><span class="chip bad">Cash</span><div><b>Yesterday's drawer was short by ₹ 40.00</b>Reason is not recorded yet.</div><button class="ghost sm">Add reason</button></li>
+<li><span class="chip warn">Expiry</span><div><b>₹ 18,600.00 of stock expires in 14 days</b>26 batches. Biscuits 800 g is the largest.</div><button class="ghost sm">View batches</button></li>
+<li><span class="chip warn">Money owed</span><div><b>Customers owe ₹ 74,200.00; you owe suppliers ₹ 1,18,900.00</b>4 customers are past their lock days.</div><button class="ghost sm">View dues</button></li></ol></section>
+<section class="chart"><h2>Sales by hour, today and a typical Saturday</h2>
+<p class="legend"><span><i></i>Today</span><span><i class="d"></i>Usual Saturday</span></p>
+<svg viewBox="0 0 560 150" role="img" aria-label="Line chart of sales by hour. Peak at 5 pm."><line x1="20" y1="130" x2="540" y2="130" stroke="var(--border)"/>
+<polyline points="20,115 67,105 115,85 162,60 209,75 256,90 304,70 351,40 398,20 445,50 493,80 540,100" fill="none" stroke="var(--brand)" stroke-width="2.5"/>
+<polyline points="20,125 67,120 115,100 162,75 209,90 256,105 304,85 351,55 398,35 445,65 493,95 540,115" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 4"/>
+</svg>
+<button class="ghost sm">Show as table</button></section></main></body></html>

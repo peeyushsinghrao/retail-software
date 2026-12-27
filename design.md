@@ -12,7 +12,7 @@ Visual motifs (original): ruled-ledger alignment (right-aligned tabular numbers,
 
 ## 2. Design tokens
 
-Single source: `design-tokens.json` generating Tailwind v4 theme variables for web/desktop and a Dart theme for mobile (generator to be confirmed in S-01; Tailwind's current CSS-first theme syntax must be checked against its docs at implementation).
+Single source: `design/design-tokens.json`, built by `tools/build_tokens.py` into CSS variables, **which fails if any of 52 contrast checks (26 pairs × 2 themes, including status tints) drop below their minimum** (all pass as of WP0.7). Planned: also generating Tailwind v4 theme variables for web/desktop and a Dart theme for mobile (generator to be confirmed in S-01; Tailwind's current CSS-first theme syntax must be checked against its docs at implementation).
 
 ### 2.1 Colour (all ratios computed; "on bg/surface/surface-2" columns)
 Light: bg `#F8F7F4`, surface `#FFFFFF`, surface-2 `#EFEDE7`, border `#DAD6CE`.
@@ -32,7 +32,8 @@ Dark: bg `#0D1117`, surface `#161B22`, surface-2 `#1F2630`, border `#30363D`.
 Rules: saffron text `#B45309` is **not allowed on surface-2** (4.29:1); use warning-text there. White on brand `#0F766E` is 5.47:1 (primary buttons); dark `#1A1100` on saffron fill `#F59E0B` is 8.70:1 (accent buttons). V1's `#D97706` is rejected for text (2.97:1 on light; white on it 3.19:1). Colour is never the only signal: statuses pair colour with an icon and a word. Focus ring: 2 px brand colour (5.11:1 light, 10.17:1 dark) with 2 px offset. Windows forced-colours/high-contrast mode must be tested (WebView2 support to be verified in S-02).
 
 ### 2.2 Typography
-- **UI face:** V1 chose Plus Jakarta Sans; its Devanagari coverage is unverified. Proposal: a family with both Latin and Devanagari under an open licence, bundled with the app (no CDN, the product is offline-first). Candidate: Noto Sans + Noto Sans Devanagari; final pick after a rendering test of ₹, Devanagari digits, and 11 px–48 px sizes (S-05 receipts, UI test on pilot PC).
+- **Decision (WP0.7, verified 2026-12-27 with fontTools on the Fontsource 400-weight files):** Plus Jakarta Sans has ₹ but **no Devanagari**; JetBrains Mono has **no ₹ glyph** and no tabular-figure feature; Noto Sans covers Latin, Devanagari and ₹ and has `tnum`. KoshOS uses **one family, Noto Sans (Latin + Devanagari subsets), with tabular figures for all amounts**; JetBrains Mono and Plus Jakarta Sans are dropped. Fonts are bundled (OFL licence in `design/mockups/fonts/`). Rendering of Devanagari and ₹ was checked in Chromium screenshots; Windows WebView2 rendering is still unverified (S-02).
+- **Superseded note:** V1 chose Plus Jakarta Sans; its Devanagari coverage was unverified. Proposal: a family with both Latin and Devanagari under an open licence, bundled with the app (no CDN, the product is offline-first). Candidate: Noto Sans + Noto Sans Devanagari; final pick after a rendering test of ₹, Devanagari digits, and 11 px–48 px sizes (S-05 receipts, UI test on pilot PC).
 - **Numerals:** tabular figures everywhere money appears. JetBrains Mono (V1) is kept as a candidate for POS totals and ledger columns only if it tests well beside the UI face; otherwise use the UI face with `tabular-nums`.
 - Scale (px): Cashier cart 20, cart total 48 (bold), tender amounts 32; Backoffice body 14, table 13, headings 16/20/28; Mobile body 16, minimum 12 for tertiary text. Line height 1.4 body, 1.1 numerals.
 - Amounts: `₹` prefix, lakh/crore grouping (`₹1,23,456.00`), negative in parentheses plus a sign in text exports. Locale-aware (English now, Hindi-ready).

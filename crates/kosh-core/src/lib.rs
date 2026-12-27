@@ -382,3 +382,44 @@ mod tests {
         }
     }
 }
+
+/// Indian digit grouping: `123456789` paise -> `"12,34,567.89"`. Negative amounts get a leading `-`.
+/// Currency symbol handling is the caller's job (thermal code pages often lack the rupee sign).
+pub fn format_inr(paise: i64) -> String {
+    let neg = paise < 0;
+    let a = paise.unsigned_abs();
+    let (rupees, p) = (a / 100, a % 100);
+    let s = rupees.to_string();
+    let grouped = if s.len() <= 3 {
+        s
+    } else {
+        let (head, tail) = s.split_at(s.len() - 3);
+        let mut parts: Vec<String> = Vec::new();
+        let hb = head.as_bytes();
+        let mut i = hb.len();
+        while i > 0 {
+            let start = i.saturating_sub(2);
+            parts.push(head[start..i].to_string());
+            i = start;
+        }
+        parts.reverse();
+        format!("{},{}", parts.join(","), tail)
+    };
+    format!("{}{grouped}.{p:02}", if neg { "-" } else { "" })
+}
+
+#[cfg(test)]
+mod fmt_tests {
+    use super::format_inr;
+    #[test]
+    fn indian_grouping() {
+        assert_eq!(format_inr(0), "0.00");
+        assert_eq!(format_inr(5), "0.05");
+        assert_eq!(format_inr(99_999), "999.99");
+        assert_eq!(format_inr(100_000), "1,000.00");
+        assert_eq!(format_inr(12_345_678), "1,23,456.78");
+        assert_eq!(format_inr(12_345_678_900), "12,34,56,789.00");
+        assert_eq!(format_inr(-100_050), "-1,000.50");
+        assert!(format_inr(i64::MIN).contains(','));
+    }
+}

@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/kosh-core"]
+members = ["crates/kosh-core", "crates/kosh-hw"]
 
 [workspace.package]
 edition = "2021"

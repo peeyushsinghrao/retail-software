@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KoshOS mock-up: Return (SCR-09)</title><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="app.css">
+<script>const t=new URLSearchParams(location.search).get('theme');if(t)document.documentElement.dataset.theme=t;</script></head><body class="w1366"><header class="strip"><div class="who"><b>Sample Mart</b><span>Counter 1</span><span>Cashier: Ramesh</span><span>Shift open 3 h 12 min</span></div>
+<div class="chips"><span class="chip ok">Online, synced</span><span class="chip ok">Printer ready</span><span class="chip ok">Scale 0.000 kg stable</span></div></header><main class="wide"><h1>Return or exchange</h1><p class="sub">Find the bill, choose what is coming back, then choose how to refund.</p>
+<ol class="steps"><li class="done">Find bill</li><li class="cur">Choose items</li><li>Refund</li><li>Confirm</li></ol>
+<div class="card-less"><p class="meta"><b>Bill C1-2627-000118</b> on 27 Dec 2026, 11:42, paid by cash</p>
+<table class="cart"><thead><tr><th></th><th>Item</th><th class="num">Sold</th><th class="num">Returned before</th><th class="num">Return now</th><th class="num">Refund</th></tr></thead><tbody>
+<tr class="sel"><td><input type="checkbox" checked aria-label="Select"></td><td><div class="nm">Sunflower Oil 1 L</div><div class="hi">Batch B2409, price ₹ 148.00, tax as billed</div></td><td class="num">2</td><td class="num">0</td><td class="num">1</td><td class="num amt">₹ 145.00</td></tr>
+<tr><td><input type="checkbox" aria-label="Select"></td><td><div class="nm">Biscuits 800 g</div><div class="hi">Batch B2412</div></td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">₹ 0.00</td></tr></tbody></table>
+<div class="note info"><b>What will happen:</b> stock goes back to batch B2409, the tax on this item is reversed at the rate on the original bill, and a credit note is printed. No manager approval is needed under ₹ 500.00.</div>
+<div class="actions"><button class="ghost"><kbd>Esc</kbd> Back</button><button class="pay narrow"><kbd>Enter</kbd> Continue to refund</button></div></div></main></body></html>

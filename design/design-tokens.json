@@ -1,0 +1,33 @@
+{
+  "_note": "Source of truth for colour tokens (design.md section 2). Contrast is enforced by tools/build_tokens.py.",
+  "light": {
+    "bg": "#F8F7F4", "surface": "#FFFFFF", "surface2": "#EFEDE7", "border": "#DAD6CE",
+    "text": "#161A22", "muted": "#4A5565",
+    "brand": "#0F766E", "brand-ink": "#FFFFFF", "brand-tint": "#E3F3F1",
+    "accent": "#F59E0B", "accent-ink": "#1A1100", "accent-text": "#B45309",
+    "danger": "#B42318", "danger-tint": "#FDECEA",
+    "success": "#17703A", "success-tint": "#E7F4EC",
+    "warning": "#8A4B08", "warning-tint": "#FEF3DC",
+    "info": "#1D4ED8", "info-tint": "#E8EEFD"
+  },
+  "dark": {
+    "bg": "#0D1117", "surface": "#161B22", "surface2": "#1F2630", "border": "#30363D",
+    "text": "#E6EDF3", "muted": "#9AA7B4",
+    "brand": "#2DD4BF", "brand-ink": "#0D1117", "brand-tint": "#12312E",
+    "accent": "#F59E0B", "accent-ink": "#1A1100", "accent-text": "#F59E0B",
+    "danger": "#FF8A80", "danger-tint": "#3A1F20",
+    "success": "#4ADE80", "success-tint": "#14301F",
+    "warning": "#FBBF24", "warning-tint": "#3A2E10",
+    "info": "#7DB4FF", "info-tint": "#16263F"
+  },
+  "checks": [
+    ["text", "bg", 7], ["text", "surface", 7], ["text", "surface2", 7],
+    ["muted", "bg", 4.5], ["muted", "surface", 4.5], ["muted", "surface2", 4.5],
+    ["brand", "bg", 4.5], ["brand", "surface", 4.5], ["brand-ink", "brand", 4.5],
+    ["accent-ink", "accent", 4.5], ["accent-text", "bg", 4.5], ["accent-text", "surface", 4.5],
+    ["danger", "bg", 4.5], ["danger", "surface", 4.5], ["success", "bg", 4.5], ["success", "surface", 4.5],
+    ["warning", "bg", 4.5], ["warning", "surface", 4.5], ["info", "bg", 4.5], ["info", "surface", 4.5],
+    ["brand", "brand-tint", 4.5], ["danger", "danger-tint", 4.5], ["success", "success-tint", 4.5],
+    ["warning", "warning-tint", 4.5], ["info", "info-tint", 4.5], ["text", "brand-tint", 7]
+  ]
+}

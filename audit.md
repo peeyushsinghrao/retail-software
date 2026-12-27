@@ -36,6 +36,7 @@ Status of every recommendation: `PROPOSED` unless stated. Nothing here is an app
 | A25 | S3 | AI insights | The prompt wants explainable AI insights with evidence. Early versions should be deterministic rules; model-generated text must cite computed metrics. | Prompt 6.11 | P2; start with rule-based alerts. |
 | A26 | S3 | Evidence provenance | The old REA evidence IDs and sizes are given but the data is not. | Prompt 3.1 | Treated as unverified. |
 | A27 | S3 | Skills | V1 `AGENTS.md` reportedly named skills at paths on the previous PC. None exist here (`project_state.md` §5). | Verified by search | Recorded; no work depends on them. |
+| A29 | S2 | Partial returns and tax rounding | Found while computing the review pack: returning two units of one line separately reverses taxable value 276.20 against 276.19 billed (1 paisa), because each return is rounded on its own. | Computed with the oracle, WP0.8 | Ask the CA (review pack question C5): proportional reversal from the original line vs recompute; then add golden vectors |
 | A28 | S3 | Environment | The target is a Windows desktop product but development tooling here is Linux. | Verified | Windows build, installer, hardware and printer tests are external validation items. Set up a Windows CI or the owner's PC early. |
 
 ## 2. Open architecture decisions

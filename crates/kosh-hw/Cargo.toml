@@ -1,0 +1,9 @@
+[package]
+name = "kosh-hw"
+version = "0.0.1"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "KoshOS hardware spike (WP0.5): ESC/POS encode + virtual-printer decode, scale stream parser, weight barcodes. No real device has been tested."
+
+[dependencies]

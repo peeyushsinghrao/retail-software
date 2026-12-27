@@ -18,6 +18,8 @@ jobs:
         run: python3 -I tools/gen_vectors.py && git diff --exit-code vectors
       - run: cargo build -p kosh-core --release --target wasm32-unknown-unknown
       - run: node tools/wasm_check.mjs
+      - name: Design-token contrast checks
+        run: python3 -I tools/build_tokens.py
   windows:
     runs-on: windows-latest
     steps:
