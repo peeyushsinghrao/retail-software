@@ -94,7 +94,7 @@ Playwright (runtime) is available. Connector tools for Gmail, Google Drive, Supa
 | 6 Integration strategy | Proposed manifest, nothing copied | `integration_manifest.md`; `THIRD_PARTY_NOTICES.md` and `sbom.cdx.json` reflect only what is in the repo today |
 | 7–12 | Not started | Depend on the foundation decision |
 
-**Tests:** no upstream test suite was run. Running one (escpos-rs) was blocked by the session's safety policy for third-party code; F-1 (Odoo) also needs owner approval to execute.
+**Tests:** one approved run: escpos-rs `cargo test` (default features) failed to compile because its examples need non-default features; library tests not reached. Any further run (e.g. `--all-features`) and F-1 (Odoo) need separate owner approval.
 
 **Skill discovery (re-run for this phase):** none of gravitas*, ui-ux-pro-max, design-system, ux-design, tailwind-design-system, framer-motion, qa, playwright skill, gsd-*, reverse-engineer-anything, security-audit, architecture-decision, create-architecture, qa-plan, regression-suite, perf-profile, generative_ui, run-workflow, gdrive, grill-me, teamwork is installed. Skills used in this mission: none (GitHub search via `gh api`, git, Python scripts).
 

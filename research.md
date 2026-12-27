@@ -226,6 +226,8 @@ Scope: the owner's 42 repositories, 17 additional ones the owner named, and 5 fo
 **myBillBook scrape.** Python client for myBillBook's private web API using the user's own login headers (`auth.py`, `scraper.py`: `get_all_items`, `get_items_stats`); exports one account's inventory. Not proprietary source; no licence; nothing reused.
 
 ## B3. What this investigation did not do
-- No upstream tests or builds were run (blocked); no Odoo or ERPNext instance was started.
+- One upstream test run was made with the owner's explicit approval (one exact command): `cargo test` in escpos-rs @ `46a82c3`. **Result: did not compile.** With default features, its examples fail (`cannot find ui in escpos`, missing `rusb`/`UsbDriver`, missing `draw_line`/`bit_image`), because they need non-default features (`ui`, `usb`, `graphics`). Library tests were therefore not reached. A run with `--all-features` (or per-feature) needs separate approval. Finding for adoption: the crate's examples are not feature-gated, so CI would need explicit feature sets.
+- No other upstream tests or builds were run; no Odoo or ERPNext instance was started.
+- Toolchain note: Go 1.27.5 is installed in this environment (relevant for Open Incentives' Go tests).
 - Model licences for Docling/PaddleOCR, transitive dependency licences of selected libraries, and per-module OCA licences are unchecked.
 - Most L1/L2 repositories were not read at implementation level.
