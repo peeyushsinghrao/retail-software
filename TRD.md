@@ -349,3 +349,56 @@ Written after a mechanical check that found 30 of 98 P0 requirements with no exp
 | NFR-009 no gamification in checkout | n/a | §5 | Covered |
 
 Four gaps remain (INV-011 detail, PUR-011, ONB-002, NFR-004); three need owner answers (U-02, U-07).
+
+## 18. Foundation selection (Stage 5) — PROPOSED, needs owner decision
+
+Evidence: `research.md` Part B (code paths and commits). Scores are 1–5 judgements from that evidence, multiplied by weight/5. They are `INFERRED`, not measured; the ranking is sensitive to the financial-invariant and maintenance scores.
+
+| Criterion (weight) | A ERPNext | B Odoo Community | C Custom KoshOS | D Hybrid: KoshOS edge + Odoo back office |
+|---|---|---|---|---|
+| Functional coverage (15) | 5 → 15 | 5 → 15 | 1 → 3 | 4 → 12 |
+| Reusable code (15) | 4 → 12 (only under GPL) | 4 → 12 | 3 → 9 (permissive libs + MIT designs) | 4 → 12 |
+| Indian retail (15) | 5 → 15 (india-compliance, GPL) | 5 → 15 (l10n_in, EDI, e-way bill, POS in core, LGPL) | 3 → 9 (we build GST; references exist) | 5 → 15 |
+| Financial maturity vs owner invariants (15) | 3 → 9 (mature; floats, 0.5 allowance, deletes/recreates later GL on repost) | 3 → 9 (mature, hash-secured books; floats; POS posts per session) | 4 → 12 (fits invariants by design; unproven) | 4 → 12 (edge keeps per-sale immutable events; books in Odoo) |
+| Offline and multi-counter (10) | 1 → 2 (POS online-only) | 3 → 6 (browser IndexedDB, uuid idempotency) | 5 → 10 | 5 → 10 |
+| Hardware (10) | 2 → 4 | 3 → 6 (iot_drivers) | 4 → 8 (Tauri plugin, escpos-rs, serialport-rs) | 4 → 8 |
+| UX/customisation (5) | 2 → 2 | 2 → 2 | 5 → 5 | 3 → 3 (back office stays Odoo UI) |
+| Cross-platform (5) | 2 → 2 | 3 → 3 | 5 → 5 | 4 → 4 |
+| Licensing flexibility (5) | 2 → 2 (GPL) | 4 → 4 (LGPL core) | 5 → 5 | 4 → 4 |
+| Long-term maintenance (5) | 4 → 4 | 4 → 4 | 2 → 2 (owner + Claude own everything) | 2 → 2 (two systems; yearly Odoo upgrades) |
+| **Total (100)** | **67** | **76** | **68** | **82** |
+
+**Recommendation (PROPOSED): option D**, conditional on spike **F-1** passing. KoshOS keeps what only it does well: the offline Windows counter (Tauri/Rust, `kosh-core`, hardware), the owner experience and the design. **Odoo Community becomes the system of record** for catalogue, prices, tax rates, suppliers, customers, purchasing, stock ledger, accounting, GST returns, e-invoice and e-way bill. This removes most of the back-office build (accounting, procurement, GST reporting) that dominates P3 and P6.
+
+**Why not B alone:** fastest to a working store, but the counter would be a browser POS (IndexedDB offline, browser printing via IoT drivers), the brand and UX would be Odoo's, and per-sale atomic postings would not exist. Keep it as the fallback if the hybrid integration fails F-1. **Why not A:** GPL across the whole product, server-dependent POS, and the history-rewriting repost model. **Why not C:** best fit to the invariants but the most reinvention for a two-person team; keep as fallback if Odoo integration or licence review fails.
+
+### 18.1 Domain ownership under D (one canonical implementation per domain)
+| Domain | Owner | Note |
+|---|---|---|
+| Sale capture, offline, shifts, cash drawer, receipts, hardware | KoshOS edge | Immutable local events; `kosh-core` arithmetic |
+| Catalogue, prices, units, barcodes, tax rates, customers, suppliers | Odoo | Read-only cache on the counter |
+| Stock ledger and valuation | Odoo | Edge keeps a projected balance; variance cases raised by the gateway (TRD §7.6) |
+| Accounting, GST, returns filing data, e-invoice, e-way bill | Odoo (`account`, `l10n_in*`) | Journals secured with hash (`restrict_mode_hash_table`) |
+| Purchasing, GRN, matching | Odoo `purchase`, `stock` (+ OCA only after per-module AGPL review) | |
+| Loyalty and promotions | Odoo `loyalty`/`pos_loyalty`, extended if needed | LoyaltyOS/OfferKit become references only, to avoid two point ledgers |
+| Owner dashboard, alerts, approvals | KoshOS (browser first, Flutter later) | Reads via gateway; PowerSync for device sync if kept |
+
+### 18.2 Conflicts the owner must resolve before adopting D
+1. **Supabase (D-15)** becomes redundant: Odoo brings its own PostgreSQL, users and API. Keep Supabase only if the gateway needs its own store.
+2. **Per-sale journals:** Odoo POS posts accounting per session. Either accept that (the sale is still recorded immediately as a `pos.order` with payments and stock moves, books are created at session close) or ingest each sale as its own posted move. This changes PRD FIN-002's wording.
+3. **Two tax engines:** the counter computes tax offline with `kosh-core`; Odoo recomputes on ingest. F-1 must prove identical results on the golden vectors, or the gateway must post the counter's figures as-is.
+4. **Floats in Odoo:** amounts are rounded floats in Python and numeric in Postgres. Integer paise remain guaranteed on the counter and in the event log, not inside Odoo.
+5. **Hosting and operations:** Odoo needs a server (cloud or store PC), backups and a yearly version upgrade.
+
+### 18.3 Spike F-1 (needs owner approval: it runs third-party code)
+Isolated Odoo 20 Community with `l10n_in` and `l10n_in_pos`: create an Indian company, ingest 1,000 counter sales through the API with replayed duplicates, compare tax with `vectors/`, close a session, check GST reports and hash-secured journals, measure the effort to keep Odoo's UI acceptable for the accountant. Exit: no duplicates, tax identical or explained, accountant can work in it. If F-1 fails → option C (or B for a quick pilot).
+
+### 18.4 Licensing model (owner decision)
+| Model | What it means here | Recommendation |
+|---|---|---|
+| A. Fully open source | Publish KoshOS under an OSI licence | Possible, not required |
+| **B. Proprietary product on permissive dependencies** | KoshOS edge, gateway and apps proprietary; only MIT/BSD/Apache/ISC/MPL (file-level) code inside | **Recommended for KoshOS's own components** |
+| C. Built on a copyleft ERP | ERPNext (GPL) would put the product under GPL | Not recommended |
+| **D. Hybrid** | Proprietary KoshOS components talk to an unmodified LGPL Odoo over its API; any KoshOS Odoo add-ons licensed per legal advice; no GPL/AGPL code copied into proprietary parts; OCA AGPL modules only as separate Odoo add-ons after review | **Recommended if option D foundation is chosen; needs a lawyer's confirmation** |
+
+An API boundary is not assumed to settle copyleft questions; GPL/AGPL repositories stay reference-only until reviewed.

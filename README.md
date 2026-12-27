@@ -11,6 +11,8 @@ A multi-tenant, offline-first retail operating system. Pilot market: a multi-cou
 | `CLAUDE.md` | Claude-specific operating instructions. |
 | `audit.md` | Gate 1 audit: findings, severities, open architecture decisions. |
 | `research.md` | Gate 2: source register, competitor benchmark with evidence labels, GST/compliance register, repository evaluation. |
+| `integration_manifest.md` | Which open-source code KoshOS reuses, per domain, with commits, licences and integration type (proposed). |
+| `THIRD_PARTY_NOTICES.md`, `sbom.cdx.json` | Licences and CycloneDX SBOM of what is actually in the repo (generated). |
 | `PRD.md` | Gate 3 draft: personas, workflows, prioritised requirements, pilot scope, unknowns, owner decisions. |
 | `TRD.md` | Gate 4 draft: decisions, domain rules, data model, posting matrix, sync, security, spikes. |
 | `design.md` | Gate 4 draft: tokens, shortcut map, platform behaviour, screen specifications. |

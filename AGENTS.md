@@ -15,7 +15,8 @@ Each important competitor claim needs: source, URL, date checked, what it proves
 - Money is integer paise or fixed-precision decimal, never floating point. Posted financial records are immutable; corrections are reversals/adjustments. Every sale line keeps its transaction-time price, tax and COGS snapshot.
 - Tenant isolation is enforced server-side (PostgreSQL RLS), not by client filtering.
 - Compliance (GST etc.) is "software functionality" until validated by a CA / authorised provider; make no compliance claims before then.
-- Do not copy competitor code, assets, protected UI or branding. Do not touch folders outside the project root.
+- Do not copy competitor code, assets, protected UI or branding.
+- Before copying or vendoring any open-source code, record the licence decision in `integration_manifest.md`; keep headers, licence, NOTICE and upstream commit; regenerate `THIRD_PARTY_NOTICES.md` and `sbom.cdx.json` (`tools/gen_sbom.py`). GPL/AGPL code never enters proprietary KoshOS components; repositories without a licence are never copied. Do not touch folders outside the project root.
 - No subscriptions, paid integrations or new dependencies without owner permission.
 - One source of truth per decision; do not duplicate content across the six V2 documents.
 - Gamification is Owner/Manager only; never in the cashier checkout flow.
