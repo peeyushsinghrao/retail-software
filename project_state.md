@@ -1,13 +1,13 @@
 # KoshOS — project_state.md
 
-Last updated: 2026-12-27 (UTC). Current gate: **Gate 0 — Context recovery: INCOMPLETE (blocked on owner-supplied material).**
+Last updated: 2026-12-27 (UTC). Owner instruction: "Proceed with Gate 1 and 2 from the master prompt alone." Current position: **Gates 1 and 2 first pass done (limited); Gate 0 still incomplete.**
 
 ## 1. Gate status
 | Gate | Status |
 |---|---|
 | 0 Context recovery | Partial. Shared conversation NOT read. Six prior docs and evidence bundles NOT available. |
-| 1 Audit | Not started (needs the six V1 documents). |
-| 2 Research | Not started. |
+| 1 Audit | First pass in `audit.md`, **covering only what the master prompt says about V1**. Re-run when V1 files arrive. |
+| 2 Research | First pass in `research.md`. Direct reads: Vyapar, GoFrugal, myBillBook pages and the PIB GST document. Marg not opened (TLS failure). Official GST pages mostly via search summaries. 23 repositories inspected at metadata/README level only. Not exhaustive. |
 | 3–5 | Not started. |
 | 6 Owner approval | Not requested. No production code written. |
 
@@ -33,8 +33,9 @@ Everything below that depends on these is `UNVERIFIED`: V1 requirements beyond w
 - Runtime: Linux 6.18 x86_64 cloud container (not Windows). Project root `/home/user/retail-software`, git repo, branch `claude/inspiring-goldberg-2t2sjs`, remote `origin` → `peeyushsinghrao/retail-software`. 60 GB disk available.
 - Installed: git 2.43.0, gh 2.89.0, Node 22.24.0, npm 10.9.9, pnpm 10.28.0, Python 3.13.18, rustc/cargo 1.100.1, psql 16.16 client, redis-server 7.0.15, Docker CLI 29.10.2 (daemon not tested).
 - Not installed: Flutter, Dart, sqlite3 CLI. Chromium and Playwright are pre-installed (Playwright was used to attempt the share page).
-- Network: limited allowlist. Environment `retail-software` (`env_01BX5ynFMEE814ekkuWBSzFT`, personal) was created with the owner's approval; it adds `chatgpt.com`. Competitor sites, GST portals and the Part 5 repositories have not yet been tested; request hosts only when a fetch is actually refused.
-- GitHub scope: only `peeyushsinghrao/retail-software`. The other Part 5 repositories need `add_repo` (owner-confirmed) before inspection.
+- Network: limited allowlist. Environment `retail-software` (`env_01BX5ynFMEE814ekkuWBSzFT`, personal), approved by the owner, allows `chatgpt.com`, `vyaparapp.in`, `www.gofrugal.com`, `margcompusoft.com`, `care.margcompusoft.com`, `mybillbook.in`, `www.gst.gov.in`, `tutorial.gst.gov.in`, `einvoice1.gst.gov.in`, `cbic-gst.gov.in`, `static.pib.gov.in`, `www.pib.gov.in`.
+- Fetch behaviour observed: shell `curl` through the proxy reached Vyapar, GoFrugal, myBillBook, PIB, CBIC and tutorial.gst.gov.in. The WebFetch-based subagents reported DNS failures for the same hosts, so use the shell for fetching. `margcompusoft.com` fails TLS verification (not bypassed). `einvoice1.gst.gov.in` resets the connection. `www.gst.gov.in` returns a WAF "Request Rejected" page to scripted requests.
+- Public GitHub repositories can be cloned read-only without attaching them. Scratch clones live under the session scratchpad, not in the project.
 - Hardware, Windows installers, Tauri Windows builds and serial/USB devices: **cannot be verified in this environment** — require external validation.
 
 ## 5. Skill and tool inventory
@@ -47,13 +48,16 @@ Playwright (runtime) is available. Connector tools for Gmail, Google Drive, Supa
 **Skills used so far: none.** Suggested alternatives for the missing ones: `deep-research` for competitor research; `frontend-design` + `design-taste-frontend` for design strategy (UI UX Pro Max may be installed after the owner approves and its repository has been inspected); `code-review` and `security-review` for verification; Playwright for E2E.
 
 ## 6. Part 5 repositories — inspection status
-None inspected yet (repos not attached; no clones; no README read). Table to be produced at Gate 2.
+23 repositories inspected at the level stated in `research.md` §4 (tags, last commit, LICENSE, README head, file list). No source code was reviewed or run. No skill or tool from them was installed. The one skill-list correction: `open-gsd/gsd-core` is the live upstream; `gsd-build/get-shit-done` is an archived redirect (verified in its README).
 
 ## 7. Decisions awaiting the owner
-- Supply the missing material in section 3, or tell me to proceed to Gate 1–2 from the master prompt alone (V1 documents then stay unaudited).
-- Permit `add_repo` for the public repositories in Part 5, and allow the research hosts (competitor sites, gst.gov.in, etc.) as they are needed.
-- Confirm whether Drive/Gmail may be searched for the old documents.
+- Still outstanding: the conversation export and V1 files (section 3). Gate 1 and Gate 2 results are provisional until they arrive.
+- Whether to proceed to Gate 3 (product definition) on the same basis, or first obtain the pilot-store facts (hardware models, GST registration type, languages, current software, team size).
+- Decisions D-01 to D-07 in `audit.md` §2 need discussion before Gate 4; D-03 and D-04 need an accountant/CA.
+- Whether to allow a retry on Marg (TLS) and further GST host checks, or supply Marg material directly.
+- Drive/Gmail search for the old documents: still not authorised.
 
-## 8. Next actions (after the owner's reply)
-1. Read the conversation export and V1 documents; build the structured knowledge base (requirements, decisions, corrections, conflicts).
-2. Gate 1 audit of V1. 3. Gate 2 research with source register. 4. Then Gates 3–5; the V2 documents are not written yet.
+## 8. Next actions
+1. If material arrives: read it, rebuild the requirement knowledge base, re-run `audit.md`, correct `research.md`.
+2. Otherwise on approval: Gate 3 product definition (personas, workflows, P0/P1/P2, pilot scope) using only owner-confirmed facts, with unknowns listed.
+3. Close the gaps in `research.md` §5.
