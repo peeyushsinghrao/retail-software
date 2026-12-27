@@ -10,9 +10,9 @@ Conventions: `D-xx` decisions (§2); `Sxx` spikes; PRD requirement IDs in bracke
 |---|---|---|---|---|
 | **Counter app** (Windows POS + Backoffice, Tauri v2) | Each counter PC | Local SQLite, domain logic, hardware, sync client, UI | Yes, fully | P0 |
 | **Store hub** (same app in "hub mode", on one designated PC) | One store PC | Store-authoritative DB, LAN sync server, backup, cloud uplink | Yes (LAN only) | P0 |
-| **Cloud API** (Fastify modular monolith, TypeScript) | Cloud | PostgreSQL 16+ with RLS, tenants, identity, licensing, reporting, jobs, notifications | n/a | P1 (Phase 4) |
-| **Web Admin** (React SPA, separate deployment) | Browser | Master data at scale, reports, settings | No | P1 |
-| **Owner mobile** (Flutter, Android/iOS) | Phone/tablet | Read models, alerts, approvals, scan-to-lookup | Cached reads only | P1 |
+| **Cloud API** (Fastify modular monolith, TypeScript) | Cloud | PostgreSQL 16+ with RLS, tenants, identity, licensing, reporting, jobs, notifications | n/a | P7 |
+| **Web Admin** (React SPA, separate deployment) | Browser | Master data at scale, reports, settings | No | P7 (priority P1) |
+| **Owner mobile** (Flutter, Android/iOS) | Phone/tablet | Read models, alerts, approvals, scan-to-lookup | Cached reads only | P7 (priority P1) |
 | **Hardware bridge** | Inside the counter app (Rust) | Scanner, printer, drawer, scale, display access | n/a | P0 |
 
 Pilot topology (P0): counters ↔ hub over LAN; **no cloud required**. The hub is the store authority; cloud, Web Admin and mobile attach later by pointing the hub (or counters) upstream with the same protocol (D-09).
@@ -27,7 +27,7 @@ Status values: `PROPOSED` (default, awaiting owner), `SPIKE` (must pass a spike 
 | D-02 | No Redis in P0. Cloud background jobs use a PostgreSQL-backed queue (`FOR UPDATE SKIP LOCKED` pattern); library chosen by spike | Redis 8+ license (RSALv2/SSPLv1/AGPLv3); BullMQ needs Redis (verified) | Valkey (not inspected), self-licensed Redis ≤7 | Slightly lower queue throughput; one fewer service to run | `research.md` §4 | PROPOSED | Queue library unverified |
 | D-03 | Costing: **cost lots**. Every receipt creates a lot (batch-tracked items: batch lot; others: one lot per receipt). Sale consumes lots FEFO for batch items, FIFO for others. Weighted-average valuation is an optional P2 policy, never mixed per tenant. | One consistent method; deterministic COGS (A04, O-04) | WAC only; mixed per product | FIFO COGS is order-dependent offline → solved in §3.5 | A04 | PROPOSED, needs accountant (X) | Accounting standard compliance of method unconfirmed |
 | D-04 | Invoice numbers: per-device series allocated inside the sale transaction; format fits 16 chars, e.g. `C1-2627-000123` (14) | Offline uniqueness (A03) | Central counter (needs network) | Several parallel series per store | S10 (summary) | PROPOSED, needs CA (X) | Whether parallel series satisfy the "consecutive" expectation |
-| D-05 | PostgreSQL 16 or newer chosen at Phase 4 start by checking the support window; schema avoids version-specific features until then | A11 | Fix at 16 | None now | tags seen: REL_18_7, REL_19_0 | PROPOSED | Needs deliberate pick |
+| D-05 | PostgreSQL 16 or newer chosen at the start of P7 (`phases.md`) by checking the support window; schema avoids version-specific features until then | A11 | Fix at 16 | None now | tags seen: REL_18_7, REL_19_0 | PROPOSED | Needs deliberate pick |
 | D-06 | Cloud data access: SQL-first migrations + a typed query layer; Drizzle remains a candidate pending a spike that proves RLS, composite keys, constraint triggers and safe migrations | Drizzle 1.0 is at rc; RLS/trigger needs are non-negotiable | Drizzle only | Possibly more hand-written SQL | `research.md` §4 | PROPOSED + **SPIKE S-04** | |
 | D-07 | Desktop E2E: Playwright on the web layer with a mocked Rust API for UI flows; separate Windows tests drive the real Tauri app | Playwright cannot be assumed to drive WebView2 | Playwright only | Two harnesses | A28 | PROPOSED + **SPIKE S-03** | |
 | D-08 | Store consistency design: **store hub** over LAN (see §7.7). Fallback: counters run standalone ("island mode") if the hub is unreachable | Gives a shared store view while online-LAN and survives hub loss | Peer-to-peer; each counter independent | Hub is a single point for the shared view, not for selling | O-03; U-03 unknown | PROPOSED | If the store has no wired LAN/Wi-Fi, only island mode applies |
@@ -87,7 +87,7 @@ Tenancy: every row carries `tenant_id`; primary keys are `(tenant_id, id)`; fore
 |---|---|---|
 | `sale` | id, store, counter, device, shift, invoice_no, business_date, customer?, status(completed/cancelled), totals (taxable, tax, round_off, total paise), created_device_seq | `UNIQUE(tenant, device, invoice_no)`; immutable after insert except `status` via a cancellation document, enforced by trigger; totals must equal sum of lines (check in `kosh-core`, assert in DB test) |
 | `sale_line` | sale, product, lot, qty_base, selling_unit, unit_price, discount, taxable, tax snapshot, hsn, cogs_paise | immutable; `cogs_paise` required |
-| `sale_tender` | sale, tender_type, amount, reference | Σ tenders = total (checked at commit) |
+| `sale_tender` | sale, tender_type, amount, reference, `status` (confirmed / unconfirmed) | Σ tenders = total (checked at commit). An unconfirmed UPI/card tender is posted to the clearing account and listed at shift close and day close until the cashier or manager marks it confirmed or failed (a failure creates a reversal and a receivable) |
 | `stock_movement` | id, product, lot, location, qty_base (signed), reason, source_doc_type/id, device, seq | append-only; balance = Σ qty; never updated |
 | `journal_entry` / `journal_line` | entry: source doc ref, business_date; line: account, debit, credit, dimensions | `debit ≥ 0, credit ≥ 0`, one side zero; deferred constraint trigger requires Σdebit = Σcredit at commit; entries immutable; reversal entries point to `reverses_entry_id` |
 | `variance_case` | product/lot, detected_by_event, expected vs observed qty, status, owner, resolution doc | See §7.5 |
@@ -226,7 +226,7 @@ Local encrypted backup daily and at day close to a configured folder/drive; hub 
 ### 8.7 Updates
 Signed installers and updates; the updater verifies a signature before applying, and refuses on failure (SEC-003). The Tauri updater's exact signing mechanism is to be confirmed from its documentation in S-02. Staged rollout with rollback keeps the previous version installed.
 
-## 9. Cloud architecture (Phase 4)
+## 9. Cloud architecture (P7 in `phases.md`)
 
 - **Modules** (TypeScript, one deployable): identity, tenancy, devices, sync-gateway, catalogue, inventory, sales-ingest, purchasing, finance, gst, reporting, notifications, licensing. Modules talk through in-process interfaces; each owns its tables.
 - **API:** REST with schemas generated from `contracts/`; idempotency key on non-sync writes; request ids; per-tenant rate limits.

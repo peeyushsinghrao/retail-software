@@ -94,7 +94,7 @@ All statuses `PROPOSED`. "Pilot" column: ✔ in pilot scope (P0), ○ later.
 | POS-017 | Wholesale price tier per customer group | P1 | M§6.1 | U |
 | POS-018 | Product variants (size/flavour) | P1 | M§6.1 | U |
 | POS-019 | Cashier session with login, shift open with opening float | P0 | M§6.1 | I |
-| POS-020 | Shift close: denomination count, expected vs counted, variance recorded, report printed | P0 | M§6.1 | I/E2E |
+| POS-020 | Shift close: denomination count, expected vs counted, variance recorded, report printed; cash paid out of the drawer is recorded with reason and counted in expected cash | P0 | M§6.1 | I/E2E |
 | POS-021 | Cash drawer opens on cash tender; "no sale" opens are logged with user | P0 | M§6.1, 6.12 | H |
 | POS-022 | Several counters trade at once in one store; count from U-02 | P0 | M§1.3 | I/P |
 | POS-023 | No network call, blocking animation or unneeded modal in the normal checkout path | P0 | M§6.1 | E2E/M |
@@ -168,7 +168,7 @@ All statuses `PROPOSED`. "Pilot" column: ✔ in pilot scope (P0), ○ later.
 | FIN-007 | Profit and loss, balance sheet, cash flow | P1 (P&L, BS) / P2 (cash flow) | M§6.6 | I/X |
 | FIN-008 | Day close reconciling sales, tenders, cash count and variance | P0 | M§6.6 | I/E2E |
 | FIN-009 | Period locks and approved reopening | P1 | M§6.6, 9 | I |
-| FIN-010 | Expense vouchers | P1 (petty cash from drawer P0) | M§6.6 | I |
+| FIN-010 | Expense vouchers (the drawer "paid out" in POS-020 is the P0 part) | P1 | M§6.6 | I |
 | FIN-011 | Accountant export (CSV; Tally-style format only if U-08 requires and the format is verified) | P1 | M§6.6 | I/X |
 | FIN-012 | Costing policy per A04, implemented for FIFO/FEFO batch cost; policy change after go-live is prohibited without migration | P0 | M§6.7, A04 | U/X |
 
@@ -214,7 +214,7 @@ All statuses `PROPOSED`. "Pilot" column: ✔ in pilot scope (P0), ○ later.
 | SYN-006 | Sync centre showing queue depth, last success, errors, conflicts | P0 | M§10.2 | E2E |
 | SYN-007 | Same-store counters stay consistent offline (mechanism per D-08) | P0 (guarantee level per O-03) | M§1.3 | I/E2E |
 | SYN-008 | Clock-skew tolerance; ordering by server version and device sequence, not wall clock | P0 | M§8 | I |
-| SYN-009 | Mobile and Web Admin sync | P1 (Phase 4) | M§7 | I |
+| SYN-009 | Mobile and Web Admin sync | P1 (phases.md P7) | M§7 | I |
 
 ### 5.9 Reports and owner view
 | ID | Requirement | Pri | Src | Verif. |
@@ -248,7 +248,7 @@ All statuses `PROPOSED`. "Pilot" column: ✔ in pilot scope (P0), ○ later.
 | ONB-004 | Licence/activation with configurable offline grace and tenant suspension | P1 | A19 | I |
 | SUP-001 | Diagnostic bundle (logs, versions, DB integrity) exportable without customer data | P1 | N | M |
 | PLT-001 | Web Admin (separate deployment) | P1 | M§7 | E2E |
-| PLT-002 | Owner mobile app (Android/iOS) | P1 (Phase 4) | M§7 | E2E |
+| PLT-002 | Owner mobile app (Android/iOS) | P1 (phases.md P7) | M§7 | E2E |
 | PLT-003 | Windows backoffice experience distinct from POS | P1 | M§10.3 | M |
 
 ## 6. Non-functional requirements

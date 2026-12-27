@@ -1,6 +1,6 @@
 # KoshOS — project_state.md
 
-Last updated: 2026-12-27 (UTC). Owner instructions: "Proceed with Gate 1 and 2 from the master prompt alone", "Proceed to Gate 3 with the unknowns listed", "Proceed to Gate 4 with the defaults". Current position: **Gates 1–4 first pass done (limited); Gate 0 still incomplete.**
+Last updated: 2026-12-27 (UTC). Owner instructions: "Proceed with Gate 1 and 2 from the master prompt alone", "Proceed to Gate 3 with the unknowns listed", "Proceed to Gate 4 with the defaults", "Proceed to Gate 5 with the defaults". Current position: **Gates 1–5 first pass done (limited); Gate 0 still incomplete. Ready for owner review (Gate 6), not for implementation.**
 
 ## 1. Gate status
 | Gate | Status |
@@ -10,8 +10,8 @@ Last updated: 2026-12-27 (UTC). Owner instructions: "Proceed with Gate 1 and 2 f
 | 2 Research | First pass in `research.md`. Direct reads: Vyapar, GoFrugal, myBillBook pages and the PIB GST document. Marg not opened (TLS failure). Official GST pages mostly via search summaries. 23 repositories inspected at metadata/README level only. Not exhaustive. |
 | 3 Product definition | Draft `PRD.md` v0.1: personas, 11 workflows, 144 requirement rows (including 9 non-functional) with P0/P1/P2, pilot scope, 16 unknowns (U-01–U-16), 7 owner decisions (O-01–O-07). Proposed, not approved. |
 | 4 Architecture and UX | Draft `TRD.md` v0.1 (14 decisions D-01–D-14, domain rules, data model, posting matrix, sync, security, 7 spikes S-01–S-07) and `design.md` v0.1 (tokens with measured contrast, shortcut map, 37 screen specs). Proposed, not approved. Two throwaway spikes run (SQLite, PostgreSQL RLS). Four P0 requirements still undesigned (TRD §17). |
-| 5 Blueprint | Not started. `phases.md`, `implementation_plan.md` do not exist yet. |
-| 6 Owner approval | Not requested. No production code written. |
+| 5 Blueprint | Drafts `phases.md` (9 phases, dependency graph, effort L/M/H, calendar scenarios, 99-row traceability matrix) and `implementation_plan.md` (approval request for Phase 0 only, work packages, 15 risks, consistency check, self-review board). Pilot go-live estimate 57 / 86 / 127 person-weeks; no team velocity data. |
+| 6 Owner approval | **Requested** in `implementation_plan.md` §1 (Phase 0 only). Not yet given. No production code written. |
 
 ## 2. Source-access log (what was actually attempted)
 | Source | Attempt | Result |
@@ -61,6 +61,7 @@ Playwright (runtime) is available. Connector tools for Gmail, Google Drive, Supa
 - Drive/Gmail search for the old documents: still not authorised.
 
 ## 8. Next actions
+0. Owner reviews `implementation_plan.md` §1 and answers: team size/availability, pilot date, store network, device models.
 1. If material arrives: read it, rebuild the requirement knowledge base, re-run `audit.md`, correct `research.md`.
 2. Otherwise on approval: Gate 3 product definition (personas, workflows, P0/P1/P2, pilot scope) using only owner-confirmed facts, with unknowns listed.
 3. Close the gaps in `research.md` §5.

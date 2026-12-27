@@ -150,7 +150,7 @@ Onboarding (guided, resumable): store profile, tax mode and GSTIN, invoice serie
 | SCR-11 | Product detail | W/A | Tabs: Basics, Units & conversion, Barcodes (many), Pricing & tax (effective-dated), Stock by location/lot, History; validation of conversion factors | INV-001/002 |
 | SCR-12 | Inventory | W/M | Balances by location, movements ledger, adjustments with reasons and approval | INV-003/007 |
 | SCR-13 | Batch/expiry | W/M | Lots near expiry with value, actions (markdown, return to supplier, write-off) | INV-004–006 |
-| SCR-15 | Transfers | W/M | Floor↔stockroom moves (P1); inter-store (P2) | INV-012/013 |
+| SCR-15 | Transfers | W/M | Floor↔stockroom moves (P0); racks/bins (P1); inter-store (P2) | INV-012/013 |
 | SCR-16 | Purchase orders | W/A | Draft→approved→partially received→closed (P1) | PUR-006/007 |
 | SCR-17 | GRN | W/M | Receive against PO or direct: lines, batch/expiry, cost, free qty, damage; keyboard grid; post with Ctrl+Enter | PUR-002 |
 | SCR-18 | Purchase matching | W/A | PO vs GRN vs invoice side-by-side with tolerance and variance reasons (P1) | PUR-008 |
