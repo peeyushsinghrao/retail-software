@@ -312,7 +312,7 @@ ACC = {
 
 def post(inp):
     """Journal for one document. kind: cash_sale (default), credit_sale, split_sale,
-    purchase, supplier_payment, customer_receipt, sales_return, stock_loss, cash_diff."""
+    purchase, supplier_payment, customer_receipt, sales_return, stock_loss, expense, cash_diff."""
     kind = inp.get("kind", "cash_sale")
     lines = []
 
@@ -371,6 +371,9 @@ def post(inp):
     elif kind == "stock_loss":
         dr("inventory_loss", inp["amount"])
         cr("inventory", inp["amount"])
+    elif kind == "expense":
+        dr("operating_expense", inp["amount"])
+        cr(ACC[inp.get("via", "cash")], inp["amount"])
     elif kind == "cash_diff":
         d = inp["counted"] - inp["expected"]
         if d < 0:
@@ -530,6 +533,8 @@ def main():
         ("sales return, cash refund", {"kind": "sales_return", "taxable": 13810, "cgst": 345, "sgst": 345, "cogs": 10000}),
         ("damaged return goes to loss", {"kind": "sales_return", "taxable": 13810, "cgst": 345, "sgst": 345, "cogs": 10000, "damaged": True}),
         ("stock write-off", {"kind": "stock_loss", "amount": 12000}),
+        ("rent paid from bank", {"kind": "expense", "amount": 1200000, "via": "bank"}),
+        ("small expense paid in cash", {"kind": "expense", "amount": 35000}),
         ("cash short", {"kind": "cash_diff", "counted": 215206, "expected": 215706}),
         ("cash over", {"kind": "cash_diff", "counted": 215806, "expected": 215706}),
     ]

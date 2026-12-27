@@ -16,7 +16,7 @@ pub mod tax;
 pub mod units;
 
 pub use money::{format_inr, CoreError};
-pub use posting::{check_balanced, post, Document, JournalLine};
+pub use posting::{check_balanced, post, Document, JournalLine, TenderType};
 pub use tax::{price_line, price_sale, LineIn, LineOut, RoundMode, SaleIn, SaleOut};
 
 use serde_json::Value;

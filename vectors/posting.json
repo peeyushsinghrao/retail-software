@@ -390,6 +390,49 @@
    "expected": {
     "journal": [
      {
+      "account": "operating_expense",
+      "credit": 0,
+      "debit": 1200000
+     },
+     {
+      "account": "bank",
+      "credit": 1200000,
+      "debit": 0
+     }
+    ]
+   },
+   "input": {
+    "amount": 1200000,
+    "kind": "expense",
+    "via": "bank"
+   },
+   "name": "rent paid from bank"
+  },
+  {
+   "expected": {
+    "journal": [
+     {
+      "account": "operating_expense",
+      "credit": 0,
+      "debit": 35000
+     },
+     {
+      "account": "cash",
+      "credit": 35000,
+      "debit": 0
+     }
+    ]
+   },
+   "input": {
+    "amount": 35000,
+    "kind": "expense"
+   },
+   "name": "small expense paid in cash"
+  },
+  {
+   "expected": {
+    "journal": [
+     {
       "account": "cash_short",
       "credit": 0,
       "debit": 500

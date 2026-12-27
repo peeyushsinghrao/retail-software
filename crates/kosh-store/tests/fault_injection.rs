@@ -69,6 +69,7 @@ fn prepare(db: &Path) {
             expiry_day: None,
             mfg_day: None,
         }],
+        po_id: None,
     })
     .unwrap();
     s.open_shift("SH1", "U1", 0).unwrap();

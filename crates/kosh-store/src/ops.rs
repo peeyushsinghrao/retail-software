@@ -157,6 +157,7 @@ impl Store {
             ("round_off", "Round off", "income"),
             ("cash_over", "Cash over", "income"),
             ("cogs", "Cost of goods sold", "expense"),
+            ("operating_expense", "Operating expenses", "expense"),
             ("inventory_loss", "Inventory loss", "expense"),
             ("cash_short", "Cash short", "expense"),
         ];
@@ -673,8 +674,8 @@ impl Store {
         let device_seq_val = next_device_seq_conn(&self.conn, &self.device_id)?;
         let tx = self.conn.transaction()?;
         tx.execute(
-            "INSERT INTO goods_receipt (id, tenant_id, supplier_id, reference, received_at, device_seq) VALUES (?1,?2,?3,?4,?5,?6)",
-            params![req.receipt_id, self.tenant_id, req.supplier_id, req.reference, now(), device_seq_val],
+            "INSERT INTO goods_receipt (id, tenant_id, supplier_id, reference, received_at, device_seq, po_id) VALUES (?1,?2,?3,?4,?5,?6,?7)",
+            params![req.receipt_id, self.tenant_id, req.supplier_id, req.reference, now(), device_seq_val, req.po_id],
         )?;
         let mut goods_value = 0i64;
         for (i, line) in req.lines.iter().enumerate() {
@@ -1052,7 +1053,7 @@ pub fn today_date() -> String {
     chrono::Utc::now().date_naive().to_string()
 }
 
-fn write_journal(
+pub(crate) fn write_journal(
     tx: &rusqlite::Transaction<'_>,
     tenant: &str,
     doc_type: &str,

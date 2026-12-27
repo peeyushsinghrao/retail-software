@@ -72,6 +72,7 @@ fn shop() -> (Store, String) {
             }],
             trade_discount_bps: 0,
             reference: None,
+            po_id: None,
         })
         .unwrap();
     }
@@ -318,6 +319,7 @@ fn a_product_without_an_hsn_is_shown_rather_than_guessed() {
         }],
         trade_discount_bps: 0,
         reference: None,
+        po_id: None,
     })
     .unwrap();
     sell(&mut s, &shift, "P_NOHSN", 1);

@@ -151,6 +151,9 @@ pub struct ReceiveRequest {
     pub trade_discount_bps: i64,
     #[serde(default)]
     pub reference: Option<String>,
+    /// The purchase order this delivery answers, if any.
+    #[serde(default)]
+    pub po_id: Option<String>,
 }
 
 #[derive(Debug, Clone, Deserialize, Serialize)]
@@ -211,4 +214,51 @@ pub struct StockAdjustment {
     #[serde(default)]
     pub note: Option<String>,
     pub approved_by: String,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize)]
+pub struct ExpenseRequest {
+    pub expense_id: String,
+    pub business_date: String,
+    pub category: String,
+    pub amount: i64,
+    /// cash, bank, upi or card
+    pub paid_via: String,
+    #[serde(default)]
+    pub note: Option<String>,
+    pub approved_by: String,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize)]
+pub struct PoLine {
+    pub product_id: String,
+    pub qty_base: i64,
+    pub unit_cost: i64,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize)]
+pub struct PurchaseOrderRequest {
+    pub po_id: String,
+    pub supplier_id: String,
+    pub po_no: String,
+    pub lines: Vec<PoLine>,
+    pub created_by: String,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize)]
+pub struct SupplierInvoiceRequest {
+    pub invoice_id: String,
+    pub supplier_id: String,
+    pub invoice_no: String,
+    pub invoice_date: String,
+    /// What the supplier says the goods came to, before tax.
+    pub goods_value: i64,
+    #[serde(default)]
+    pub input_cgst: i64,
+    #[serde(default)]
+    pub input_sgst: i64,
+    #[serde(default)]
+    pub input_igst: i64,
+    #[serde(default)]
+    pub po_id: Option<String>,
 }

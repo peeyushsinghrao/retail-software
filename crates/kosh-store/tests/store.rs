@@ -116,6 +116,7 @@ fn shop() -> Store {
                 mfg_day: None,
             },
         ],
+        po_id: None,
     })
     .unwrap();
     s.open_shift("SH1", "U1", 100_000).unwrap();
@@ -354,6 +355,7 @@ fn the_cost_of_a_sold_item_never_changes_when_stock_is_bought_cheaper_later() {
             expiry_day: None,
             mfg_day: None,
         }],
+        po_id: None,
     })
     .unwrap();
     let cogs_after: i64 = s
@@ -579,6 +581,7 @@ fn the_oldest_batch_is_sold_first_when_a_product_tracks_expiry() {
             expiry_day: Some(20_010),
             mfg_day: None,
         }],
+        po_id: None,
     })
     .unwrap();
     let lines = vec![CartLine {

@@ -7,6 +7,7 @@
 
 pub mod audit;
 pub mod backup;
+pub mod controls;
 pub mod keys;
 pub mod model;
 pub mod ops;

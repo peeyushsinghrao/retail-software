@@ -57,3 +57,33 @@ jobs:
         run: npx playwright install --with-deps chromium && npx playwright test
       - name: Crash safety (fault injection, 200 kill runs in CI; 1000 locally)
         run: KOSH_FAULT_RUNS=200 cargo test --release -p kosh-store --test fault_injection -- --test-threads=1
+
+  gateway:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_PASSWORD: adm, POSTGRES_DB: kosh_gw }
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGPASSWORD: adm
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: rustup target add wasm32-unknown-unknown && cargo build -p kosh-core --release --target wasm32-unknown-unknown
+      - run: |
+          psql -h localhost -U postgres -d kosh_gw -f services/gateway/migrations/0001_init.sql
+          psql -h localhost -U postgres -d kosh_gw -f services/gateway/migrations/0002_roles.sql
+          psql -h localhost -U postgres -d kosh_gw -c "ALTER ROLE kosh_app PASSWORD 'gw'"
+      - working-directory: services/gateway
+        run: npm ci || npm install
+      - working-directory: services/gateway
+        env:
+          DATABASE_URL: postgres://kosh_app:gw@localhost/kosh_gw
+          ADMIN_DATABASE_URL: postgres://postgres:adm@localhost/kosh_gw
+          PGSSL: disable
+          PG_POOL_MAX: '1'
+        run: node --test tests/*.test.js

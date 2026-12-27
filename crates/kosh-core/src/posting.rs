@@ -108,6 +108,12 @@ pub enum Document {
     StockLoss {
         amount: i64,
     },
+    /// Running costs: rent, power, wages. Paid on the spot, so there is no payable.
+    Expense {
+        amount: i64,
+        #[serde(default = "default_cash")]
+        via: TenderType,
+    },
     CashDiff {
         counted: i64,
         expected: i64,
@@ -268,6 +274,10 @@ pub fn post(doc: &Document) -> Result<PostingOut, CoreError> {
         Document::StockLoss { amount } => {
             b.dr("inventory_loss", *amount);
             b.cr("inventory", *amount);
+        }
+        Document::Expense { amount, via } => {
+            b.dr("operating_expense", *amount);
+            b.cr(via.account(), *amount);
         }
         Document::CashDiff { counted, expected } => {
             let d = counted - expected;
