@@ -1,0 +1,26 @@
+[package]
+name = "kosh-store"
+version = "0.0.1"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "KoshOS local store: SQLite schema, atomic document transactions, append-only ledger, audit chain, outbox, backup."
+
+[dependencies]
+kosh-core = { path = "../kosh-core" }
+rusqlite = { version = "0.37", features = ["bundled", "uuid", "chrono", "backup"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uuid = { version = "1", features = ["v7", "serde"] }
+sha2 = "0.10"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+
+[features]
+default = []
+# Encryption at rest. Needs SQLCipher; not enabled in CI here because the pilot key store
+# (Windows DPAPI) cannot be exercised on Linux. See docs: external validation S-02.
+encryption = []
+
+[dev-dependencies]
+tempfile = "3"
+rusqlite = { version = "0.37", features = ["bundled"] }
