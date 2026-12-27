@@ -1,10 +1,10 @@
 {
  "bomFormat": "CycloneDX",
  "specVersion": "1.5",
- "serialNumber": "urn:uuid:d4de1e84-ccae-4ddb-908c-3a5f1a5a7c34",
+ "serialNumber": "urn:uuid:8eb075e3-ad86-4d71-aef7-de24e6c75f0b",
  "version": 1,
  "metadata": {
-  "timestamp": "2026-12-27T05:21:14Z",
+  "timestamp": "2026-12-27T12:33:53Z",
   "component": {
    "type": "application",
    "name": "koshos",

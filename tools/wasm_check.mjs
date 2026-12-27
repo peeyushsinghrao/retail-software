@@ -22,10 +22,11 @@ function call(op, input) {
   x.kosh_free(p, req.length);
   return JSON.parse(json);
 }
-const sortJ = (v) => { if (v?.journal) v.journal.sort((a, b) => (a.account + a.debit + ':' + a.credit).localeCompare(b.account + b.debit + ':' + b.credit)); return v; };
+const sortJ = (v) => { if (v?.journal) v.journal.sort((a, b) => (a.account + a.debit + ':' + a.credit).localeCompare(b.account + b.debit + ':' + b.credit)); if (v && typeof v === 'object') for (const k of Object.keys(v)) if (v[k] === null) delete v[k]; return v; };
 
 let n = 0;
-for (const [file, op] of [['line_and_sale.json', 'sale'], ['cogs.json', 'cogs'], ['post_cash_sale.json', 'post']]) {
+const FILES = [['line_and_sale.json','sale'],['cogs.json','cogs'],['post_cash_sale.json','post'],['units.json','units'],['lots.json','lots'],['returns.json','return_line'],['promotions.json','promotions'],['loyalty.json','loyalty'],['posting.json','post'],['series.json','series'],['free_qty.json','free_qty']];
+for (const [file, op] of FILES) {
   const doc = JSON.parse(readFileSync(join(root, 'vectors', file), 'utf8'));
   for (const c of doc.cases) {
     assert.deepEqual(sortJ(call(op, c.input)), sortJ(structuredClone(c.expected)), `vector failed: ${c.name}`);
