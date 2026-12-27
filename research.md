@@ -120,6 +120,19 @@ Scope: the owner's 42 repositories, 17 additional ones the owner named, and 5 fo
 
 **Depth codes:** L1 = metadata, licence and README read; L2 = plus project structure, manifests and relevant directories; L3 = specific implementation files read (paths below). **No upstream test suite was executed**: an attempt to run one (escpos-rs) was blocked by the session's safety policy for running third-party code, so "test evidence" below means test files counted/read, not results. Nothing was built or run from these repositories.
 
+## B0. Evidence levels (corrected 2026-12-27)
+
+| Level | Repositories | What was done |
+|---|---|---|
+| Inventory completed | 64 of 64 | existence, default branch, commit SHA, archived flag, last commit |
+| Licence and manifest inspection | 64 of 64 (top-level only) | licence files read (10 that GitHub could not classify were read by hand); manifest licence fields; **not done:** transitive dependencies, bundled assets, OCR model licences, per-module OCA licences |
+| README and folder-structure inspection (L1/L2) | 56 | README head, file tree, manifests; 34 of them (L1) little beyond that |
+| Implementation-level code inspection (L3) | **8** (not nine, as an earlier report said): ERPNext, Odoo, LoyaltyOS, OfferKit, mybillbook_scrape, escpos-rs, tauri-plugin-thermal-printer, FloCafe | specific implementation files read (paths in B2) |
+| Tests actually executed | upstream suites: **1 attempt** (escpos-rs `cargo test`, did not compile with default features). KoshOS-authored functional tests against Odoo 19.0: 52 cases in Part C | upstream Odoo, ERPNext and other suites were **not** run |
+| Tests merely read or counted | counts in B2 (e.g. Odoo POS 34 test files, LoyaltyOS 115, OfferKit core 10) | file counts only; contents not reviewed |
+
+Nothing in this part is a full code audit of any repository. Odoo received the deepest treatment (code reading plus the F-1 spike on 19.0); ERPNext was read but never run.
+
 ## B1. Inventory and licence table
 
 | Repository | Branch | Commit inspected | Last commit | Archived | Licence (as read) | Depth | Decision |
@@ -137,7 +150,7 @@ Scope: the owner's 42 repositories, 17 additional ones the owner named, and 5 fo
 | [fabienbellanger/escpos-rs](https://github.com/fabienbellanger/escpos-rs) | main | `46a82c3d54c9` | 2026-11-25 | no | MIT | L3 | Candidate dependency: USB/serial/Windows usbprint drivers (S-05) |
 | [fastify/fastify](https://github.com/fastify/fastify) | main | `683453c4734e` | 2026-12-23 | no | MIT | L1 | Selected if a custom gateway is kept (D-06/D-15) |
 | [flutter/flutter](https://github.com/flutter/flutter) | master | `df2f99c347cf` | 2026-12-25 | no | BSD-3-Clause | L1 | Selected (P1): owner mobile app |
-| [frappe/erpnext](https://github.com/frappe/erpnext) | develop | `d5f4810f81b1` | 2026-12-25 | no | GPL-3.0 | L3 | Foundation candidate A (not selected); reference only: no code reuse into proprietary components |
+| [frappe/erpnext](https://github.com/frappe/erpnext) | develop | `d5f4810f81b1` | 2026-12-25 | no | GPL-3.0 | L3 | Foundation candidate A (not selected, not executed); reference only: GPL, no code reuse into proprietary components |
 | [frappe/erpnext_gst_compliance](https://github.com/frappe/erpnext_gst_compliance) | master | `bd78ba4556f5` | 2022-01-06 | **yes** | GPL-3.0 (license.txt); GitHub: archived | L1 | Rejected: archived 2022; historical reference only |
 | [FreeOpenSourcePOS/FloCafe](https://github.com/FreeOpenSourcePOS/FloCafe) | main | `352d8642abda` | 2026-12-26 | no | MIT | L3 | Reference/adapt: offline-first rules, data-only tax packs, rounding policies |
 | [Garletz/escpos-virtual-printer-emulator](https://github.com/Garletz/escpos-virtual-printer-emulator) | main | `bbaba47df40a` | 2026-08-09 | no | MIT | L1 | Dev tool candidate for printer tests |
@@ -145,7 +158,7 @@ Scope: the owner's 42 repositories, 17 additional ones the owner named, and 5 fo
 | [jvillatox/loyaltyos](https://github.com/jvillatox/loyaltyos) | main | `9adbae8fac5a` | 2026-12-19 | no | MIT | L3 | Selected (P1): adapt points ledger model (idempotency keys, reversal links, expiring point lots, tiers, approvals) |
 | [lucide-icons/lucide](https://github.com/lucide-icons/lucide) | main | `d12716834ef2` | 2026-12-25 | no | ISC (repo also has brand-logo statement) | L1 | Selected: direct dependency |
 | [luis3132/tauri-plugin-thermal-printer](https://github.com/luis3132/tauri-plugin-thermal-printer) | main | `bbfc360ff94d` | 2026-12-23 | no | MIT | L3 | Candidate dependency: Windows spooler printing, queue, raster (S-05) |
-| [metabase/metabase](https://github.com/metabase/metabase) | master | `af2e93302afc` | 2026-12-26 | no | AGPL-3.0 outside enterprise/; Metabase Commercial Licence inside enterprise/ and for embedding | L2 | Rejected for embedding in KoshOS |
+| [metabase/metabase](https://github.com/metabase/metabase) | master | `af2e93302afc` | 2026-12-26 | no | AGPL-3.0 outside enterprise/; Metabase Commercial Licence inside enterprise/ and for embedding | L2 | Not selected for P0/P1. Embedding is possible by three routes (AGPL open source, embedding licence, commercial licence), each with conditions; see B2 |
 | [metafloor/bwip-js](https://github.com/metafloor/bwip-js) | master | `4dcf6129ba4b` | 2026-08-19 | no | MIT (bundled Inconsolata font: OFL; canvas-toblob/FileSaver: MIT) | L2 | Selected (P1): barcode/label image generation in UI and PDFs |
 | [microsoft/playwright](https://github.com/microsoft/playwright) | main | `08ed21cb8b9b` | 2026-12-26 | no | Apache-2.0 | L1 | Selected: dev/test dependency |
 | [motiondivision/motion](https://github.com/motiondivision/motion) | main | `95c12c662daf` | 2026-12-15 | no | MIT | L1 | Selected: owner/manager UI only |
@@ -156,7 +169,7 @@ Scope: the owner's 42 repositories, 17 additional ones the owner named, and 5 fo
 | [OCA/stock-logistics-interfaces](https://github.com/OCA/stock-logistics-interfaces) | 18.0 | `dbafdac2edc0` | 2026-11-06 | no | AGPL-3.0 | L1 | Same as above |
 | [OCA/stock-logistics-orderpoint](https://github.com/OCA/stock-logistics-orderpoint) | 19.0 | `4f5e5c4518b4` | 2026-11-11 | no | AGPL-3.0 | L1 | Same as above |
 | [OCA/stock-logistics-warehouse](https://github.com/OCA/stock-logistics-warehouse) | 19.0 | `7b3fb302b558` | 2026-12-26 | no | AGPL-3.0 | L1 | Only relevant if Odoo is adopted; per-module licence check needed then |
-| [odoo/odoo](https://github.com/odoo/odoo) | 20.0 | `5baf35cafb92` | 2026-12-27 | no | LGPL-3.0 (core and checked addons: point_of_sale, l10n_in, l10n_in_pos, loyalty, pos_loyalty, iot_drivers) | L3 | Foundation candidate B; recommended as back-office system of record in option D (pending owner decision and spike) |
+| [odoo/odoo](https://github.com/odoo/odoo) | 20.0 | `5baf35cafb92` | 2026-12-27 | no | LGPL-3.0 (core and checked addons: point_of_sale, l10n_in, l10n_in_pos, loyalty, pos_loyalty, iot_drivers) | L3 | Under evaluation: F-1 spike run on 19.0 (research.md Part C); not selected as foundation; open question is whether it can act as back office behind a native counter |
 | [offerkit/offerkit](https://github.com/offerkit/offerkit) | main | `bdd7ad257d1a` | 2026-11-20 | no | MIT | L3 | Selected (P1): adapt promotion/discount stacking (integer minor units, bps, half-away rounding) |
 | [openboxes/openboxes](https://github.com/openboxes/openboxes) | develop | `dcec6a798b75` | 2026-12-23 | no | EPL-1.0 | L2 | Reference only (weak copyleft; Grails/Java) |
 | [opensourcepos/opensourcepos](https://github.com/opensourcepos/opensourcepos) | master | `d663c61053ba` | 2026-12-20 | no | MIT + extra terms: no copyright claim; OSPOS footer must stay visible on every page | L2 | Reference only: footer clause is incompatible with KoshOS branding |
@@ -194,16 +207,16 @@ Scope: the owner's 42 repositories, 17 additional ones the owner named, and 5 fo
 **ERPNext** (`frappe/erpnext` @ `d5f4810f81b1`)
 - `erpnext/stock/valuation.py`: `FIFOValuation.add_stock(qty: float, rate: float)`; quantities and rates are Python floats; `stock_ledger_entry.json` stores `actual_qty` as Float and values as Currency.
 - `erpnext/accounts/general_ledger.py` `get_debit_credit_allowance()`: a debit/credit mismatch of up to 0.5 (most vouchers) is accepted and balanced by `make_round_off_gle()`.
-- `erpnext/accounts/utils.py` lines ~1875–1891 (`repost_gle_for_stock_vouchers`): when a backdated stock entry changes valuation, existing ledger entries of later vouchers are **deleted and recreated** (`_delete_accounting_ledger_entries` then `make_gl_entries(from_repost=True)`), driven by `repost_item_valuation.py`. Correct perpetual-inventory practice, but it contradicts the owner's invariant that posted records are immutable and historical COGS never changes.
+- `erpnext/accounts/utils.py` lines ~1875–1891 (`repost_gle_for_stock_vouchers`): when a backdated stock entry changes valuation, the existing ledger entries of the affected vouchers are compared with the expected ones and, if different, **deleted and recreated** (`_delete_accounting_ledger_entries` then `make_gl_entries(from_repost=True)`), driven by `repost_item_valuation.py`. Recalculating later valuations after a backdated receipt is normal perpetual-inventory behaviour, not a defect. It conflicts with the *KoshOS* rule that posted records never change and a sale's COGS is frozen, because the posted COGS entry of an earlier sale is rewritten in place. ERPNext also has controls: `stock_frozen_upto` in Stock Settings and `validate_stock_frozen_by_closing_entry` in `stock_ledger.py` (blocks stock transactions dated before a closed period). A worked example comparing ERPNext-as-read, Odoo-as-observed and the KoshOS rule is in Part C §C6; the ERPNext column is a clean-room model of the code as read, **not an execution of ERPNext**.
 - POS (`erpnext/selling/page/point_of_sale/pos_controller.js`): 12 server calls; no file in the repository matches "offline". POS needs the server.
 - GST lives in the separate GPL app `resilient-tech/india-compliance` (active); `frappe/erpnext_gst_compliance` is archived (2022).
 
 **Odoo Community** (`odoo/odoo` 20.0 @ `5baf35cafb92`, LGPL-3)
 - India in core, all `LGPL-3` per manifest: `l10n_in`, `l10n_in_edi` (e-invoice), `l10n_in_ewaybill`, `l10n_in_ewaybill_irn`, `l10n_in_pos`, `l10n_in_stock`, `l10n_in_purchase_stock`, `l10n_in_sale(_stock)`, `l10n_in_boe`.
-- POS offline: `addons/point_of_sale/static/src/app/plugins/offline_plugin.js` keeps the UI working offline; data in `app/models/utils/indexed_db.js`; `utils/devices_synchronisation.js`.
-- Idempotent order sync: `addons/point_of_sale/models/pos_order.py` `_process_order(order, existing_order)` matches on `uuid` and updates rather than duplicating.
-- Accounting timing: `pos_session.py` `_validate_session_accounting()` → `_create_session_account_move()` posts **one move per session at closing**, not per sale.
-- Immutability: `account_journal.py` `restrict_mode_hash_table` ("Secure Posted Entries with Hash"); `account_move.py` `inalterable_hash`, `secure_sequence_number` (gapless), `_check_fiscal_lock_dates`.
+- POS offline (code): `addons/point_of_sale/static/src/app/plugins/offline_plugin.js` keeps the UI usable offline, with browser storage in `app/models/utils/indexed_db.js` and `utils/devices_synchronisation.js`. **Tested behaviour (Part C, A1–A5):** sales made offline are held in IndexedDB, survive a SIGKILL of the browser and reach the server exactly once after reconnect; but the POS page cannot be reloaded or reopened while offline (A3, A4), there is no LAN or peer sync between counters, and no variance workflow. Browser storage is therefore durable for already-open counters, not a guarantee of continuous trading.
+- Order de-duplication: `addons/point_of_sale/models/pos_order.py` `_process_order(order, existing_order)` matches on `uuid`. Tested: repeated delivery, retry with regenerated line and payment ids, and an extra payment line were all absorbed (B1–B3). This is duplicate protection for one order, **not** multi-counter consistency: two counters selling the last unit both succeed and leave negative stock with no alert (B5), an order stamped with an already closed session is rejected (B4), and client-supplied totals are stored without verification (B6).
+- Accounting timing (code and tests): an order creates its stock picking immediately but no accounting entry; the **session close** posts one aggregated journal entry (sales by tax group, one COGS line, payments by method; Part C, C6a). Invoiced orders create individual customer invoices at sync (`INV/…`), and refunds create credit notes (`RINV/…`, linked to the invoice). So there are three record types: per-order POS records, per-order invoices where requested, and aggregated session entries; the ledger holds only the last two.
+- Immutability: `account_journal.py` `restrict_mode_hash_table` ("Secure Posted Entries with Hash"); `account_move.py` `inalterable_hash`, `secure_sequence_number`, `_check_fiscal_lock_dates`. **Scope tested (H1–H5):** with the option off (default) posted invoices and POS-session entries can be reset to draft, edited and re-posted; with it on, *new* entries in the enabled journals (INV, POSS, CSH1 in the test) were hashed and could not be reset; entries posted earlier and the stock journal were not hashed; POS orders and order lines (H4) are not protected at all. The hash covers journal entries in enabled journals only, not the POS or inventory system.
 - Arithmetic: floats with `currency_id.round()` and `float_compare`; Postgres numeric storage.
 - Stock: `stock_quant.py` `_get_available_quantity(..., allow_negative=...)`; negative quants permitted.
 - Hardware and loyalty in Community: `iot_drivers` ("Connect the Web Client to Hardware Peripherals"), `loyalty`, `pos_loyalty`, all LGPL-3.
@@ -221,13 +234,123 @@ Scope: the owner's 42 repositories, 17 additional ones the owner named, and 5 fo
 
 **OCR.** Docling (MIT): local PDF layout and table extraction, VLM option; model licences unchecked. PaddleOCR (Apache-2.0; model licences unchecked). Tesseract (Apache-2.0; 100+ languages via traineddata).
 
-**BI.** Metabase: AGPL outside `enterprise/`, commercial inside and for embedding → not embedded. Superset: Apache-2.0, optional later.
+**BI.** Metabase (`LICENSE.txt`, `LICENSE-EMBEDDING.txt`, `LICENSE-MCL.txt` read): source outside `enterprise/` is AGPL-3.0; inside `enterprise/` and for the Enterprise binaries it is the Metabase Commercial Licence, which requires a valid licence from Metabase; the embedding file licenses the app-embed.js software to *execute* it free of the AGPL requirements of the Metabase application, but forbids modifying, obstructing or redistributing it. **Correction:** an earlier note said embedding was impossible. Embedding is possible by three routes: (1) run the AGPL open-source edition as a separate service and comply with AGPL (network-use source offer for any modified version; whether linking it into a proprietary product is acceptable is a question for a lawyer); (2) the embedding licence for the embed script, under the restrictions above; (3) a commercial licence from Metabase for enterprise features. Prices and exact plan boundaries were not verified. Superset: Apache-2.0, optional later.
 
 **myBillBook scrape.** Python client for myBillBook's private web API using the user's own login headers (`auth.py`, `scraper.py`: `get_all_items`, `get_items_stats`); exports one account's inventory. Not proprietary source; no licence; nothing reused.
 
 ## B3. What this investigation did not do
 - One upstream test run was made with the owner's explicit approval (one exact command): `cargo test` in escpos-rs @ `46a82c3`. **Result: did not compile.** With default features, its examples fail (`cannot find ui in escpos`, missing `rusb`/`UsbDriver`, missing `draw_line`/`bit_image`), because they need non-default features (`ui`, `usb`, `graphics`). Library tests were therefore not reached. A run with `--all-features` (or per-feature) needs separate approval. Finding for adoption: the crate's examples are not feature-gated, so CI would need explicit feature sets.
-- No other upstream tests or builds were run; no Odoo or ERPNext instance was started.
+- No other upstream test suites were run. Odoo 19.0 was installed and run in isolation for F-1 (Part C) and tested with KoshOS-authored cases, not with Odoo's own suite. ERPNext was never installed or run; every ERPNext statement is from reading code.
 - Toolchain note: Go 1.27.5 is installed in this environment (relevant for Open Incentives' Go tests).
 - Model licences for Docling/PaddleOCR, transitive dependency licences of selected libraries, and per-module OCA licences are unchecked.
 - Most L1/L2 repositories were not read at implementation level.
+
+
+---
+
+# Part C — F-1 isolated Odoo feasibility spike (2026-12-27)
+
+**Status:** executed in isolation on synthetic data. **This is evidence about Odoo, not approval of any architecture.** Nothing from Odoo was copied into KoshOS; Supabase and the approved architecture are unchanged; no production code was written; no live data or store was involved. Results: **27 PASS, 14 FAIL, 7 NOT TESTED, 4 INFO** (counts of recorded checks; FAIL means the *requirement stated in the row* was not met).
+
+## C1. Pin and environment
+- **Release:** Odoo Community **19.0**, `version_info` (19, 0, 0, FINAL), commit `8cbf39884b28b9f362c815fbfba4ff26229cde2f` (2026-12-26). The Part B code reads were on 20.0 @ `5baf35cafb92` (also FINAL); the behaviours in this report were all observed on 19.0, and I read the 19.0 sources I relied on (`pos_order.py`, `pos_session.py`, `stock_account`). The two branches were not diffed.
+- **Environment:** Linux VM x86_64, Python 3.13.18, PostgreSQL 16.16, Chromium via Playwright for browser tests, localhost only. Dedicated non-superuser database role, own venv. Deviations from Odoo's requirements: `psycopg2-binary` instead of source `psycopg2`, `python-ldap` omitted, and **a placeholder `wkhtmltopdf` script** (the real one was not installable) so invoice PDFs are blank; PDF rendering and printing are untested.
+- **Databases:** `f1_c` (variant A: Customers location carries a valuation account) and `f1_d` (variant B: it does not). Company: synthetic "F1 Synthetic Mart", Rajasthan, INR, `l10n_in` chart. Modules: `point_of_sale, l10n_in, l10n_in_pos, l10n_in_sale, stock_account, purchase, purchase_stock, product_expiry` (84 modules loaded, no demo data).
+- **Footprint measured:** server process 302 MB resident while idle after testing; database 62 MB after the test data; source checkout 1.3 GB; installing 84 modules into a fresh database took about 1 minute of registry loading (upgrade time not measured).
+
+## C2. Configuration the India chart did **not** supply (found the hard way)
+1. POS payment methods need an outstanding-receipts account; categories need income, stock-journal, valuation and price-difference accounts (session close failed with a database constraint until set).
+2. Stock accounting entries appear **only** if (a) valuation accounts are set on the Vendors and Inventory-adjustment locations and (b) the company has a stock journal. Without them receipts and scrap post nothing and the ledger silently diverges from stock.
+3. **Trap:** also giving the Customers location a valuation account makes COGS post twice: once per delivery and again at session close (D8, ledger COGS exactly 2× the true figure). Leaving it unset is the working configuration.
+4. Odoo refuses to edit a tax or payment method while any POS session has unposted orders.
+5. One cash payment method per counter.
+
+## C3. Results (every check recorded, none hidden)
+
+| ID | Required behaviour | Status | Evidence |
+|---|---|---|---|
+| A1 | POS accepts and completes a sale with no connection; receipt shows GSTIN and CGST/SGST | **PASS** | browser (Chromium via Playwright), network set offline: 2 sales completed, receipts printed with local numbers 266-1-000002/000003; a one-time "Connection Lost" notice must be dismissed |
+| A2 | sales made offline are held on the device and not yet on the server | **PASS** | server order count unchanged while offline; browser IndexedDB store point-of-sale-1-f1_d held pos.order=3 (2 sales + 1 empty draft), pos.payment=2 |
+| A3 | POS page can be reloaded while offline | **FAIL** | page.reload while offline failed with net::ERR_FAILED; the POS cannot restart without the server even though service workers are registered (scopes /odoo and /pos/) |
+| A4 | POS can be reopened offline after the browser process is killed (SIGKILL) | **FAIL** | after kill -9 and relaunch of the same profile, navigation to the POS failed (net::ERR_FAILED) until the network was restored; billing cannot resume offline after a crash or restart |
+| A5 | unsynchronised sales survive a SIGKILL and reach the server exactly once after reconnecting | **PASS** | 3 orders created by the test (1 online, 2 offline) all present on the server after reconnect: no loss; duplicate-UUID count 0. (Run 3 times; every run identical) |
+| A6 | two real browser counters offline both selling the last unit | **NOT TESTED** | only the API-level replay (B5) was run; two simultaneous offline browser sessions were not driven |
+| A7 | browser closed normally (not killed) while offline, then reopened | **NOT TESTED** | SIGKILL (harsher) was tested; the reopen-offline limitation in A4 applies equally |
+| A8 | server saved the order but the HTTP response was lost (real network cut mid-request) | **NOT TESTED** | simulated only at API level (B2: client resends with regenerated line and payment ids); no real mid-request network cut |
+| B1 | same order UUID delivered 3 times -> one order, one picking, stock decremented once | **PASS** | orders=1 pickings=1 payments=1 onhand 100.0->97.0 |
+| B2 | retry after saved-but-no-response (client regenerated line/payment ids) | **PASS** | orders=1 payments=1 lines=1 |
+| B3 | retry carrying an extra payment line for an already paid order | **PASS** | payments=1 amount_paid=28.0 total=28.0 |
+| B4 | sync an order stamped with an already-closed session | **FAIL** | UserError: No open session available. Please open a new session to capture the order.  (order rejected; the sale must be re-entered or recovered manually) |
+| B5a | two counters both sell the last unit: both sales preserved | **PASS** | orderA=Counter 1 - 000004/paid orderB=Counter 2 - 000001/paid |
+| B5b | resulting negative stock is recorded | **PASS** | on hand 1.0 -> -1.0 |
+| B5c | negative stock raises an alert / investigation case automatically | **FAIL** | negative quants=2 (visible in Inventory > Reporting); activities/alerts created on quant=0; no case/workflow object exists in stock or POS modules |
+| B6 | server rejects or corrects client-supplied totals that do not match line prices | **FAIL** | true total 56.00; payload claimed 156.00 (line subtotal inflated by 100); Odoo stored amount_total=156.00, state=paid, no error: totals from the client are trusted |
+| C1 | split payment cash + UPI + card on one order | **PASS** | state=paid payments=[('Cash 1', 300.0), ('UPI', 200.0), ('Card', 140.4)] total=640.4 |
+| C2a | discounts and mixed GST rates, tax-excluded prices: order accepted | **PASS** | total=1571.06 tax=101.8599999999999 lines=[('Rice 5kg', 1040.0, 1092.0), ('Sunflower Oil 1L', 133.2, 139.86), ('Biscuits 800g', 240.0, 283.2), ('Salt 1kg', 56.0, 56.0)] |
+| C2b | GST-inclusive prices: Odoo totals/taxable value vs KoshOS oracle (rounding) | **FAIL** | odoo total/taxable/tax=146920/137672/9248 oracle total/taxable/tax=146920/137673/9247 \| oracle cgst=4624 sgst=4623 \| odoo components(paise)={'2.5% SGST S': 2793, '2.5% CGST S': 2793, '9% SGST S': 1831, '9% CGST S': 1831, '0% Exempt': 0} |
+| C3a | inter-state sale to a Gujarat customer, invoiced, with the Inter State fiscal position: IGST applied | **PASS** | invoice=INV/26-27/0005 fp=Inter State tax lines=['18% IGST S', '5% IGST S'] total=600.0; Odoo backend auto-detects "Inter State" for this partner, but the POS order only used it because the test set it; in the POS UI it applies only if listed in the counter configuration and the partner carries it (… |
+| C3b | intra-state sale to a Rajasthan customer, invoiced, with Within Rajasthan fiscal position: CGST+SGST | **PASS** | invoice=INV/26-27/0006 fp=Within Rajasthan tax lines=['2.5% CGST S', '2.5% SGST S', '9% CGST S', '9% SGST S'] |
+| C4a | partial return (1 of 2) of a non-invoiced order | **PASS** | orig=Counter 1 - 000010 total=1040.0 refund=Counter 1 - 000010 REFUND total=-520.0 state=paid refunded_line_link=True picking_in=['WH/POS/00012']/['outgoing'] |
+| C4b | partial return of an invoiced order creates a posted credit note | **PASS** | invoice=INV/26-27/0003 refund_move=RINV/26-27/0001 type=out_refund state=posted total=80.0 reversed_entry=INV/26-27/0003 |
+| C5a | unpaid (draft) order creates no stock/accounting and can be cancelled | **PASS** | unpaid order state=draft pickings=0; after cancel state=cancel |
+| C5b | a paid order cannot be silently cancelled (must be refunded) | **PASS** | cancel call returned without error; order state afterwards=paid (no-op if still paid) |
+| C6a | close session with cash 5.00 short | **PASS** | state=closed results=({'successful': True}, {'successful': True}) |
+| C6b | close second counter session with exact cash | **PASS** | state=closed |
+| C7a | invoice number format fits 16-char limit (CGST Rule 46 per our summary of S10) | **PASS** | invoice names (len)=[('INV/26-27/0002', 14), ('INV/26-27/0001', 14)]; pilot-review-pack assumption: <=16 chars alnum + "-" "/" (to be confirmed by CA) |
+| C7b | B2C receipt number is a GST invoice series | **INFO** | receipts without an invoice carry the POS reference (e.g. 266-1-000002: session-based, local); account.move invoice numbers (INV/26-27/0005, 14 chars) are assigned by the server at sync and only for invoiced orders. Which one satisfies the CA is unresolved (review pack C6/C7) |
+| C8 | e-invoice (IRN, QR), e-way bill generation | **NOT TESTED** | needs Odoo IAP credits and NIC/GST-portal credentials: l10n_in_edi calls iap.account._l10n_in_connect_to_server (/iap/l10n_in_edi/1/authenticate) |
+| C9 | GSTR-1/3B return reports in Community edition | **INFO** | odoo/addons has l10n_in, l10n_in_edi, l10n_in_ewaybill*, l10n_in_pos, l10n_in_sale*, l10n_in_stock, l10n_in_purchase_stock, l10n_in_boe, l10n_in_hr_holidays: no l10n_in_reports module (return reports are not in the Community repository) |
+| D1 | stock decremented when the order is synced, not at session close | **PASS** | observed in B1: salt 100 -> 97 while the session was still open; picking state done at sync (smoke test) |
+| D2a | average cost (AVCO): weighted average updates on a second receipt and prices the sale | **PASS** | on hand 98.0 @ 110.0, then +100 @ 130: expected avg 120.1010, Odoo 120.1010; 10 units sold value=1201.01 |
+| D3 | backdated purchase (FIFO): effect on earlier sale valuation and on already-posted accounting | **INFO** | rice move values changed for 0 earlier moves: {} \| ledger journals (count, debit total) before={'CSH1': (2, 2162.06), 'CSH2': (1, 118.0), 'POSS': (6, 5905.46), 'INV': (4, 2540.0), 'BILL': (0, 0), 'BNK1': (2, 340.4), 'MISC': (0, 0), 'CABA': (0, 0), 'EXCH': (0, 0), 'STJ': (6, 72070.0)} after={'CSH1':… |
+| D3m | minimal backdating scenario (10@100 bought, 5 sold, then 10@80 dated before the first receipt) | **INFO** | sale move value frozen at 500 and ledger COGS stays 500; remaining stock valuation 1400 vs inventory ledger 1300: gap 100 with no correcting entry (spikes/f1/tests/53_backdate_min.py) |
+| D4 | damaged stock written off via scrap: stock and value reduced | **PASS** | scrap state=done move value=[120.0] new account moves=1 linked=[('STJ/26-27/12/0008', 'STJ')] |
+| D5 | customer return re-enters stock at the original sale cost | **PASS** | return move WH/POS/00012 value=400.0 (original sale cost 400.0/unit) |
+| D6a | ledger Inventories balance equals stock valuation (no double or missing postings) | **FAIL** | ledger=81368.99 valuation=82338.99 diff=-970.0 |
+| D6b | ledger COGS equals net value of goods delivered to customers | **PASS** | ledger=5581.01 stock-move value=5581.01 diff=0.0 |
+| D6c | backdated receipt: ledger and stock valuation stay equal | **FAIL** | rice scenario: valuation 900 above ledger (9 units sold at frozen 400 would have come from the backdated 300 lot); same mechanism as D3m |
+| D6d | negative stock is valued consistently in ledger and valuation report | **FAIL** | "last unit" item: stock -1; ledger nets -70 (in 70, out 140) while the stock valuation report shows 0; reporting artefact, not a posting error |
+| D7a | FEFO: stock picking reserves the earliest-expiring lot first, expired lot not offered | **PASS** | reserved lot=['LOT-SOON'] (lots: late +20d, soon +3d, expired -2d); removal strategy=First Expiry First Out (FEFO) |
+| D7b | POS refuses or warns when selling an expired lot | **NOT TESTED** | requires driving the POS lot-selection UI with lot-tracked products; not exercised in F-1 |
+| D8 | stock valuation entries and POS session-close COGS do not double count (Customers location carries a valuation account) | **FAIL** | variant A (database f1_c): ledger COGS 11,162.02 = exactly 2 x 5,581.01 (value of goods delivered): COGS posted once per delivery and again at session close. Variant B (Customers location unvalued): ledger COGS 5,581.01, exact |
+| D9 | stock accounting works with the India chart without extra setup | **FAIL** | no stock entries until (1) valuation accounts were set on Vendors/Inventory-adjustment locations and (2) the company stock journal was set; categories needed valuation, stock-journal and price-difference accounts; payment methods needed an outstanding-receipts account (SETUP1/2) |
+| E1 | multi-store / multi-company flows, per-tenant isolation, upgrade path | **NOT TESTED** | analysed only (TRD 18); no second company or upgrade was exercised |
+| H1 | posted POS session accounting entry cannot be altered (hash mode off, default) | **FAIL** | POS session move POSS/26-27/12/0001: reset-to-draft, edited a line and re-posted WITHOUT error |
+| H2 | posted customer invoice cannot be altered (hash mode off, default) | **FAIL** | customer invoice INV/26-27/0003: reset-to-draft, edited a line and re-posted WITHOUT error |
+| H3 | hash-protected posted invoice cannot be reset to draft | **PASS** | UserError: You cannot reset to draft a locked journal entry. |
+| H4 | a paid POS order line cannot be edited after its session is closed | **FAIL** | order Counter 1 - 000018 state=done session=closed: price_unit 28.0 -> 29.0; amount_total=56.0 |
+| H5 | value of a completed stock move cannot be changed through the manual-value field | **PASS** | WH/POS/00001: value 60.0 -> 60.0; account moves created=0; only the value_manual field was tried (no effect for this move); other routes (revaluation wizard, direct write) not tested |
+| H6 | hash chain detects direct database tampering (integrity check) | **NOT TESTED** | Odoo exposes an integrity report in the UI; not exercised in F-1 |
+
+Raw results: `spikes/f1/tests/F1_RESULTS.json` (and the per-variant `results_*.jsonl`).
+
+## C4. Findings by area
+**A. Offline durability.** Sales completed with the network cut, with GST receipts and local numbers (A1); they were held in the browser store (A2) and survived SIGKILL, reaching the server once each after reconnect (A5). The cost: with no network the POS page cannot be reloaded or reopened (A3, A4), so a restart during an outage stops billing until the server is reachable. Not tested: normal browser close, a real mid-request network cut, two real offline counters (A6–A8). The two offline sales in A5 are the only multi-step durability evidence; it was run three times with the same outcome.
+
+**B. Synchronisation.** Duplicate delivery, lost-response retries and extra payment lines on a paid order are absorbed (B1–B3). Two counters selling the last unit keep both sales and leave stock at −1 (B5a, B5b) but nothing alerts anyone or opens a case (B5c). An order stamped with a closed session is rejected, so its sale is not recorded server-side until someone opens a session (B4). Client totals are trusted: an inflated total was stored (B6), so any ingest path must validate before sending.
+
+**C. Accounting and GST.** Split cash/UPI/card works (C1). With GST-inclusive prices Odoo's total equals the KoshOS oracle's to the paisa, but its taxable value is one paisa lower (C2b: it rounds the CGST and SGST halves separately) — a rule decision for the CA, not a bug. Intra-state invoices carry CGST+SGST and inter-state ones IGST when the right fiscal position is applied (C3a, C3b); the backend detects the position from the customer's state, but the POS UI behaviour was not exercised. Returns work, a credit note links to its invoice (C4a, C4b). Draft orders create no stock or accounting; paid orders cannot be cancelled (C5). Invoice numbers are 14 characters (C7a). B2C receipts carry a local POS reference rather than an invoice-series number (C7b, open for the CA). **Per-order vs aggregated:** per-order invoices exist only for invoiced orders; everything else reaches the ledger as one aggregated entry at session close (sales by tax group, one COGS line, payments by method) and cash differences post as a separate loss entry (C6a, 5.00 short → 5.00 loss). Not tested: e-invoice/IRN and e-way bill (need Odoo IAP and NIC credentials), GSTR-1/3B (no return-report module in the Community repository). **No accounting or GST conclusion here has been reviewed by an accountant.**
+
+**D. Inventory and costing.** Stock falls when the order syncs, not at close (D1). Average cost behaves as specified (D2a). Completed moves keep their value after a backdated receipt, and posted entries are untouched (D3, D3m); but the **valuation of remaining stock is re-computed** while the ledger is not, leaving a gap (D6a, D6c; see §C6), and the stock report shows zero for negative stock while the ledger nets it (D6d). Scrap posts a loss entry once the stock accounts exist (D4). Returns restock at the original cost (D5). FEFO picking works at stock-picking level (D7a); POS-level expiry blocking was not tested (D7b).
+
+**E. Immutability.** By default posted session entries and invoices can be reset to draft, edited and re-posted (H1, H2). Hash mode protects new entries in the journals it is enabled on (H3) but not POS orders (H4), the stock journal entries posted before it was enabled, or the stock move values beyond the one field tried (H5); integrity checking was not exercised (H6).
+
+## C5. Odoo behaviour corrections applied to earlier research
+Odoo offline support, accounting granularity, hash scope, Metabase and ERPNext statements were corrected in B0 and B2 above.
+
+## C6. Reproducible example: a backdated purchase (valuation, COGS and ledger)
+Scenario: buy 10 @ 100 on day 8, sell 5 on day 10, then record on day 12 a purchase of 10 @ 80 **dated day 5** (before the first receipt, so FIFO-by-date now puts it first).
+
+| Behaviour | Sale COGS | Remaining stock value | Effect on records |
+|---|---|---|---|
+| ERPNext (clean-room model of the code as read; **not executed**) | 400 | 1400 | The sale's COGS entry (500) is deleted and recreated as 400; ledger = valuation = 1400. Expected recalculation, but the posted entry changes |
+| Odoo 19.0 (**observed**, `spikes/f1/tests/53_backdate_min.py`) | 500 (frozen) | 1400 | Sale COGS untouched; inventory ledger stays 1300 against valuation 1400: a 100 gap with no correcting entry |
+| KoshOS design (TRD §3.5) | 500 (frozen) | 1300 | The lot a sale consumed was fixed when it was sold; ledger = valuation = 1300; the cheaper history is knowingly not re-sequenced |
+
+Run `python3 spikes/f1/models/backdating_models.py` for the model. **Distinguishing the two things:** recalculating valuation after a backdated receipt is expected behaviour in any perpetual FIFO system. It violates the KoshOS immutability rule only when it rewrites posted COGS (ERPNext as read). Odoo does not rewrite history but leaves the ledger and the stock report disagreeing until someone posts a revaluation. Both are decisions an accountant must accept; KoshOS's own rule avoids both at the price of FIFO-by-date accuracy.
+
+## C7. Reproduction
+`spikes/f1/build_env.sh f1_d` (with `F1_CUSTOMER_VALUATION=0`; `=1` gives variant A) builds the database from scratch; then run the numbered scripts in `spikes/f1/tests/` with `odoo-bin shell -d f1_d --no-http < tests/NN_name.py`; browser tests: start the server and run `spikes/f1/browser/a3_offline.js`. Needs the pinned Odoo checkout (`PIN.txt`), a Python 3.13 venv with Odoo's requirements, PostgreSQL 16 and Playwright. Scripts contain no Odoo source; Odoo is used as an installed program only.
+
+## C8. Limits of this spike
+Single synthetic company, one warehouse, two counters in one database, small data; no performance or load testing; no upgrade, multi-company or multi-database test; e-invoice, e-way bill, GSTR reports, barcode/weight items, loyalty, real printers and the POS UI's fiscal-position selection were not exercised; the placeholder PDF tool means invoice printing is unverified; the earlier unexplained 2,157.06 "loss" line (a closing run on a misconfigured database) did not reproduce and is treated as a setup artefact, not a finding.

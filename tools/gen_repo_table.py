@@ -7,8 +7,8 @@ for row in csv.reader(open("reference-repos/_meta/github_meta.tsv"), delimiter="
     if len(row) >= 6: gh[row[0].lower()] = row
 # key: (licence as verified by reading files, depth, decision)
 D = {
-"frappe/erpnext": ("GPL-3.0", "L3", "Foundation candidate A (not selected); reference only: no code reuse into proprietary components"),
-"odoo/odoo": ("LGPL-3.0 (core and checked addons: point_of_sale, l10n_in, l10n_in_pos, loyalty, pos_loyalty, iot_drivers)", "L3", "Foundation candidate B; recommended as back-office system of record in option D (pending owner decision and spike)"),
+"frappe/erpnext": ("GPL-3.0", "L3", "Foundation candidate A (not selected, not executed); reference only: GPL, no code reuse into proprietary components"),
+"odoo/odoo": ("LGPL-3.0 (core and checked addons: point_of_sale, l10n_in, l10n_in_pos, loyalty, pos_loyalty, iot_drivers)", "L3", "Under evaluation: F-1 spike run on 19.0 (research.md Part C); not selected as foundation; open question is whether it can act as back office behind a native counter"),
 "opensourcepos/opensourcepos": ("MIT + extra terms: no copyright claim; OSPOS footer must stay visible on every page", "L2", "Reference only: footer clause is incompatible with KoshOS branding"),
 "apache/ofbiz-framework": ("Apache-2.0", "L1", "Reference only: Java framework, low fit for this stack"),
 "ucraft-com/pos-awesome": ("GPL-3.0", "L2", "Reference only: copyleft, last push 2024-08, no offline layer found"),
@@ -36,7 +36,7 @@ D = {
 "paddlepaddle/paddleocr": ("Apache-2.0 (code); model licences not yet checked", "L1", "Alternative (P2) for scanned images"),
 "tanstack/table": ("MIT", "L1", "Selected: direct dependency for large grids"),
 "recharts/recharts": ("MIT", "L1", "Selected: direct dependency for owner charts"),
-"metabase/metabase": ("AGPL-3.0 outside enterprise/; Metabase Commercial Licence inside enterprise/ and for embedding", "L2", "Rejected for embedding in KoshOS"),
+"metabase/metabase": ("AGPL-3.0 outside enterprise/; Metabase Commercial Licence inside enterprise/ and for embedding", "L2", "Not selected for P0/P1. Embedding is possible by three routes (AGPL open source, embedding licence, commercial licence), each with conditions; see B2"),
 "apache/superset": ("Apache-2.0", "L1", "Deferred (P2): optional separate BI service"),
 "lucide-icons/lucide": ("ISC (repo also has brand-logo statement)", "L1", "Selected: direct dependency"),
 "motiondivision/motion": ("MIT", "L1", "Selected: owner/manager UI only"),

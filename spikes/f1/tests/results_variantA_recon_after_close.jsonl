@@ -1,0 +1,2 @@
+{"id": "D6a", "desc": "ledger Inventories balance equals stock valuation (no double or missing postings)", "status": "FAIL", "detail": "ledger=75787.98 valuation=82338.99 diff=-6551.01"}
+{"id": "D6b", "desc": "ledger COGS equals net value of goods delivered to customers", "status": "FAIL", "detail": "ledger=11162.02 stock-move value=5581.01 diff=5581.01"}

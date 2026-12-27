@@ -103,3 +103,16 @@ Playwright (runtime) is available. Connector tools for Gmail, Google Drive, Supa
 2. Licensing model: B for KoshOS's own components, D-hybrid if Odoo is adopted (lawyer to confirm).
 3. If D: retire or keep Supabase (D-15); accept session-level books in Odoo or require per-sale moves; host Odoo where.
 4. Permission to run third-party code in isolation (F-1, upstream tests).
+
+## 11. Spike F-1 (owner-approved 2026-12-27: isolated Odoo feasibility only)
+
+| Item | Status |
+|---|---|
+| Scope boundary | Respected: no production code, no third-party code copied into KoshOS, Supabase and approved architecture unchanged, no merge, synthetic data only, Odoo isolated under `/home/user/f1-spike` (outside the repo) with its own database role |
+| Release tested | Odoo Community 19.0 (final), commit `8cbf39884b28b9f362c815fbfba4ff26229cde2f`; earlier code reads were on 20.0 and were not diffed |
+| Results | 27 PASS, 14 FAIL, 7 NOT TESTED, 4 INFO (`research.md` Part C; raw data `spikes/f1/tests/F1_RESULTS.json`) |
+| Corrections made | `research.md` B0 (evidence levels; implementation-level inspection was **8** repositories, not nine), Odoo offline/accounting/hash statements, Metabase licensing routes, ERPNext valuation with a reproducible comparison (C6) |
+| Foundation scorecard | Recalculated in `TRD.md` §18: D Hybrid 68.2, B Odoo 65.2, C Custom 61.4, A ERPNext 52.6 (extended matrix); margins are inside scoring error; the earlier 82 is withdrawn |
+| Recommendation | Not to decide yet; keep native counter work (Phases 0–2 unaffected); run narrow spike **F-2** before Phase 3 (needs owner approval) |
+| Cleaned up | Odoo server process and the PostgreSQL cluster started for the spike were stopped; the browser profile was removed; `reference-repos/` and the Odoo checkout remain git-ignored/outside the repo |
+| Honest gaps | Not executed: ERPNext; Odoo's own test suite; e-invoice/e-way bill; GSTR; two real offline browser counters; POS expiry blocking; upgrades; multi-company; accountant review of any accounting result; real wkhtmltopdf (placeholder used) |

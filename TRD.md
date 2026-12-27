@@ -350,55 +350,114 @@ Written after a mechanical check that found 30 of 98 P0 requirements with no exp
 
 Four gaps remain (INV-011 detail, PUR-011, ONB-002, NFR-004); three need owner answers (U-02, U-07).
 
-## 18. Foundation selection (Stage 5) — PROPOSED, needs owner decision
+## 18. Foundation selection (recalculated after spike F-1) — PROPOSED, **not decided**
 
-Evidence: `research.md` Part B (code paths and commits). Scores are 1–5 judgements from that evidence, multiplied by weight/5. They are `INFERRED`, not measured; the ranking is sensitive to the financial-invariant and maintenance scores.
+The earlier 82/100 hybrid score was a research hypothesis (`research.md` Part B). Spike F-1 (`research.md` Part C, 19.0 @ `8cbf39884b28`, synthetic data, isolated) tested Odoo directly; the earlier table is withdrawn. Scoring rule: 1–5; a 5 needs an executed test; a design that is not built is capped at 4; ERPNext is scored from reading code only and marked as such. All scores are judgement.
 
-| Criterion (weight) | A ERPNext | B Odoo Community | C Custom KoshOS | D Hybrid: KoshOS edge + Odoo back office |
-|---|---|---|---|---|
-| Functional coverage (15) | 5 → 15 | 5 → 15 | 1 → 3 | 4 → 12 |
-| Reusable code (15) | 4 → 12 (only under GPL) | 4 → 12 | 3 → 9 (permissive libs + MIT designs) | 4 → 12 |
-| Indian retail (15) | 5 → 15 (india-compliance, GPL) | 5 → 15 (l10n_in, EDI, e-way bill, POS in core, LGPL) | 3 → 9 (we build GST; references exist) | 5 → 15 |
-| Financial maturity vs owner invariants (15) | 3 → 9 (mature; floats, 0.5 allowance, deletes/recreates later GL on repost) | 3 → 9 (mature, hash-secured books; floats; POS posts per session) | 4 → 12 (fits invariants by design; unproven) | 4 → 12 (edge keeps per-sale immutable events; books in Odoo) |
-| Offline and multi-counter (10) | 1 → 2 (POS online-only) | 3 → 6 (browser IndexedDB, uuid idempotency) | 5 → 10 | 5 → 10 |
-| Hardware (10) | 2 → 4 | 3 → 6 (iot_drivers) | 4 → 8 (Tauri plugin, escpos-rs, serialport-rs) | 4 → 8 |
-| UX/customisation (5) | 2 → 2 | 2 → 2 | 5 → 5 | 3 → 3 (back office stays Odoo UI) |
-| Cross-platform (5) | 2 → 2 | 3 → 3 | 5 → 5 | 4 → 4 |
-| Licensing flexibility (5) | 2 → 2 (GPL) | 4 → 4 (LGPL core) | 5 → 5 | 4 → 4 |
-| Long-term maintenance (5) | 4 → 4 | 4 → 4 | 2 → 2 (owner + Claude own everything) | 2 → 2 (two systems; yearly Odoo upgrades) |
-| **Total (100)** | **67** | **76** | **68** | **82** |
+### 18.1 Scorecard (original 10 criteria and weights)
+| Criterion | Weight | A ERPNext | B Odoo | C Custom | D Hybrid |
+|---|---|---|---|---|---|
+| Functional coverage | 15 | 4 | 5 | 1 | 4 |
+| Reusable code | 15 | 3 | 4 | 3 | 4 |
+| Indian retail suitability | 15 | 3 | 4 | 2 | 4 |
+| Financial maturity vs owner invariants | 15 | 2 | 3 | 3 | 3 |
+| Offline and multi-counter | 10 | 1 | 2 | 4 | 4 |
+| Hardware | 10 | 2 | 3 | 4 | 4 |
+| UX / customisation | 5 | 2 | 2 | 4 | 3 |
+| Cross-platform | 5 | 2 | 3 | 4 | 4 |
+| Licensing flexibility | 5 | 2 | 4 | 5 | 4 |
+| Long-term maintenance | 5 | 3 | 3 | 2 | 2 |
+| **Total (of 100)** | 100 | **51.0** | **70.0** | **58.0** | **74.0** |
 
-**Recommendation (PROPOSED): option D**, conditional on spike **F-1** passing. KoshOS keeps what only it does well: the offline Windows counter (Tauri/Rust, `kosh-core`, hardware), the owner experience and the design. **Odoo Community becomes the system of record** for catalogue, prices, tax rates, suppliers, customers, purchasing, stock ledger, accounting, GST returns, e-invoice and e-way bill. This removes most of the back-office build (accounting, procurement, GST reporting) that dominates P3 and P6.
+### 18.2 Scorecard (extended criteria requested after F-1)
+| Criterion | Weight | A ERPNext | B Odoo | C Custom | D Hybrid |
+|---|---|---|---|---|---|
+| Functional coverage | 10 | 4 | 5 | 1 | 4 |
+| Reusable code | 10 | 3 | 4 | 3 | 4 |
+| Indian retail workflows | 10 | 3 | 3 | 3 | 4 |
+| GST (rates, IGST/CGST, credit notes, returns data) | 8 | 3 | 3 | 2 | 3 |
+| Accounting and owner invariants | 12 | 2 | 3 | 3 | 3 |
+| Offline reliability | 10 | 1 | 2 | 4 | 4 |
+| Hardware support | 8 | 2 | 3 | 4 | 4 |
+| UX / customisation | 4 | 2 | 2 | 4 | 3 |
+| Cross-platform | 3 | 2 | 3 | 4 | 4 |
+| Licensing | 5 | 2 | 4 | 5 | 4 |
+| Multi-tenant architecture | 5 | 3 | 3 | 4 | 3 |
+| Integration effort (5 = least) | 5 | 4 | 4 | 3 | 2 |
+| Hosting and operations | 5 | 3 | 3 | 3 | 2 |
+| Upgrades and long-term maintenance | 5 | 3 | 3 | 2 | 2 |
+| **Total (of 100)** | 100 | **52.6** | **65.2** | **61.4** | **68.2** |
 
-**Why not B alone:** fastest to a working store, but the counter would be a browser POS (IndexedDB offline, browser printing via IoT drivers), the brand and UX would be Odoo's, and per-sale atomic postings would not exist. Keep it as the fallback if the hybrid integration fails F-1. **Why not A:** GPL across the whole product, server-dependent POS, and the history-rewriting repost model. **Why not C:** best fit to the invariants but the most reinvention for a two-person team; keep as fallback if Odoo integration or licence review fails.
+### 18.3 Evidence behind the important scores
+| Criterion | Evidence |
+|---|---|
+| Offline: B=2 | A1, A2, A5 pass (offline sales survive SIGKILL, exactly-once after reconnect); A3, A4 fail (cannot reload or reopen offline); B5c no variance alert; no LAN sync between counters |
+| Offline: C, D=4 (not 5) | design only (TRD §7); nothing built or tested; `kosh-core`, `kosh-hw` and virtual-device tests exist, a counter does not |
+| Offline: A=1 (read) | ERPNext POS issues server calls and no file in the repository matches "offline" (B2) |
+| Accounting and invariants: B=3, D=3 | session entries aggregated (C6a); posted entries editable unless hash mode is on, hash covers only new entries in enabled journals (H1–H3); POS orders editable after close (H4); ledger vs valuation drift after a backdated receipt (D6a, D6c); COGS double-posting configuration trap (D8); stock accounting needs configuration (D9); totals from the client are trusted (B6). Strengths: credit notes link to invoices (C4b), refunds restock at original cost (D5), valuation frozen per move (D3m) |
+| Accounting and invariants: A=2 (read) | ledger entries of later vouchers deleted and recreated on repost (B2); float arithmetic; 0.5 allowance |
+| Accounting: C=3 | the design satisfies the invariants (TRD §3–6, spike S evidence on PostgreSQL constraints) but nothing is built and no accountant has reviewed it |
+| GST: B=3 | taxes, IGST vs CGST+SGST by fiscal position, credit notes pass (C3a, C3b, C4b); 1-paisa rounding difference from the oracle (C2b, rule decision); e-invoice and e-way bill need IAP/NIC credentials (C8 not tested); no GSTR report module in Community (C9) |
+| Integration effort: D=2 | needs an ingest adapter, daily reconciliation, session management on the Odoo side (B4), pre-validation (B6), costing-authority decision (§18.5); none built |
+| Hosting/ops: D=2 | two stacks; Odoo server measured at 302 MB resident idle, 62 MB database for the test data (C1) |
 
-### 18.1 Domain ownership under D (one canonical implementation per domain)
-| Domain | Owner | Note |
+### 18.4 Sensitivity (extended matrix)
+| Weighting | A ERPNext | B Odoo | C Custom | D Hybrid | Winner |
+|---|---|---|---|---|---|
+| baseline (matrix 2 weights) | 52.6 | 65.2 | 61.4 | 68.2 | D Hybrid |
+| offline and hardware x2 | 49.0 | 62.7 | 64.2 | 70.0 | D Hybrid |
+| accounting invariants and licensing x2 | 50.8 | 65.3 | 62.9 | 67.9 | D Hybrid |
+| functional coverage, reuse and integration effort x2 | 56.5 | 69.8 | 57.9 | 69.0 | B Odoo |
+| operations (hosting, upgrades, maintenance, multi-tenant) x2 | 53.6 | 64.5 | 61.2 | 65.4 | D Hybrid |
+| equal weights | 52.9 | 64.3 | 64.3 | 65.7 | D Hybrid |
+
+If assumptions change (totals in the order A, B, C, D):
+- C and D offline reliability proven in a build (score 5): 52.6, 65.2, 63.4, 70.2
+- D integration effort turns out to be a thin ingest only (score 3): 52.6, 65.2, 61.4, 69.2
+- B's offline restart fixed by a custom service worker (offline score 3): 52.6, 67.2, 61.4, 68.2
+
+**Reading the numbers:** D leads in five of six weightings, by 0.9 to 5.8 points, and in four of those five by 3 points or less, which is inside the error of these judgements; B wins when functional coverage, reuse and integration effort dominate; C and B tie when all criteria are weighted equally. The result does **not** establish the hybrid. It does establish that A (ERPNext) is unlikely to win and that each option has a specific unproven weakness: B cannot run a counter through an outage restart (A3, A4) and has no multi-counter conflict handling; C is the most work; D depends on an integration nobody has built.
+
+### 18.5 What F-1 answers
+**Can Odoo be KoshOS's back office without compromising KoshOS's core requirements?** Partly.
+- *As the counter:* no. It cannot restart offline, has no multi-counter consistency or variance workflow, and trusts client totals. A native counter is needed under any option, which is why Phases 0–2 are unaffected by this decision.
+- *As books, GST data, partners and purchasing:* credible, with caveats: aggregated session entries, editable unless hash mode and lock dates are configured, valuation/ledger drift after backdating, and non-trivial stock-accounting configuration with a silent double-COGS trap. Whether it can accept per-sale COGS computed by a KoshOS counter (the owner's transaction-time cost rule) is **unresolved**: Odoo's own valuation computes cost at ingestion time from its own FIFO state, which differs from the counter's choice of lot at sale time.
+
+### 18.6 Recommendation
+1. **Do not commit to Odoo, ERPNext or "the hybrid" now.** The evidence supports building the native counter, event log, `kosh-core` and hardware layer regardless (they are common to C and D).
+2. **Run a second, narrow spike F-2 before Phase 3** (back office), answering only the integration questions F-1 could not: (a) post KoshOS per-sale events (with KoshOS-computed tax and lot COGS) into Odoo with Odoo's valuation set to manual, and check that journals, GST data and reports are coherent; (b) daily reconciliation between event log and Odoo; (c) an always-open ingest session strategy given B4; (d) a store-local Odoo server as an alternative to cloud hosting for the offline-restart problem (A3, A4); (e) hash mode plus lock dates as the immutability configuration. F-2 needs approval like F-1.
+3. If F-2 fails or the integration cost exceeds building the pilot-scope back office natively, fall back to option C for the pilot (single counter, regular GST, simple purchasing) and revisit Odoo for later customers.
+
+### 18.7 Integration architecture if Odoo is attached (proposed, partly untested)
+**Data flow.** Counter (Tauri, SQLite) → signed events with `kosh-core` totals, tax, lot COGS and journals (TRD §7) → sync gateway on Supabase (D-15, unchanged) → event store (system of record for sales) → ingest adapter → Odoo (`pos.order` creation by uuid, which Odoo de-duplicates: B1–B3) → Odoo session close and accounting. A reverse flow carries catalogue, prices, tax rates, customers and suppliers from Odoo to the gateway to counters as a versioned read cache. Owner devices read from the gateway.
+
+**Authority (no dual source of truth).**
+| Data | Authoritative system | Note |
 |---|---|---|
-| Sale capture, offline, shifts, cash drawer, receipts, hardware | KoshOS edge | Immutable local events; `kosh-core` arithmetic |
-| Catalogue, prices, units, barcodes, tax rates, customers, suppliers | Odoo | Read-only cache on the counter |
-| Stock ledger and valuation | Odoo | Edge keeps a projected balance; variance cases raised by the gateway (TRD §7.6) |
-| Accounting, GST, returns filing data, e-invoice, e-way bill | Odoo (`account`, `l10n_in*`) | Journals secured with hash (`restrict_mode_hash_table`) |
-| Purchasing, GRN, matching | Odoo `purchase`, `stock` (+ OCA only after per-module AGPL review) | |
-| Loyalty and promotions | Odoo `loyalty`/`pos_loyalty`, extended if needed | LoyaltyOS/OfferKit become references only, to avoid two point ledgers |
-| Owner dashboard, alerts, approvals | KoshOS (browser first, Flutter later) | Reads via gateway; PowerSync for device sync if kept |
+| Products, barcodes, prices, tax rates | Odoo (if attached) | counter holds a versioned read-only cache; offline edits not allowed |
+| Sales, returns, tenders, shifts, cash counts | **KoshOS event log** | immutable events; Odoo receives a derived copy |
+| Sale-line COGS | **KoshOS** (lot chosen at sale time) | Odoo cannot reproduce counter-time lot choice (§18.5); open decision, F-2 (a) |
+| Stock quantities | KoshOS projection of events + Odoo receipts/adjustments | one ledger must be nominated in F-2; variance cases live in KoshOS (TRD §7.6) because Odoo has none (B5c) |
+| Payments, settlements | KoshOS events; Odoo registers them | UPI/card clearing in Odoo books |
+| Customers and Khata balances | needs a decision | offline credit limits require the counter to hold balances; Odoo receivables would lag |
+| Suppliers, purchases, GRN, supplier invoices | Odoo | KoshOS counter does not need them offline |
+| Accounting, GST returns data | Odoo | KoshOS event log is the audit source; reconciled daily |
+| Staff and permissions | KoshOS for the counter (offline PINs); Odoo users for back office | two lists, kept minimal |
 
-### 18.2 Conflicts the owner must resolve before adopting D
-1. **Supabase (D-15)** becomes redundant: Odoo brings its own PostgreSQL, users and API. Keep Supabase only if the gateway needs its own store.
-2. **Per-sale journals:** Odoo POS posts accounting per session. Either accept that (the sale is still recorded immediately as a `pos.order` with payments and stock moves, books are created at session close) or ingest each sale as its own posted move. This changes PRD FIN-002's wording.
-3. **Two tax engines:** the counter computes tax offline with `kosh-core`; Odoo recomputes on ingest. F-1 must prove identical results on the golden vectors, or the gateway must post the counter's figures as-is.
-4. **Floats in Odoo:** amounts are rounded floats in Python and numeric in Postgres. Integer paise remain guaranteed on the counter and in the event log, not inside Odoo.
-5. **Hosting and operations:** Odoo needs a server (cloud or store PC), backups and a yearly version upgrade.
+**Queue, idempotency, retries.** Counter outbox with UUIDv7 ids (TRD §7.1) → gateway dedupes on `(device, seq)`; gateway → Odoo uses the same id as the order uuid (Odoo ignores repeats: B1–B3), retries with backoff, and quarantines events Odoo rejects. Because Odoo trusts totals (B6) the gateway **must** validate every event with `kosh-core` before ingest. Because a closed session rejects orders (B4) the gateway owns session lifecycle in Odoo (one ingest session per business day). **Conflicts:** stock goes negative in both systems, a KoshOS variance case is opened (TRD §7.6); Odoo shows only the negative quant. **Audit:** event-log hash chain plus Odoo hash mode (new entries in the enabled journals only) and lock dates; daily reconciliation of sales, tax, COGS and cash between the two. **Recovery:** Odoo can be rebuilt from backups and the event log can replay missing orders; the event log is rebuilt from counter outboxes within their retention window.
 
-### 18.3 Spike F-1 (needs owner approval: it runs third-party code)
-Isolated Odoo 20 Community with `l10n_in` and `l10n_in_pos`: create an Indian company, ingest 1,000 counter sales through the API with replayed duplicates, compare tax with `vectors/`, close a session, check GST reports and hash-secured journals, measure the effort to keep Odoo's UI acceptable for the accountant. Exit: no duplicates, tax identical or explained, accountant can work in it. If F-1 fails → option C (or B for a quick pilot).
+### 18.8 Hosting, tenancy, upgrades, support, cost
+- **Hosting model options:** (a) cloud Odoo, reachable only with internet (the counter must not depend on it); (b) Odoo on a store PC or mini-server, which may remove the offline-restart problem but adds a server to support at every store (untested); (c) no Odoo for the pilot.
+- **Tenancy:** Odoo's native pattern is database-per-tenant selected by database filter (used in F-1); its multi-company mode shares one database with application-level record rules, not row-level security, and was not tested. Database-per-tenant means per-tenant upgrades and backups; at the measured 62 MB per test database, storage is not the constraint, upgrade and support effort is.
+- **Upgrades:** Odoo ships a major version yearly (19.0 and 20.0 both exist at final release level); each major upgrade means migrating custom add-ons and the integration for every tenant. The vendor's support window was not verified.
+- **Support burden and operating cost:** two systems, two backup regimes, hash-mode and lock-date discipline, stock-account configuration per tenant. No cost figures were collected (hosting, Odoo IAP credits for e-invoicing, accountant time, upgrade labour); they must be quoted before any commercial decision.
 
-### 18.4 Licensing model (owner decision)
+### 18.9 Licensing model (owner decision; unchanged analysis)
 | Model | What it means here | Recommendation |
 |---|---|---|
 | A. Fully open source | Publish KoshOS under an OSI licence | Possible, not required |
 | **B. Proprietary product on permissive dependencies** | KoshOS edge, gateway and apps proprietary; only MIT/BSD/Apache/ISC/MPL (file-level) code inside | **Recommended for KoshOS's own components** |
 | C. Built on a copyleft ERP | ERPNext (GPL) would put the product under GPL | Not recommended |
-| **D. Hybrid** | Proprietary KoshOS components talk to an unmodified LGPL Odoo over its API; any KoshOS Odoo add-ons licensed per legal advice; no GPL/AGPL code copied into proprietary parts; OCA AGPL modules only as separate Odoo add-ons after review | **Recommended if option D foundation is chosen; needs a lawyer's confirmation** |
+| **D. Hybrid** | Proprietary components talk to an unmodified LGPL Odoo over its API; add-ons licensed per legal advice; no GPL/AGPL code in proprietary parts | If Odoo is adopted; a lawyer must confirm |
 
-An API boundary is not assumed to settle copyleft questions; GPL/AGPL repositories stay reference-only until reviewed.
+An API boundary is not assumed to settle copyleft questions.

@@ -1,6 +1,6 @@
 # KoshOS integration manifest (Stage 6) — PROPOSED
 
-Single source of truth for what KoshOS reuses. Status: **planning only; nothing below has been copied or vendored.** Commits are the ones inspected on 2026-12-27 (`research.md` Part B). "Tests" means upstream test files reviewed, **not executed** (running third-party tests was blocked in this session). The "foundation" column assumes option D (`TRD.md` §18); the fallback column applies if the owner chooses option C.
+Single source of truth for what KoshOS reuses. Status: **planning only; nothing below has been copied or vendored.** **After spike F-1 no foundation is selected** (`TRD.md` §18): where a row says "Odoo" it describes what would apply *if* Odoo is attached as a back office (hybrid, option D), which is neither decided nor recommended yet; the "fallback (option C)" column is equally live. Commits are the ones inspected on 2026-12-27 (`research.md` Part B). "Tests" means upstream test files reviewed, **not executed** (running third-party tests was blocked in this session). Rows were written before F-1; F-1 evidence (research.md Part C) affects rows 3 (stock ledger: valuation drifts after backdating, D6), 16 (accounting: aggregated session entries, mutable unless hash mode, H1–H4) and 22 (offline: counter must be native, A3/A4).
 
 Integration types: Dependency · Vendored · Adapted · Fork · Separate service · Independent (behaviour-based) · Reference · Rejected.
 
