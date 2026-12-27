@@ -8,7 +8,7 @@ Last updated: 2026-12-27 (UTC). Owner instructions: "Proceed with Gate 1 and 2 f
 | 0 Context recovery | Partial. Shared conversation NOT read. Six prior docs and evidence bundles NOT available. |
 | 1 Audit | First pass in `audit.md`, **covering only what the master prompt says about V1**. Re-run when V1 files arrive. |
 | 2 Research | First pass in `research.md`. Direct reads: Vyapar, GoFrugal, myBillBook pages and the PIB GST document. Marg not opened (TLS failure). Official GST pages mostly via search summaries. 23 repositories inspected at metadata/README level only. Not exhaustive. |
-| 3 Product definition | Draft `PRD.md` v0.1: personas, 11 workflows, ~130 requirements with P0/P1/P2, pilot scope, 16 unknowns (U-01–U-16), 7 owner decisions (O-01–O-07). Proposed, not approved. |
+| 3 Product definition | Draft `PRD.md` v0.1: personas, 11 workflows, 149 requirement rows (including 9 non-functional) with P0/P1/P2, pilot scope, 16 unknowns (U-01–U-16), 7 owner decisions (O-01–O-07). Proposed, not approved. |
 | 4–5 | Not started. `TRD.md`, `design.md`, `phases.md`, `implementation_plan.md` do not exist yet. |
 | 6 Owner approval | Not requested. No production code written. |
 
