@@ -566,7 +566,7 @@ impl Store {
         })
     }
 
-    fn tenant_round_mode(&self) -> Result<RoundMode> {
+    pub(crate) fn tenant_round_mode(&self) -> Result<RoundMode> {
         let m: String = self.conn.query_row(
             "SELECT round_mode FROM tenant WHERE id = ?1",
             [&self.tenant_id],

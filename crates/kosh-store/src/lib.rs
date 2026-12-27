@@ -10,6 +10,7 @@ pub mod backup;
 pub mod keys;
 pub mod model;
 pub mod ops;
+pub mod reports;
 pub mod schema;
 
 use rusqlite::Connection;
