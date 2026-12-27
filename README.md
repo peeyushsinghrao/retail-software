@@ -18,3 +18,6 @@ A multi-tenant, offline-first retail operating system. Pilot market: a multi-cou
 | `design.md` | Gate 4 draft: tokens, shortcut map, platform behaviour, screen specifications. |
 | `phases.md` | Gate 5 draft: phases, dependencies, effort, acceptance, traceability matrix. |
 | `implementation_plan.md` | Gate 5 draft: how work is run, Phase 0 work packages, risks, review-board findings, approval request. |
+
+
+**Status 2026-12-27:** pilot core built and tested (rules engine, local store, counter UI, gateway, back office, GST reports, accounting controls). Not production-ready: see `project_state.md` section 14 for what is verified, unverified, unbuilt and blocked on external validation.

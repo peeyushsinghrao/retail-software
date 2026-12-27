@@ -14,3 +14,9 @@ publish = false
 opt-level = "s"
 lto = true
 panic = "abort"
+
+# argon2 is deliberately slow; unoptimised it makes every test that creates a user crawl
+[profile.dev.package.argon2]
+opt-level = 3
+[profile.dev.package.blake2]
+opt-level = 3

@@ -1157,39 +1157,32 @@ fn open_variance_case(
 /// PIN verifier. A placeholder until argon2id is wired in: it is salted and iterated, but it
 /// is NOT a memory-hard KDF and must be replaced before the pilot (tracked as an open item).
 pub fn hash_pin(pin: &str) -> (String, String) {
-    use sha2::{Digest, Sha256};
-    let salt = new_id();
-    let mut acc = format!("{salt}{pin}").into_bytes();
-    for _ in 0..100_000 {
-        let mut h = Sha256::new();
-        h.update(&acc);
-        acc = h.finalize().to_vec();
-    }
-    (hex(&acc), salt)
+    use argon2::password_hash::{PasswordHasher, SaltString};
+    use argon2::Argon2;
+    // 16 random bytes from two UUIDv7 tails is not a CSPRNG; use the OS source
+    let mut raw = [0u8; 16];
+    getrandom_fill(&mut raw);
+    let salt = SaltString::encode_b64(&raw).expect("16 bytes is a valid salt length");
+    let phc = Argon2::default()
+        .hash_password(pin.as_bytes(), &salt)
+        .expect("argon2id hashing with default parameters cannot fail")
+        .to_string();
+    // the PHC string carries its own salt and parameters; the salt column is kept for shape
+    (phc, salt.as_str().to_string())
 }
 
-pub fn verify_pin(pin: &str, salt: &str, expected: &str) -> bool {
-    use sha2::{Digest, Sha256};
-    let mut acc = format!("{salt}{pin}").into_bytes();
-    for _ in 0..100_000 {
-        let mut h = Sha256::new();
-        h.update(&acc);
-        acc = h.finalize().to_vec();
-    }
-    // constant-time-ish comparison: always walk the whole string
-    let got = hex(&acc);
-    let a = got.as_bytes();
-    let b = expected.as_bytes();
-    if a.len() != b.len() {
-        return false;
-    }
-    let mut diff = 0u8;
-    for i in 0..a.len() {
-        diff |= a[i] ^ b[i];
-    }
-    diff == 0
+fn getrandom_fill(buf: &mut [u8]) {
+    // operating-system CSPRNG on every platform; refusing beats a predictable salt
+    getrandom::getrandom(buf).expect("no operating-system random source available for PIN salts");
 }
 
-fn hex(b: &[u8]) -> String {
-    b.iter().map(|x| format!("{x:02x}")).collect()
+pub fn verify_pin(pin: &str, _salt: &str, expected: &str) -> bool {
+    use argon2::password_hash::{PasswordHash, PasswordVerifier};
+    use argon2::Argon2;
+    match PasswordHash::new(expected) {
+        Ok(h) => Argon2::default()
+            .verify_password(pin.as_bytes(), &h)
+            .is_ok(),
+        Err(_) => false,
+    }
 }

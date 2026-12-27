@@ -1,10 +1,10 @@
 {
  "bomFormat": "CycloneDX",
  "specVersion": "1.5",
- "serialNumber": "urn:uuid:b5f2647b-cd6a-42c0-9f05-19d0350a3054",
+ "serialNumber": "urn:uuid:d633dacf-2529-447c-b016-435e57d2eb8e",
  "version": 1,
  "metadata": {
-  "timestamp": "2026-12-27T12:53:59Z",
+  "timestamp": "2026-12-27T13:42:11Z",
   "component": {
    "type": "application",
    "name": "koshos",
@@ -31,6 +31,23 @@
   },
   {
    "type": "library",
+   "name": "argon2",
+   "version": "0.5.3",
+   "purl": "pkg:cargo/argon2@0.5.3",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "vcs",
+     "url": "https://github.com/RustCrypto/password-hashes/tree/master/argon2"
+    }
+   ]
+  },
+  {
+   "type": "library",
    "name": "autocfg",
    "version": "1.5.2",
    "purl": "pkg:cargo/autocfg@1.5.2",
@@ -48,6 +65,23 @@
   },
   {
    "type": "library",
+   "name": "base64ct",
+   "version": "1.8.3",
+   "purl": "pkg:cargo/base64ct@1.8.3",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "vcs",
+     "url": "https://github.com/RustCrypto/formats"
+    }
+   ]
+  },
+  {
+   "type": "library",
    "name": "bitflags",
    "version": "2.13.2",
    "purl": "pkg:cargo/bitflags@2.13.2",
@@ -60,6 +94,23 @@
     {
      "type": "vcs",
      "url": "https://github.com/bitflags/bitflags"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "blake2",
+   "version": "0.10.6",
+   "purl": "pkg:cargo/blake2@0.10.6",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "vcs",
+     "url": "https://github.com/RustCrypto/hashes"
     }
    ]
   },
@@ -389,6 +440,23 @@
   {
    "type": "library",
    "name": "getrandom",
+   "version": "0.2.17",
+   "purl": "pkg:cargo/getrandom@0.2.17",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "vcs",
+     "url": "https://github.com/rust-random/getrandom"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "getrandom",
    "version": "0.4.4",
    "purl": "pkg:cargo/getrandom@0.4.4",
    "licenses": [
@@ -626,6 +694,23 @@
   },
   {
    "type": "library",
+   "name": "password-hash",
+   "version": "0.5.0",
+   "purl": "pkg:cargo/password-hash@0.5.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "vcs",
+     "url": "https://github.com/RustCrypto/traits/tree/master/password-hash"
+    }
+   ]
+  },
+  {
+   "type": "library",
    "name": "pin-project-lite",
    "version": "0.2.19",
    "purl": "pkg:cargo/pin-project-lite@0.2.19",
@@ -706,6 +791,23 @@
     {
      "type": "vcs",
      "url": "https://github.com/r-efi/r-efi"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "rand_core",
+   "version": "0.6.4",
+   "purl": "pkg:cargo/rand_core@0.6.4",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "vcs",
+     "url": "https://github.com/rust-random/rand"
     }
    ]
   },
@@ -898,6 +1000,23 @@
   },
   {
    "type": "library",
+   "name": "subtle",
+   "version": "2.6.1",
+   "purl": "pkg:cargo/subtle@2.6.1",
+   "licenses": [
+    {
+     "expression": "BSD-3-Clause"
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "vcs",
+     "url": "https://github.com/dalek-cryptography/subtle"
+    }
+   ]
+  },
+  {
+   "type": "library",
    "name": "syn",
    "version": "2.0.119",
    "purl": "pkg:cargo/syn@2.0.119",
@@ -1046,6 +1165,23 @@
     {
      "type": "vcs",
      "url": "https://github.com/SergioBenitez/version_check"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "wasi",
+   "version": "0.11.1+wasi-snapshot-preview1",
+   "purl": "pkg:cargo/wasi@0.11.1+wasi-snapshot-preview1",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT"
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "vcs",
+     "url": "https://github.com/bytecodealliance/wasi"
     }
    ]
   },

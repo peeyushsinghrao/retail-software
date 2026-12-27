@@ -492,3 +492,24 @@ fn every_match_carries_its_caveats() {
     assert!(m.caveats.iter().any(|c| c.contains("Free goods")));
     assert!(m.caveats.iter().any(|c| c.contains("accountant")));
 }
+
+// ------------------------------------------------------------------ PINs
+
+#[test]
+fn pins_are_hashed_with_argon2id_and_only_the_right_one_verifies() {
+    let (hash, salt) = kosh_store::ops::hash_pin("123456");
+    assert!(
+        hash.starts_with("$argon2id$"),
+        "stored form must be an argon2id PHC string: {hash}"
+    );
+    assert!(!hash.contains("123456"), "the PIN itself is never stored");
+    assert!(kosh_store::ops::verify_pin("123456", &salt, &hash));
+    assert!(!kosh_store::ops::verify_pin("123457", &salt, &hash));
+    assert!(!kosh_store::ops::verify_pin("", &salt, &hash));
+    assert!(
+        !kosh_store::ops::verify_pin("123456", &salt, "not a hash"),
+        "a corrupt hash fails closed"
+    );
+    let (hash2, _) = kosh_store::ops::hash_pin("123456");
+    assert_ne!(hash, hash2, "the same PIN must hash differently each time");
+}

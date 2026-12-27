@@ -172,3 +172,49 @@ policy calls).
   roles bypass RLS.
 - The isolation guarantees were verified against local PostgreSQL, not against the hosted
   project.
+
+
+## 14. Final ledger (2026-12-27)
+
+Branch `claude/inspiring-goldberg-2t2sjs`. No PR opened, main untouched.
+
+### Verified here (command run, output read)
+| Item | Evidence |
+|---|---|
+| Rules engine | `cargo test --workspace` all green; 459 golden vectors identical natively and in WASM (`tools/wasm_check.mjs`); 4/4 mutation checks caught |
+| Local store | 17 + 22 + 10 tests; 1,000 SIGKILL-mid-commit runs, no partial sale (re-run after migration 002 and the argon2 change) |
+| GST/books | GSTR-1/3B tables reconcile to the trial balance; 10 tests, 5/5 mutants caught |
+| Controls | Period lock enforced by schema trigger and cannot be reopened; expenses; PO + three-way match; 22 tests, 6/6 mutants caught |
+| PINs | argon2id, OS random salt (`getrandom`), test covers wrong/corrupt/empty |
+| Gateway | 13 PostgreSQL integration tests: replay x100, gaps, tamper quarantine, cross-tenant read/write, fail-closed, pooled-connection leak (mutation-proven), append-only log |
+| Counter UI | 12 browser tests, keyboard-only checkout, offline and printer-failure paths |
+| Back office UI | 14 browser tests, 4/4 mutants caught |
+| Lint/format | `cargo fmt`, `cargo clippy --workspace --all-targets -D warnings` clean |
+| Supabase | Project `koshos-pilot`, Mumbai, free tier; schema applied; security advisors clean |
+
+### Built but NOT verified
+- Tauri shell (`apps/counter/src-tauri`): cannot compile here (no GTK/WebKit). Windows CI job added, **never run**.
+- All GitHub Actions workflows: **never run on GitHub**.
+- `commands.rs` logic that has no equivalent test (scan, hold/recall, print queue).
+
+### Not built (scope cut, said plainly)
+- Flutter owner app (no toolchain here).
+- Promotion and loyalty are in `kosh-core` with vectors but **not wired** into the counter, store or screens.
+- Label printing, licensing/activation, reminders, store-hub LAN mode.
+- Gateway endpoints the back office needs (`/v1/daybook`, `/stock`, `/khata`, `/gst`, `/pl`, `/trial-balance`, `/attention`): back office runs on a sample shop only.
+- Counter-to-gateway sync client (outbox exists locally; nothing sends it).
+- Purchase tax on direct receipts without a supplier invoice posts zero input GST.
+- Free goods show as "over-received" in the three-way match (stated in its caveats).
+
+### Security: open items before any real shop data
+1. **Device authentication is absent** (headers identify, do not authenticate). Gateway must not face the internet.
+2. `kosh_app` NOBYPASSRLS role not yet created on the hosted Supabase project.
+3. Isolation verified on local PostgreSQL, not on the hosted project.
+4. Database encryption at rest (SQLCipher/DPAPI) is a stub: `DevFileKeyStore` is development only.
+5. No `security-review` / `code-review` skill pass was run on the whole codebase.
+
+### External validation required
+Windows build/installer/signing and WebView2; real printer, scale, scanner, drawer; CA/accountant review of the posting matrix, GST tables and `review/KoshOS_accountant_CA_review_pack.docx`; DPDP wording; hosted-Postgres isolation re-test; first run of all CI.
+
+### Skills/tools actually used this stretch
+Playwright (pre-installed Chromium), Supabase MCP (create project, apply migration, advisors). No skill invoked.
