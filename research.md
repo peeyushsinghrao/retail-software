@@ -354,3 +354,29 @@ Run `python3 spikes/f1/models/backdating_models.py` for the model. **Distinguish
 
 ## C8. Limits of this spike
 Single synthetic company, one warehouse, two counters in one database, small data; no performance or load testing; no upgrade, multi-company or multi-database test; e-invoice, e-way bill, GSTR reports, barcode/weight items, loyalty, real printers and the POS UI's fiscal-position selection were not exercised; the placeholder PDF tool means invoice printing is unverified; the earlier unexplained 2,157.06 "loss" line (a closing run on a misconfigured database) did not reproduce and is treated as a setup artefact, not a finding.
+
+---
+
+# Part D — F-2 ingest spike (2026-12-27)
+
+Question F-1 could not answer: **can Odoo be the back office while KoshOS computes each sale's tax and its cost from the lot the counter actually picked?** Same isolated environment as F-1 (Odoo Community 19.0 @ `8cbf39884b28`, synthetic data, own database role). Scripts: `spikes/f1/tests/60_f2_ingest.py`, `61_f2_cogs.py`, `62_f2_pv.py`; results `spikes/f1/tests/results_f2.jsonl`. The rules engine was called through the real `kosh-eval` binary, not a re-implementation.
+
+| ID | Required behaviour | Status | Evidence |
+|---|---|---|---|
+| F2-1 | Odoo's own stock valuation can be switched off | **PASS** | product categories set to `periodic` (Odoo 19 offers `periodic` or `real_time`; there is no "manual") |
+| F2-2 | Odoo stores the same bill total and taxable value kosh-core computed | **PASS** | two-line GST-inclusive bill: kosh-core total 148400 paise / taxable 141334; Odoo 148400 / 141334; difference 0 |
+| F2-3 | a KoshOS per-sale cost can be written onto the Odoo stock move | **FAIL** | writing `stock.move.value_manual = 800.00` created a `product.value` revaluation row linked to the move, but `move.value` stayed at Odoo's own 300.00 and **no ledger entry was produced** (COGS 7621.11 and Inventory 81128.89 unchanged, 0 new account moves). Same with `periodic` and `real_time` |
+| F2-4 | a gateway that re-prices with kosh-core catches a tampered total | **PASS** | payload claimed 62000 paise, kosh-core said 52000, so the gateway rejects before Odoo sees it (F-1 B6 showed Odoo itself stores the claim unchecked) |
+| F2-5 | a dedicated always-open ingest session accepts events regardless of counter sessions | **PASS** | answers F-1 B4: the gateway owns one ingest session per business day |
+| F2-6 | a day total can be reconciled between the systems | **PASS** (weak) | both sides expose a per-day sum, so the check is mechanical. Equality here is by construction, not an independent agreement test |
+| F2-7 | Odoo can be the system of record for COGS while KoshOS computes it | **FAIL** | follows from F2-3: the two systems would hold different costs for the same sale |
+
+## D1. What this settles
+**Tax is not the problem; cost is.** Odoo accepts KoshOS's prices and tax to the paisa (F2-2), takes events through an ingest session (F2-5), and a validating gateway fixes the one real integrity hole F-1 found (F2-4). But Odoo keeps its own cost for every sale and will not take ours (F2-3). Attaching it for accounting would mean two different costs for the same sale, which is exactly the dual source of truth the owner ruled out, and F-1 already showed Odoo's own valuation drifting from its ledger after a backdated purchase (D6a, D6c).
+
+The owner's non-negotiable is that each sale keeps the cost it had when it was sold, and that a later cheaper purchase never rewrites past profit. `kosh-store` implements that and proves it (`the_cost_of_a_sold_item_never_changes_when_stock_is_bought_cheaper_later`, plus 1,000 crash runs with no partial sale).
+
+## D2. Decision
+**KoshOS owns costing, the stock ledger and the books natively.** Odoo is not attached for accounting. The hybrid is not adopted.
+
+What stays open rather than being closed by this: Odoo remains a candidate later for *purchasing paperwork and GST return preparation only*, where it holds no cost of its own. That would be a new spike with its own evidence, not a consequence of this one. Nothing in the product now depends on Odoo, and `spikes/f1/` is evaluation scaffolding, not shipped code.

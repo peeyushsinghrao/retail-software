@@ -350,7 +350,18 @@ Written after a mechanical check that found 30 of 98 P0 requirements with no exp
 
 Four gaps remain (INV-011 detail, PUR-011, ONB-002, NFR-004); three need owner answers (U-02, U-07).
 
-## 18. Foundation selection (recalculated after spike F-1) — PROPOSED, **not decided**
+## 18. Foundation selection — **DECIDED after spike F-2: option C, custom KoshOS**
+
+**Decision (2026-12-27, owner-approved build):** KoshOS owns the counter, the stock ledger,
+costing and the books. Odoo is **not** attached as a back office. Spike F-2 (`research.md`
+Part D) showed Odoo accepts KoshOS's prices and tax exactly (F2-2) but keeps its own cost for
+every sale and will not accept ours (F2-3, F2-7): attaching it would put two different costs
+on the same sale. The owner's rule that a sale keeps its transaction-time cost decides it.
+
+The scoring below is kept as the record of how the options compared before that evidence
+arrived. It is no longer the basis of the decision; F-2 is.
+
+### 18.0 Superseded scorecard (kept for the record)
 
 The earlier 82/100 hybrid score was a research hypothesis (`research.md` Part B). Spike F-1 (`research.md` Part C, 19.0 @ `8cbf39884b28`, synthetic data, isolated) tested Odoo directly; the earlier table is withdrawn. Scoring rule: 1–5; a 5 needs an executed test; a design that is not built is capped at 4; ERPNext is scored from reading code only and marked as such. All scores are judgement.
 

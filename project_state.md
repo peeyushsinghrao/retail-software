@@ -90,7 +90,7 @@ Playwright (runtime) is available. Connector tools for Gmail, Google Drive, Supa
 | 2 Licence audit | **Done for top-level licences** (read from files; 10 that GitHub could not classify read by hand) | `research.md` B1. Not done: transitive dependencies of selected libraries, OCR model licences, per-module OCA licences |
 | 3 Source inspection | **Partial**: 8 repos at L3 (implementation files read; an earlier line said 9, corrected), the rest L1/L2 | `research.md` B2 with file paths and commits |
 | 4 Subsystem comparison | Done on the inspected evidence | `research.md` B2, `integration_manifest.md` |
-| 5 Foundation selection | **Undecided after F-1.** The earlier 82/100 is withdrawn; recalculated D 68.2, B 65.2, C 61.4, A 52.6 (judgement, inside error) | `TRD.md` §18; spike F-2 approved (see §12) |
+| 5 Foundation selection | **DECIDED after F-2: option C (custom KoshOS).** Odoo takes our prices and tax exactly but keeps its own cost per sale and will not accept ours, so attaching it would mean two costs for one sale | `research.md` Part D; `TRD.md` §18 |
 | 6 Integration strategy | Proposed manifest, nothing copied | `integration_manifest.md`; `THIRD_PARTY_NOTICES.md` and `sbom.cdx.json` reflect only what is in the repo today |
 | 7–12 | Not started | Depend on the foundation decision |
 
@@ -122,3 +122,16 @@ Playwright (runtime) is available. Connector tools for Gmail, Google Drive, Supa
 - Foundation: "do whatever is best" for custom + F-2 + Odoo, so: native counter, ledger and rules engine first; F-2 run early; each back-office domain gets exactly one implementation (Odoo or native) chosen by F-2.
 - Cloud: create a Supabase project, **free tier, Mumbai region**; stop and ask if Mumbai is unavailable. Development and tests use local PostgreSQL.
 - Plan of record: `/root/.claude/plans/` run plan (milestones M0–M9); progress is logged below as each milestone finishes.
+
+## 13. Build log (milestones)
+
+| Milestone | Status | Evidence |
+|---|---|---|
+| M0 Housekeeping | Done | stale score corrected, approvals recorded (§12) |
+| M1 Rules engine | **Done** | `crates/kosh-core` split into money, units, tax, costing, promo, loyalty, posting, series. 457 golden vectors from the independent Python oracle (`tools/gen_vectors.py`) pass natively and in WASM; 4 deliberate mutations all caught; `kosh-eval` CLI added |
+| M2 Local store | **Done** | `crates/kosh-store`: schema enforces immutable posted documents, append-only stock ledger, non-negative balanced journal lines, hash-chained audit. 17 behaviour tests pass. **1,000 SIGKILL-during-commit runs committed 5,818 sales with no partial sale** (`tests/fault_injection.rs`, now in CI at 200 runs) |
+| M5 Spike F-2 | **Done** | `research.md` Part D: 5 PASS, 2 FAIL. Decided the foundation |
+| M3 Counter app | Not started | |
+| M6 Gateway, Supabase | Not started | |
+| M4/M7/M8 Back office, owner apps, P1 | Not started | |
+| M9 Quality and final ledger | Not started | |
