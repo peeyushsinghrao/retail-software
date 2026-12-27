@@ -1,0 +1,885 @@
+{
+ "cases": [
+  {
+   "expected": {
+    "cogs": 8333
+   },
+   "input": {
+    "qty_base": 1,
+    "received_qty_base": 12,
+    "total_cost": 100000
+   },
+   "name": "cogs 0"
+  },
+  {
+   "expected": {
+    "cogs": 100
+   },
+   "input": {
+    "qty_base": 1,
+    "received_qty_base": 999,
+    "total_cost": 100000
+   },
+   "name": "cogs 1"
+  },
+  {
+   "expected": {
+    "cogs": 58333
+   },
+   "input": {
+    "qty_base": 7,
+    "received_qty_base": 12,
+    "total_cost": 99999
+   },
+   "name": "cogs 2"
+  },
+  {
+   "expected": {
+    "cogs": 1750
+   },
+   "input": {
+    "qty_base": 7,
+    "received_qty_base": 1000,
+    "total_cost": 250000
+   },
+   "name": "cogs 3"
+  },
+  {
+   "expected": {
+    "cogs": 100000
+   },
+   "input": {
+    "qty_base": 1000,
+    "received_qty_base": 1000,
+    "total_cost": 100000
+   },
+   "name": "cogs 4"
+  },
+  {
+   "expected": {
+    "cogs": 123457
+   },
+   "input": {
+    "qty_base": 1000,
+    "received_qty_base": 1000,
+    "total_cost": 123457
+   },
+   "name": "cogs 5"
+  },
+  {
+   "expected": {
+    "cogs": -617
+   },
+   "input": {
+    "qty_base": -5,
+    "received_qty_base": 1000,
+    "total_cost": 123457
+   },
+   "name": "cogs 6"
+  },
+  {
+   "expected": {
+    "cogs": 58333
+   },
+   "input": {
+    "qty_base": 7,
+    "received_qty_base": 12,
+    "total_cost": 100000
+   },
+   "name": "cogs 7"
+  },
+  {
+   "expected": {
+    "cogs": 250
+   },
+   "input": {
+    "qty_base": 1,
+    "received_qty_base": 1000,
+    "total_cost": 250000
+   },
+   "name": "cogs 8"
+  },
+  {
+   "expected": {
+    "cogs": 58333
+   },
+   "input": {
+    "qty_base": 7,
+    "received_qty_base": 12,
+    "total_cost": 99999
+   },
+   "name": "cogs 9"
+  },
+  {
+   "expected": {
+    "cogs": 4000
+   },
+   "input": {
+    "qty_base": 1000,
+    "received_qty_base": 25000,
+    "total_cost": 100000
+   },
+   "name": "cogs 10"
+  },
+  {
+   "expected": {
+    "cogs": -500
+   },
+   "input": {
+    "qty_base": -5,
+    "received_qty_base": 1000,
+    "total_cost": 99999
+   },
+   "name": "cogs 11"
+  },
+  {
+   "expected": {
+    "cogs": 2775000
+   },
+   "input": {
+    "qty_base": 333,
+    "received_qty_base": 12,
+    "total_cost": 100000
+   },
+   "name": "cogs 12"
+  },
+  {
+   "expected": {
+    "cogs": 2774972
+   },
+   "input": {
+    "qty_base": 333,
+    "received_qty_base": 12,
+    "total_cost": 99999
+   },
+   "name": "cogs 13"
+  },
+  {
+   "expected": {
+    "cogs": 3425932
+   },
+   "input": {
+    "qty_base": 333,
+    "received_qty_base": 12,
+    "total_cost": 123457
+   },
+   "name": "cogs 14"
+  },
+  {
+   "expected": {
+    "cogs": 100100
+   },
+   "input": {
+    "qty_base": 1000,
+    "received_qty_base": 999,
+    "total_cost": 100000
+   },
+   "name": "cogs 15"
+  },
+  {
+   "expected": {
+    "cogs": 20833
+   },
+   "input": {
+    "qty_base": 1,
+    "received_qty_base": 12,
+    "total_cost": 250000
+   },
+   "name": "cogs 16"
+  },
+  {
+   "expected": {
+    "cogs": 8333333
+   },
+   "input": {
+    "qty_base": 1000,
+    "received_qty_base": 12,
+    "total_cost": 100000
+   },
+   "name": "cogs 17"
+  },
+  {
+   "expected": {
+    "cogs": 2775000
+   },
+   "input": {
+    "qty_base": 333,
+    "received_qty_base": 12,
+    "total_cost": 100000
+   },
+   "name": "cogs 18"
+  },
+  {
+   "expected": {
+    "cogs": 8333250
+   },
+   "input": {
+    "qty_base": 1000,
+    "received_qty_base": 12,
+    "total_cost": 99999
+   },
+   "name": "cogs 19"
+  },
+  {
+   "expected": {
+    "cogs": 83333
+   },
+   "input": {
+    "qty_base": 333,
+    "received_qty_base": 999,
+    "total_cost": 250000
+   },
+   "name": "cogs 20"
+  },
+  {
+   "expected": {
+    "cogs": 1332
+   },
+   "input": {
+    "qty_base": 333,
+    "received_qty_base": 25000,
+    "total_cost": 99999
+   },
+   "name": "cogs 21"
+  },
+  {
+   "expected": {
+    "cogs": 2775000
+   },
+   "input": {
+    "qty_base": 333,
+    "received_qty_base": 12,
+    "total_cost": 100000
+   },
+   "name": "cogs 22"
+  },
+  {
+   "expected": {
+    "cogs": 100
+   },
+   "input": {
+    "qty_base": 1,
+    "received_qty_base": 999,
+    "total_cost": 99999
+   },
+   "name": "cogs 23"
+  },
+  {
+   "expected": {
+    "cogs": 20833
+   },
+   "input": {
+    "qty_base": 1,
+    "received_qty_base": 12,
+    "total_cost": 250000
+   },
+   "name": "cogs 24"
+  },
+  {
+   "expected": {
+    "cogs": 6937500
+   },
+   "input": {
+    "qty_base": 333,
+    "received_qty_base": 12,
+    "total_cost": 250000
+   },
+   "name": "cogs 25"
+  },
+  {
+   "expected": {
+    "cogs": 41152
+   },
+   "input": {
+    "qty_base": 333,
+    "received_qty_base": 999,
+    "total_cost": 123457
+   },
+   "name": "cogs 26"
+  },
+  {
+   "expected": {
+    "cogs": 2775000
+   },
+   "input": {
+    "qty_base": 333,
+    "received_qty_base": 12,
+    "total_cost": 100000
+   },
+   "name": "cogs 27"
+  },
+  {
+   "expected": {
+    "cogs": -41667
+   },
+   "input": {
+    "qty_base": -5,
+    "received_qty_base": 12,
+    "total_cost": 100000
+   },
+   "name": "cogs 28"
+  },
+  {
+   "expected": {
+    "cogs": -617
+   },
+   "input": {
+    "qty_base": -5,
+    "received_qty_base": 1000,
+    "total_cost": 123457
+   },
+   "name": "cogs 29"
+  },
+  {
+   "expected": {
+    "cogs": 28
+   },
+   "input": {
+    "qty_base": 7,
+    "received_qty_base": 25000,
+    "total_cost": 100000
+   },
+   "name": "cogs 30"
+  },
+  {
+   "expected": {
+    "cogs": 100
+   },
+   "input": {
+    "qty_base": 1,
+    "received_qty_base": 999,
+    "total_cost": 99999
+   },
+   "name": "cogs 31"
+  },
+  {
+   "expected": {
+    "cogs": 100100
+   },
+   "input": {
+    "qty_base": 1000,
+    "received_qty_base": 999,
+    "total_cost": 100000
+   },
+   "name": "cogs 32"
+  },
+  {
+   "expected": {
+    "cogs": 4000
+   },
+   "input": {
+    "qty_base": 1000,
+    "received_qty_base": 25000,
+    "total_cost": 100000
+   },
+   "name": "cogs 33"
+  },
+  {
+   "expected": {
+    "cogs": -25
+   },
+   "input": {
+    "qty_base": -5,
+    "received_qty_base": 25000,
+    "total_cost": 123457
+   },
+   "name": "cogs 34"
+  },
+  {
+   "expected": {
+    "cogs": 4
+   },
+   "input": {
+    "qty_base": 1,
+    "received_qty_base": 25000,
+    "total_cost": 99999
+   },
+   "name": "cogs 35"
+  },
+  {
+   "expected": {
+    "cogs": 1332
+   },
+   "input": {
+    "qty_base": 333,
+    "received_qty_base": 25000,
+    "total_cost": 100000
+   },
+   "name": "cogs 36"
+  },
+  {
+   "expected": {
+    "cogs": 3330
+   },
+   "input": {
+    "qty_base": 333,
+    "received_qty_base": 25000,
+    "total_cost": 250000
+   },
+   "name": "cogs 37"
+  },
+  {
+   "expected": {
+    "cogs": 41111
+   },
+   "input": {
+    "qty_base": 333,
+    "received_qty_base": 1000,
+    "total_cost": 123457
+   },
+   "name": "cogs 38"
+  },
+  {
+   "expected": {
+    "cogs": 6937500
+   },
+   "input": {
+    "qty_base": 333,
+    "received_qty_base": 12,
+    "total_cost": 250000
+   },
+   "name": "cogs 39"
+  },
+  {
+   "expected": {
+    "cogs": 250
+   },
+   "input": {
+    "qty_base": 1,
+    "received_qty_base": 1000,
+    "total_cost": 250000
+   },
+   "name": "cogs 40"
+  },
+  {
+   "expected": {
+    "cogs": -51440
+   },
+   "input": {
+    "qty_base": -5,
+    "received_qty_base": 12,
+    "total_cost": 123457
+   },
+   "name": "cogs 41"
+  },
+  {
+   "expected": {
+    "cogs": 10
+   },
+   "input": {
+    "qty_base": 1,
+    "received_qty_base": 25000,
+    "total_cost": 250000
+   },
+   "name": "cogs 42"
+  },
+  {
+   "expected": {
+    "cogs": 700
+   },
+   "input": {
+    "qty_base": 7,
+    "received_qty_base": 1000,
+    "total_cost": 100000
+   },
+   "name": "cogs 43"
+  },
+  {
+   "expected": {
+    "cogs": -104167
+   },
+   "input": {
+    "qty_base": -5,
+    "received_qty_base": 12,
+    "total_cost": 250000
+   },
+   "name": "cogs 44"
+  },
+  {
+   "expected": {
+    "cogs": -41666
+   },
+   "input": {
+    "qty_base": -5,
+    "received_qty_base": 12,
+    "total_cost": 99999
+   },
+   "name": "cogs 45"
+  },
+  {
+   "expected": {
+    "cogs": -41667
+   },
+   "input": {
+    "qty_base": -5,
+    "received_qty_base": 12,
+    "total_cost": 100000
+   },
+   "name": "cogs 46"
+  },
+  {
+   "expected": {
+    "cogs": 700
+   },
+   "input": {
+    "qty_base": 7,
+    "received_qty_base": 1000,
+    "total_cost": 99999
+   },
+   "name": "cogs 47"
+  },
+  {
+   "expected": {
+    "cogs": 10
+   },
+   "input": {
+    "qty_base": 1,
+    "received_qty_base": 25000,
+    "total_cost": 250000
+   },
+   "name": "cogs 48"
+  },
+  {
+   "expected": {
+    "cogs": 1332
+   },
+   "input": {
+    "qty_base": 333,
+    "received_qty_base": 25000,
+    "total_cost": 99999
+   },
+   "name": "cogs 49"
+  },
+  {
+   "expected": {
+    "cogs": 83333
+   },
+   "input": {
+    "qty_base": 333,
+    "received_qty_base": 999,
+    "total_cost": 250000
+   },
+   "name": "cogs 50"
+  },
+  {
+   "expected": {
+    "cogs": 1752
+   },
+   "input": {
+    "qty_base": 7,
+    "received_qty_base": 999,
+    "total_cost": 250000
+   },
+   "name": "cogs 51"
+  },
+  {
+   "expected": {
+    "cogs": 701
+   },
+   "input": {
+    "qty_base": 7,
+    "received_qty_base": 999,
+    "total_cost": 99999
+   },
+   "name": "cogs 52"
+  },
+  {
+   "expected": {
+    "cogs": 10288
+   },
+   "input": {
+    "qty_base": 1,
+    "received_qty_base": 12,
+    "total_cost": 123457
+   },
+   "name": "cogs 53"
+  },
+  {
+   "expected": {
+    "cogs": 35
+   },
+   "input": {
+    "qty_base": 7,
+    "received_qty_base": 25000,
+    "total_cost": 123457
+   },
+   "name": "cogs 54"
+  },
+  {
+   "expected": {
+    "cogs": -500
+   },
+   "input": {
+    "qty_base": -5,
+    "received_qty_base": 999,
+    "total_cost": 99999
+   },
+   "name": "cogs 55"
+  },
+  {
+   "expected": {
+    "cogs": 35
+   },
+   "input": {
+    "qty_base": 7,
+    "received_qty_base": 25000,
+    "total_cost": 123457
+   },
+   "name": "cogs 56"
+  },
+  {
+   "expected": {
+    "cogs": 4000
+   },
+   "input": {
+    "qty_base": 1000,
+    "received_qty_base": 25000,
+    "total_cost": 100000
+   },
+   "name": "cogs 57"
+  },
+  {
+   "expected": {
+    "cogs": 100
+   },
+   "input": {
+    "qty_base": 1,
+    "received_qty_base": 1000,
+    "total_cost": 99999
+   },
+   "name": "cogs 58"
+  },
+  {
+   "expected": {
+    "cogs": 123
+   },
+   "input": {
+    "qty_base": 1,
+    "received_qty_base": 1000,
+    "total_cost": 123457
+   },
+   "name": "cogs 59"
+  },
+  {
+   "expected": {
+    "cogs": 865
+   },
+   "input": {
+    "qty_base": 7,
+    "received_qty_base": 999,
+    "total_cost": 123457
+   },
+   "name": "cogs 60"
+  },
+  {
+   "expected": {
+    "cogs": 20833
+   },
+   "input": {
+    "qty_base": 1,
+    "received_qty_base": 12,
+    "total_cost": 250000
+   },
+   "name": "cogs 61"
+  },
+  {
+   "expected": {
+    "cogs": 83250
+   },
+   "input": {
+    "qty_base": 333,
+    "received_qty_base": 1000,
+    "total_cost": 250000
+   },
+   "name": "cogs 62"
+  },
+  {
+   "expected": {
+    "cogs": 41111
+   },
+   "input": {
+    "qty_base": 333,
+    "received_qty_base": 1000,
+    "total_cost": 123457
+   },
+   "name": "cogs 63"
+  },
+  {
+   "expected": {
+    "cogs": 2775000
+   },
+   "input": {
+    "qty_base": 333,
+    "received_qty_base": 12,
+    "total_cost": 100000
+   },
+   "name": "cogs 64"
+  },
+  {
+   "expected": {
+    "cogs": 250250
+   },
+   "input": {
+    "qty_base": 1000,
+    "received_qty_base": 999,
+    "total_cost": 250000
+   },
+   "name": "cogs 65"
+  },
+  {
+   "expected": {
+    "cogs": 35
+   },
+   "input": {
+    "qty_base": 7,
+    "received_qty_base": 25000,
+    "total_cost": 123457
+   },
+   "name": "cogs 66"
+  },
+  {
+   "expected": {
+    "cogs": 3425932
+   },
+   "input": {
+    "qty_base": 333,
+    "received_qty_base": 12,
+    "total_cost": 123457
+   },
+   "name": "cogs 67"
+  },
+  {
+   "expected": {
+    "cogs": -500
+   },
+   "input": {
+    "qty_base": -5,
+    "received_qty_base": 1000,
+    "total_cost": 100000
+   },
+   "name": "cogs 68"
+  },
+  {
+   "expected": {
+    "cogs": 4
+   },
+   "input": {
+    "qty_base": 1,
+    "received_qty_base": 25000,
+    "total_cost": 99999
+   },
+   "name": "cogs 69"
+  },
+  {
+   "expected": {
+    "cogs": -104167
+   },
+   "input": {
+    "qty_base": -5,
+    "received_qty_base": 12,
+    "total_cost": 250000
+   },
+   "name": "cogs 70"
+  },
+  {
+   "expected": {
+    "cogs": 100
+   },
+   "input": {
+    "qty_base": 1,
+    "received_qty_base": 1000,
+    "total_cost": 100000
+   },
+   "name": "cogs 71"
+  },
+  {
+   "expected": {
+    "cogs": 701
+   },
+   "input": {
+    "qty_base": 7,
+    "received_qty_base": 999,
+    "total_cost": 99999
+   },
+   "name": "cogs 72"
+  },
+  {
+   "expected": {
+    "cogs": 123
+   },
+   "input": {
+    "qty_base": 1,
+    "received_qty_base": 1000,
+    "total_cost": 123457
+   },
+   "name": "cogs 73"
+  },
+  {
+   "expected": {
+    "cogs": -501
+   },
+   "input": {
+    "qty_base": -5,
+    "received_qty_base": 999,
+    "total_cost": 100000
+   },
+   "name": "cogs 74"
+  },
+  {
+   "expected": {
+    "cogs": 4000
+   },
+   "input": {
+    "qty_base": 1000,
+    "received_qty_base": 25000,
+    "total_cost": 99999
+   },
+   "name": "cogs 75"
+  },
+  {
+   "expected": {
+    "cogs": 99999
+   },
+   "input": {
+    "qty_base": 1000,
+    "received_qty_base": 1000,
+    "total_cost": 99999
+   },
+   "name": "cogs 76"
+  },
+  {
+   "expected": {
+    "cogs": -1250
+   },
+   "input": {
+    "qty_base": -5,
+    "received_qty_base": 1000,
+    "total_cost": 250000
+   },
+   "name": "cogs 77"
+  },
+  {
+   "expected": {
+    "cogs": 100000
+   },
+   "input": {
+    "qty_base": 1000,
+    "received_qty_base": 1000,
+    "total_cost": 100000
+   },
+   "name": "cogs 78"
+  },
+  {
+   "expected": {
+    "cogs": 6937500
+   },
+   "input": {
+    "qty_base": 333,
+    "received_qty_base": 12,
+    "total_cost": 250000
+   },
+   "name": "cogs 79"
+  }
+ ],
+ "description": "Generated by tools/gen_vectors.py (independent oracle). Do not edit by hand."
+}

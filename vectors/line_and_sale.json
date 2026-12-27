@@ -1,0 +1,8927 @@
+{
+ "cases": [
+  {
+   "expected": {
+    "cgst": 26,
+    "lines": [
+     {
+      "amount": 1010,
+      "cgst": 26,
+      "sgst": 25,
+      "taxable": 1010,
+      "total": 1061
+     }
+    ],
+    "round_off": 0,
+    "sgst": 25,
+    "taxable": 1010,
+    "total": 1061,
+    "total_before_round": 1061
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 1,
+      "rate_bps": 500,
+      "unit_price": 1010
+     }
+    ],
+    "round_mode": "none"
+   },
+   "name": "half paisa up, exclusive 5% [none]"
+  },
+  {
+   "expected": {
+    "cgst": 900,
+    "lines": [
+     {
+      "amount": 11800,
+      "cgst": 900,
+      "sgst": 900,
+      "taxable": 10000,
+      "total": 11800
+     }
+    ],
+    "round_off": 0,
+    "sgst": 900,
+    "taxable": 10000,
+    "total": 11800,
+    "total_before_round": 11800
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 1,
+      "rate_bps": 1800,
+      "unit_price": 11800
+     }
+    ],
+    "round_mode": "none"
+   },
+   "name": "inclusive 18% on 118.00 [none]"
+  },
+  {
+   "expected": {
+    "cgst": 238,
+    "lines": [
+     {
+      "amount": 9999,
+      "cgst": 238,
+      "sgst": 238,
+      "taxable": 9523,
+      "total": 9999
+     }
+    ],
+    "round_off": 0,
+    "sgst": 238,
+    "taxable": 9523,
+    "total": 9999,
+    "total_before_round": 9999
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 1,
+      "rate_bps": 500,
+      "unit_price": 9999
+     }
+    ],
+    "round_mode": "none"
+   },
+   "name": "inclusive odd paise 5% on 99.99 [none]"
+  },
+  {
+   "expected": {
+    "cgst": 0,
+    "lines": [
+     {
+      "amount": 5688,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 5688,
+      "total": 5688
+     }
+    ],
+    "round_off": 0,
+    "sgst": 0,
+    "taxable": 5688,
+    "total": 5688,
+    "total_before_round": 5688
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": 1250,
+      "rate_bps": 0,
+      "unit_price": 4550
+     }
+    ],
+    "round_mode": "none"
+   },
+   "name": "weighed 1.250 kg at 45.50/kg [none]"
+  },
+  {
+   "expected": {
+    "cgst": 80,
+    "lines": [
+     {
+      "amount": 3330,
+      "cgst": 80,
+      "sgst": 79,
+      "taxable": 3171,
+      "total": 3330
+     }
+    ],
+    "round_off": 0,
+    "sgst": 79,
+    "taxable": 3171,
+    "total": 3330,
+    "total_before_round": 3330
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": true,
+      "qty_base": 333,
+      "rate_bps": 500,
+      "unit_price": 9999
+     }
+    ],
+    "round_mode": "none"
+   },
+   "name": "weighed 333 g at 99.99/kg inclusive 5% [none]"
+  },
+  {
+   "expected": {
+    "cgst": -26,
+    "lines": [
+     {
+      "amount": -1010,
+      "cgst": -26,
+      "sgst": -25,
+      "taxable": -1010,
+      "total": -1061
+     }
+    ],
+    "round_off": 0,
+    "sgst": -25,
+    "taxable": -1010,
+    "total": -1061,
+    "total_before_round": -1061
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": -1,
+      "rate_bps": 500,
+      "unit_price": 1010
+     }
+    ],
+    "round_mode": "none"
+   },
+   "name": "return of one item reverses sale [none]"
+  },
+  {
+   "expected": {
+    "cgst": 0,
+    "lines": [
+     {
+      "amount": 5000,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 0,
+      "total": 0
+     }
+    ],
+    "round_off": 0,
+    "sgst": 0,
+    "taxable": 0,
+    "total": 0,
+    "total_before_round": 0
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 5000,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 1,
+      "rate_bps": 1800,
+      "unit_price": 5000
+     }
+    ],
+    "round_mode": "none"
+   },
+   "name": "full discount [none]"
+  },
+  {
+   "expected": {
+    "cgst": 0,
+    "lines": [
+     {
+      "amount": 9999,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 9999,
+      "total": 9999
+     }
+    ],
+    "round_off": 0,
+    "sgst": 0,
+    "taxable": 9999,
+    "total": 9999,
+    "total_before_round": 9999
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 3,
+      "rate_bps": 0,
+      "unit_price": 3333
+     }
+    ],
+    "round_mode": "none"
+   },
+   "name": "zero rate [none]"
+  },
+  {
+   "expected": {
+    "cgst": 26,
+    "lines": [
+     {
+      "amount": 1010,
+      "cgst": 26,
+      "sgst": 25,
+      "taxable": 1010,
+      "total": 1061
+     }
+    ],
+    "round_off": 39,
+    "sgst": 25,
+    "taxable": 1010,
+    "total": 1100,
+    "total_before_round": 1061
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 1,
+      "rate_bps": 500,
+      "unit_price": 1010
+     }
+    ],
+    "round_mode": "rupee"
+   },
+   "name": "half paisa up, exclusive 5% [rupee]"
+  },
+  {
+   "expected": {
+    "cgst": 900,
+    "lines": [
+     {
+      "amount": 11800,
+      "cgst": 900,
+      "sgst": 900,
+      "taxable": 10000,
+      "total": 11800
+     }
+    ],
+    "round_off": 0,
+    "sgst": 900,
+    "taxable": 10000,
+    "total": 11800,
+    "total_before_round": 11800
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 1,
+      "rate_bps": 1800,
+      "unit_price": 11800
+     }
+    ],
+    "round_mode": "rupee"
+   },
+   "name": "inclusive 18% on 118.00 [rupee]"
+  },
+  {
+   "expected": {
+    "cgst": 238,
+    "lines": [
+     {
+      "amount": 9999,
+      "cgst": 238,
+      "sgst": 238,
+      "taxable": 9523,
+      "total": 9999
+     }
+    ],
+    "round_off": 1,
+    "sgst": 238,
+    "taxable": 9523,
+    "total": 10000,
+    "total_before_round": 9999
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 1,
+      "rate_bps": 500,
+      "unit_price": 9999
+     }
+    ],
+    "round_mode": "rupee"
+   },
+   "name": "inclusive odd paise 5% on 99.99 [rupee]"
+  },
+  {
+   "expected": {
+    "cgst": 0,
+    "lines": [
+     {
+      "amount": 5688,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 5688,
+      "total": 5688
+     }
+    ],
+    "round_off": 12,
+    "sgst": 0,
+    "taxable": 5688,
+    "total": 5700,
+    "total_before_round": 5688
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": 1250,
+      "rate_bps": 0,
+      "unit_price": 4550
+     }
+    ],
+    "round_mode": "rupee"
+   },
+   "name": "weighed 1.250 kg at 45.50/kg [rupee]"
+  },
+  {
+   "expected": {
+    "cgst": 80,
+    "lines": [
+     {
+      "amount": 3330,
+      "cgst": 80,
+      "sgst": 79,
+      "taxable": 3171,
+      "total": 3330
+     }
+    ],
+    "round_off": -30,
+    "sgst": 79,
+    "taxable": 3171,
+    "total": 3300,
+    "total_before_round": 3330
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": true,
+      "qty_base": 333,
+      "rate_bps": 500,
+      "unit_price": 9999
+     }
+    ],
+    "round_mode": "rupee"
+   },
+   "name": "weighed 333 g at 99.99/kg inclusive 5% [rupee]"
+  },
+  {
+   "expected": {
+    "cgst": -26,
+    "lines": [
+     {
+      "amount": -1010,
+      "cgst": -26,
+      "sgst": -25,
+      "taxable": -1010,
+      "total": -1061
+     }
+    ],
+    "round_off": -39,
+    "sgst": -25,
+    "taxable": -1010,
+    "total": -1100,
+    "total_before_round": -1061
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": -1,
+      "rate_bps": 500,
+      "unit_price": 1010
+     }
+    ],
+    "round_mode": "rupee"
+   },
+   "name": "return of one item reverses sale [rupee]"
+  },
+  {
+   "expected": {
+    "cgst": 0,
+    "lines": [
+     {
+      "amount": 5000,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 0,
+      "total": 0
+     }
+    ],
+    "round_off": 0,
+    "sgst": 0,
+    "taxable": 0,
+    "total": 0,
+    "total_before_round": 0
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 5000,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 1,
+      "rate_bps": 1800,
+      "unit_price": 5000
+     }
+    ],
+    "round_mode": "rupee"
+   },
+   "name": "full discount [rupee]"
+  },
+  {
+   "expected": {
+    "cgst": 0,
+    "lines": [
+     {
+      "amount": 9999,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 9999,
+      "total": 9999
+     }
+    ],
+    "round_off": 1,
+    "sgst": 0,
+    "taxable": 9999,
+    "total": 10000,
+    "total_before_round": 9999
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 3,
+      "rate_bps": 0,
+      "unit_price": 3333
+     }
+    ],
+    "round_mode": "rupee"
+   },
+   "name": "zero rate [rupee]"
+  },
+  {
+   "expected": {
+    "cgst": 26,
+    "lines": [
+     {
+      "amount": 1010,
+      "cgst": 26,
+      "sgst": 25,
+      "taxable": 1010,
+      "total": 1061
+     }
+    ],
+    "round_off": -11,
+    "sgst": 25,
+    "taxable": 1010,
+    "total": 1050,
+    "total_before_round": 1061
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 1,
+      "rate_bps": 500,
+      "unit_price": 1010
+     }
+    ],
+    "round_mode": "fifty"
+   },
+   "name": "half paisa up, exclusive 5% [fifty]"
+  },
+  {
+   "expected": {
+    "cgst": 900,
+    "lines": [
+     {
+      "amount": 11800,
+      "cgst": 900,
+      "sgst": 900,
+      "taxable": 10000,
+      "total": 11800
+     }
+    ],
+    "round_off": 0,
+    "sgst": 900,
+    "taxable": 10000,
+    "total": 11800,
+    "total_before_round": 11800
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 1,
+      "rate_bps": 1800,
+      "unit_price": 11800
+     }
+    ],
+    "round_mode": "fifty"
+   },
+   "name": "inclusive 18% on 118.00 [fifty]"
+  },
+  {
+   "expected": {
+    "cgst": 238,
+    "lines": [
+     {
+      "amount": 9999,
+      "cgst": 238,
+      "sgst": 238,
+      "taxable": 9523,
+      "total": 9999
+     }
+    ],
+    "round_off": 1,
+    "sgst": 238,
+    "taxable": 9523,
+    "total": 10000,
+    "total_before_round": 9999
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 1,
+      "rate_bps": 500,
+      "unit_price": 9999
+     }
+    ],
+    "round_mode": "fifty"
+   },
+   "name": "inclusive odd paise 5% on 99.99 [fifty]"
+  },
+  {
+   "expected": {
+    "cgst": 0,
+    "lines": [
+     {
+      "amount": 5688,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 5688,
+      "total": 5688
+     }
+    ],
+    "round_off": 12,
+    "sgst": 0,
+    "taxable": 5688,
+    "total": 5700,
+    "total_before_round": 5688
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": 1250,
+      "rate_bps": 0,
+      "unit_price": 4550
+     }
+    ],
+    "round_mode": "fifty"
+   },
+   "name": "weighed 1.250 kg at 45.50/kg [fifty]"
+  },
+  {
+   "expected": {
+    "cgst": 80,
+    "lines": [
+     {
+      "amount": 3330,
+      "cgst": 80,
+      "sgst": 79,
+      "taxable": 3171,
+      "total": 3330
+     }
+    ],
+    "round_off": 20,
+    "sgst": 79,
+    "taxable": 3171,
+    "total": 3350,
+    "total_before_round": 3330
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": true,
+      "qty_base": 333,
+      "rate_bps": 500,
+      "unit_price": 9999
+     }
+    ],
+    "round_mode": "fifty"
+   },
+   "name": "weighed 333 g at 99.99/kg inclusive 5% [fifty]"
+  },
+  {
+   "expected": {
+    "cgst": -26,
+    "lines": [
+     {
+      "amount": -1010,
+      "cgst": -26,
+      "sgst": -25,
+      "taxable": -1010,
+      "total": -1061
+     }
+    ],
+    "round_off": 11,
+    "sgst": -25,
+    "taxable": -1010,
+    "total": -1050,
+    "total_before_round": -1061
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": -1,
+      "rate_bps": 500,
+      "unit_price": 1010
+     }
+    ],
+    "round_mode": "fifty"
+   },
+   "name": "return of one item reverses sale [fifty]"
+  },
+  {
+   "expected": {
+    "cgst": 0,
+    "lines": [
+     {
+      "amount": 5000,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 0,
+      "total": 0
+     }
+    ],
+    "round_off": 0,
+    "sgst": 0,
+    "taxable": 0,
+    "total": 0,
+    "total_before_round": 0
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 5000,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 1,
+      "rate_bps": 1800,
+      "unit_price": 5000
+     }
+    ],
+    "round_mode": "fifty"
+   },
+   "name": "full discount [fifty]"
+  },
+  {
+   "expected": {
+    "cgst": 0,
+    "lines": [
+     {
+      "amount": 9999,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 9999,
+      "total": 9999
+     }
+    ],
+    "round_off": 1,
+    "sgst": 0,
+    "taxable": 9999,
+    "total": 10000,
+    "total_before_round": 9999
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 3,
+      "rate_bps": 0,
+      "unit_price": 3333
+     }
+    ],
+    "round_mode": "fifty"
+   },
+   "name": "zero rate [fifty]"
+  },
+  {
+   "expected": {
+    "cgst": 907463,
+    "lines": [
+     {
+      "amount": 0,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 0,
+      "total": 0
+     },
+     {
+      "amount": 250,
+      "cgst": 7,
+      "sgst": 6,
+      "taxable": 250,
+      "total": 263
+     },
+     {
+      "amount": -249750,
+      "cgst": -14985,
+      "sgst": -14985,
+      "taxable": -249750,
+      "total": -279720
+     },
+     {
+      "amount": 5208333,
+      "cgst": 744048,
+      "sgst": 744047,
+      "taxable": 3720238,
+      "total": 5208333
+     },
+     {
+      "amount": 1248750,
+      "cgst": 178393,
+      "sgst": 178393,
+      "taxable": 891964,
+      "total": 1248750
+     },
+     {
+      "amount": 1,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 1,
+      "total": 1
+     }
+    ],
+    "round_off": -27,
+    "sgst": 907461,
+    "taxable": 4362703,
+    "total": 6177600,
+    "total_before_round": 6177627
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": true,
+      "qty_base": 2,
+      "rate_bps": 500,
+      "unit_price": 199
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": 250,
+      "rate_bps": 500,
+      "unit_price": 999
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": -250,
+      "rate_bps": 1200,
+      "unit_price": 999
+     },
+     {
+      "discount": 0,
+      "factor": 12,
+      "inclusive": true,
+      "qty_base": 1250,
+      "rate_bps": 4000,
+      "unit_price": 50000
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 1250,
+      "rate_bps": 4000,
+      "unit_price": 999
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": true,
+      "qty_base": 2,
+      "rate_bps": 1800,
+      "unit_price": 250
+     }
+    ],
+    "round_mode": "rupee"
+   },
+   "name": "random sale 0"
+  },
+  {
+   "expected": {
+    "cgst": 6,
+    "lines": [
+     {
+      "amount": 250,
+      "cgst": 6,
+      "sgst": 6,
+      "taxable": 102,
+      "total": 114
+     }
+    ],
+    "round_off": 0,
+    "sgst": 6,
+    "taxable": 102,
+    "total": 114,
+    "total_before_round": 114
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 148,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": 250,
+      "rate_bps": 1200,
+      "unit_price": 999
+     }
+    ],
+    "round_mode": "none"
+   },
+   "name": "random sale 1"
+  },
+  {
+   "expected": {
+    "cgst": 377,
+    "lines": [
+     {
+      "amount": 2654,
+      "cgst": 372,
+      "sgst": 371,
+      "taxable": 2654,
+      "total": 3397
+     },
+     {
+      "amount": 4111,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 4111,
+      "total": 4111
+     },
+     {
+      "amount": 500,
+      "cgst": 5,
+      "sgst": 4,
+      "taxable": 348,
+      "total": 357
+     }
+    ],
+    "round_off": 35,
+    "sgst": 375,
+    "taxable": 7113,
+    "total": 7900,
+    "total_before_round": 7865
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 12,
+      "inclusive": false,
+      "qty_base": 7,
+      "rate_bps": 2800,
+      "unit_price": 4550
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": 333,
+      "rate_bps": 0,
+      "unit_price": 12345
+     },
+     {
+      "discount": 143,
+      "factor": 1000,
+      "inclusive": true,
+      "qty_base": 5000,
+      "rate_bps": 250,
+      "unit_price": 100
+     }
+    ],
+    "round_mode": "rupee"
+   },
+   "name": "random sale 2"
+  },
+  {
+   "expected": {
+    "cgst": 3810,
+    "lines": [
+     {
+      "amount": 29997,
+      "cgst": 1800,
+      "sgst": 1800,
+      "taxable": 29997,
+      "total": 33597
+     },
+     {
+      "amount": 37035,
+      "cgst": 1984,
+      "sgst": 1984,
+      "taxable": 33067,
+      "total": 37035
+     },
+     {
+      "amount": 7201,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 7201,
+      "total": 7201
+     },
+     {
+      "amount": 2058,
+      "cgst": 26,
+      "sgst": 25,
+      "taxable": 2058,
+      "total": 2109
+     }
+    ],
+    "round_off": 0,
+    "sgst": 3809,
+    "taxable": 72323,
+    "total": 79942,
+    "total_before_round": 79942
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 3,
+      "rate_bps": 1200,
+      "unit_price": 9999
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 3,
+      "rate_bps": 1200,
+      "unit_price": 12345
+     },
+     {
+      "discount": 0,
+      "factor": 12,
+      "inclusive": false,
+      "qty_base": 7,
+      "rate_bps": 0,
+      "unit_price": 12345
+     },
+     {
+      "discount": 0,
+      "factor": 12,
+      "inclusive": false,
+      "qty_base": 2,
+      "rate_bps": 250,
+      "unit_price": 12345
+     }
+    ],
+    "round_mode": "none"
+   },
+   "name": "random sale 3"
+  },
+  {
+   "expected": {
+    "cgst": 994,
+    "lines": [
+     {
+      "amount": 13,
+      "cgst": 1,
+      "sgst": 0,
+      "taxable": 12,
+      "total": 13
+     },
+     {
+      "amount": 26042,
+      "cgst": 620,
+      "sgst": 620,
+      "taxable": 24802,
+      "total": 26042
+     },
+     {
+      "amount": 4146,
+      "cgst": 373,
+      "sgst": 373,
+      "taxable": 4146,
+      "total": 4892
+     }
+    ],
+    "round_off": 3,
+    "sgst": 993,
+    "taxable": 28960,
+    "total": 30950,
+    "total_before_round": 30947
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 25000,
+      "inclusive": true,
+      "qty_base": 1250,
+      "rate_bps": 500,
+      "unit_price": 250
+     },
+     {
+      "discount": 0,
+      "factor": 12,
+      "inclusive": true,
+      "qty_base": 1250,
+      "rate_bps": 500,
+      "unit_price": 250
+     },
+     {
+      "discount": 0,
+      "factor": 12,
+      "inclusive": false,
+      "qty_base": 250,
+      "rate_bps": 1800,
+      "unit_price": 199
+     }
+    ],
+    "round_mode": "fifty"
+   },
+   "name": "random sale 4"
+  },
+  {
+   "expected": {
+    "cgst": 13672,
+    "lines": [
+     {
+      "amount": 2,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 2,
+      "total": 2
+     },
+     {
+      "amount": 125000,
+      "cgst": 13672,
+      "sgst": 13672,
+      "taxable": 97656,
+      "total": 125000
+     }
+    ],
+    "round_off": -2,
+    "sgst": 13672,
+    "taxable": 97658,
+    "total": 125000,
+    "total_before_round": 125002
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": 2,
+      "rate_bps": 250,
+      "unit_price": 999
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 1250,
+      "rate_bps": 2800,
+      "unit_price": 100
+     }
+    ],
+    "round_mode": "fifty"
+   },
+   "name": "random sale 5"
+  },
+  {
+   "expected": {
+    "cgst": 7089,
+    "lines": [
+     {
+      "amount": 29997,
+      "cgst": 3294,
+      "sgst": 3294,
+      "taxable": 23528,
+      "total": 30116
+     },
+     {
+      "amount": 49750,
+      "cgst": 3795,
+      "sgst": 3794,
+      "taxable": 42161,
+      "total": 49750
+     }
+    ],
+    "round_off": 0,
+    "sgst": 7088,
+    "taxable": 65689,
+    "total": 79866,
+    "total_before_round": 79866
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 6469,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 3,
+      "rate_bps": 2800,
+      "unit_price": 9999
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 250,
+      "rate_bps": 1800,
+      "unit_price": 199
+     }
+    ],
+    "round_mode": "none"
+   },
+   "name": "random sale 6"
+  },
+  {
+   "expected": {
+    "cgst": 118873,
+    "lines": [
+     {
+      "amount": 200,
+      "cgst": 12,
+      "sgst": 12,
+      "taxable": 200,
+      "total": 224
+     },
+     {
+      "amount": 25000,
+      "cgst": 595,
+      "sgst": 595,
+      "taxable": 23810,
+      "total": 25000
+     },
+     {
+      "amount": 1895833,
+      "cgst": 118266,
+      "sgst": 118266,
+      "taxable": 591329,
+      "total": 827861
+     }
+    ],
+    "round_off": 15,
+    "sgst": 118873,
+    "taxable": 615339,
+    "total": 853100,
+    "total_before_round": 853085
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 2,
+      "rate_bps": 1200,
+      "unit_price": 100
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 250,
+      "rate_bps": 500,
+      "unit_price": 100
+     },
+     {
+      "discount": 1067972,
+      "factor": 12,
+      "inclusive": true,
+      "qty_base": 5000,
+      "rate_bps": 4000,
+      "unit_price": 4550
+     }
+    ],
+    "round_mode": "fifty"
+   },
+   "name": "random sale 7"
+  },
+  {
+   "expected": {
+    "cgst": 2062,
+    "lines": [
+     {
+      "amount": 49995,
+      "cgst": 2062,
+      "sgst": 2061,
+      "taxable": 22903,
+      "total": 27026
+     }
+    ],
+    "round_off": 24,
+    "sgst": 2061,
+    "taxable": 22903,
+    "total": 27050,
+    "total_before_round": 27026
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 22969,
+      "factor": 1000,
+      "inclusive": true,
+      "qty_base": 5000,
+      "rate_bps": 1800,
+      "unit_price": 9999
+     }
+    ],
+    "round_mode": "fifty"
+   },
+   "name": "random sale 8"
+  },
+  {
+   "expected": {
+    "cgst": 5700643,
+    "lines": [
+     {
+      "amount": 1562500,
+      "cgst": 140625,
+      "sgst": 140625,
+      "taxable": 1562500,
+      "total": 1843750
+     },
+     {
+      "amount": 32,
+      "cgst": 1,
+      "sgst": 1,
+      "taxable": 32,
+      "total": 34
+     },
+     {
+      "amount": -1,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": -1,
+      "total": -1
+     },
+     {
+      "amount": 62500,
+      "cgst": 4767,
+      "sgst": 4767,
+      "taxable": 52966,
+      "total": 62500
+     },
+     {
+      "amount": 61725000,
+      "cgst": 5555250,
+      "sgst": 5555250,
+      "taxable": 61725000,
+      "total": 72835500
+     },
+     {
+      "amount": -150000,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": -150000,
+      "total": -150000
+     }
+    ],
+    "round_off": 0,
+    "sgst": 5700643,
+    "taxable": 63190497,
+    "total": 74591783,
+    "total_before_round": 74591783
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 1250,
+      "rate_bps": 1800,
+      "unit_price": 1250
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": 7,
+      "rate_bps": 500,
+      "unit_price": 4550
+     },
+     {
+      "discount": 0,
+      "factor": 25000,
+      "inclusive": true,
+      "qty_base": -3,
+      "rate_bps": 500,
+      "unit_price": 4550
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 250,
+      "rate_bps": 1800,
+      "unit_price": 250
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 5000,
+      "rate_bps": 1800,
+      "unit_price": 12345
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": -3,
+      "rate_bps": 0,
+      "unit_price": 50000
+     }
+    ],
+    "round_mode": "none"
+   },
+   "name": "random sale 9"
+  },
+  {
+   "expected": {
+    "cgst": 0,
+    "lines": [
+     {
+      "amount": 750,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 750,
+      "total": 750
+     },
+     {
+      "amount": -3086,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": -3086,
+      "total": -3086
+     }
+    ],
+    "round_off": 36,
+    "sgst": 0,
+    "taxable": -2336,
+    "total": -2300,
+    "total_before_round": -2336
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 3,
+      "rate_bps": 0,
+      "unit_price": 250
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": -250,
+      "rate_bps": 0,
+      "unit_price": 12345
+     }
+    ],
+    "round_mode": "rupee"
+   },
+   "name": "random sale 10"
+  },
+  {
+   "expected": {
+    "cgst": 1782,
+    "lines": [
+     {
+      "amount": 12499,
+      "cgst": 1786,
+      "sgst": 1785,
+      "taxable": 8928,
+      "total": 12499
+     },
+     {
+      "amount": -63,
+      "cgst": -4,
+      "sgst": -4,
+      "taxable": -63,
+      "total": -71
+     },
+     {
+      "amount": 1,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 0,
+      "total": 0
+     }
+    ],
+    "round_off": 22,
+    "sgst": 1781,
+    "taxable": 8865,
+    "total": 12450,
+    "total_before_round": 12428
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": true,
+      "qty_base": 1250,
+      "rate_bps": 4000,
+      "unit_price": 9999
+     },
+     {
+      "discount": 0,
+      "factor": 12,
+      "inclusive": false,
+      "qty_base": -3,
+      "rate_bps": 1200,
+      "unit_price": 250
+     },
+     {
+      "discount": 1,
+      "factor": 1000,
+      "inclusive": true,
+      "qty_base": 2,
+      "rate_bps": 1200,
+      "unit_price": 250
+     }
+    ],
+    "round_mode": "fifty"
+   },
+   "name": "random sale 11"
+  },
+  {
+   "expected": {
+    "cgst": 2613,
+    "lines": [
+     {
+      "amount": 300,
+      "cgst": 27,
+      "sgst": 27,
+      "taxable": 300,
+      "total": 354
+     },
+     {
+      "amount": -199,
+      "cgst": -5,
+      "sgst": -4,
+      "taxable": -190,
+      "total": -199
+     },
+     {
+      "amount": 0,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 0,
+      "total": 0
+     },
+     {
+      "amount": 0,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 0,
+      "total": 0
+     },
+     {
+      "amount": 33300,
+      "cgst": 2540,
+      "sgst": 2540,
+      "taxable": 28220,
+      "total": 33300
+     },
+     {
+      "amount": 4146,
+      "cgst": 51,
+      "sgst": 50,
+      "taxable": 4045,
+      "total": 4146
+     }
+    ],
+    "round_off": 0,
+    "sgst": 2613,
+    "taxable": 32375,
+    "total": 37601,
+    "total_before_round": 37601
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 3,
+      "rate_bps": 1800,
+      "unit_price": 100
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": -1,
+      "rate_bps": 500,
+      "unit_price": 199
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": -1,
+      "rate_bps": 250,
+      "unit_price": 199
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": true,
+      "qty_base": 3,
+      "rate_bps": 0,
+      "unit_price": 100
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 333,
+      "rate_bps": 1800,
+      "unit_price": 100
+     },
+     {
+      "discount": 0,
+      "factor": 12,
+      "inclusive": true,
+      "qty_base": 250,
+      "rate_bps": 250,
+      "unit_price": 199
+     }
+    ],
+    "round_mode": "none"
+   },
+   "name": "random sale 12"
+  },
+  {
+   "expected": {
+    "cgst": 2,
+    "lines": [
+     {
+      "amount": -1250,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": -1250,
+      "total": -1250
+     },
+     {
+      "amount": 63,
+      "cgst": 2,
+      "sgst": 1,
+      "taxable": 63,
+      "total": 66
+     },
+     {
+      "amount": 0,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 0,
+      "total": 0
+     }
+    ],
+    "round_off": -16,
+    "sgst": 1,
+    "taxable": -1187,
+    "total": -1200,
+    "total_before_round": -1184
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": -1,
+      "rate_bps": 0,
+      "unit_price": 1250
+     },
+     {
+      "discount": 0,
+      "factor": 25000,
+      "inclusive": false,
+      "qty_base": 1250,
+      "rate_bps": 500,
+      "unit_price": 1250
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": -3,
+      "rate_bps": 4000,
+      "unit_price": 100
+     }
+    ],
+    "round_mode": "fifty"
+   },
+   "name": "random sale 13"
+  },
+  {
+   "expected": {
+    "cgst": -1713,
+    "lines": [
+     {
+      "amount": 0,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 0,
+      "total": 0
+     },
+     {
+      "amount": 1250,
+      "cgst": 16,
+      "sgst": 15,
+      "taxable": 1250,
+      "total": 1281
+     },
+     {
+      "amount": -12345,
+      "cgst": -1729,
+      "sgst": -1728,
+      "taxable": -12345,
+      "total": -15802
+     }
+    ],
+    "round_off": 0,
+    "sgst": -1713,
+    "taxable": -11095,
+    "total": -14521,
+    "total_before_round": -14521
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": 2,
+      "rate_bps": 1800,
+      "unit_price": 100
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 1,
+      "rate_bps": 250,
+      "unit_price": 1250
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": -1,
+      "rate_bps": 2800,
+      "unit_price": 12345
+     }
+    ],
+    "round_mode": "none"
+   },
+   "name": "random sale 14"
+  },
+  {
+   "expected": {
+    "cgst": 4874130,
+    "lines": [
+     {
+      "amount": 250000000,
+      "cgst": 4873936,
+      "sgst": 4873936,
+      "taxable": 194957433,
+      "total": 204705305
+     },
+     {
+      "amount": 1393,
+      "cgst": 25,
+      "sgst": 24,
+      "taxable": 123,
+      "total": 172
+     },
+     {
+      "amount": 1750,
+      "cgst": 168,
+      "sgst": 168,
+      "taxable": 1199,
+      "total": 1535
+     },
+     {
+      "amount": 6993,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 6993,
+      "total": 6993
+     },
+     {
+      "amount": 63,
+      "cgst": 1,
+      "sgst": 1,
+      "taxable": 13,
+      "total": 15
+     }
+    ],
+    "round_off": -20,
+    "sgst": 4874129,
+    "taxable": 194965761,
+    "total": 204714000,
+    "total_before_round": 204714020
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 55042567,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 5000,
+      "rate_bps": 500,
+      "unit_price": 50000
+     },
+     {
+      "discount": 1270,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 7,
+      "rate_bps": 4000,
+      "unit_price": 199
+     },
+     {
+      "discount": 551,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 7,
+      "rate_bps": 2800,
+      "unit_price": 250
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 7,
+      "rate_bps": 0,
+      "unit_price": 999
+     },
+     {
+      "discount": 48,
+      "factor": 12,
+      "inclusive": true,
+      "qty_base": 3,
+      "rate_bps": 1800,
+      "unit_price": 250
+     }
+    ],
+    "round_mode": "fifty"
+   },
+   "name": "random sale 15"
+  },
+  {
+   "expected": {
+    "cgst": 212294,
+    "lines": [
+     {
+      "amount": -1,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": -1,
+      "total": -1
+     },
+     {
+      "amount": -2500,
+      "cgst": -191,
+      "sgst": -190,
+      "taxable": -2119,
+      "total": -2500
+     },
+     {
+      "amount": 2499750,
+      "cgst": 149985,
+      "sgst": 149985,
+      "taxable": 2499750,
+      "total": 2799720
+     },
+     {
+      "amount": 312500,
+      "cgst": 62500,
+      "sgst": 62500,
+      "taxable": 312500,
+      "total": 437500
+     },
+     {
+      "amount": 116,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 116,
+      "total": 116
+     }
+    ],
+    "round_off": 15,
+    "sgst": 212295,
+    "taxable": 2810246,
+    "total": 3234850,
+    "total_before_round": 3234835
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": -3,
+      "rate_bps": 1800,
+      "unit_price": 250
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": true,
+      "qty_base": -250,
+      "rate_bps": 1800,
+      "unit_price": 9999
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 250,
+      "rate_bps": 1200,
+      "unit_price": 9999
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 1250,
+      "rate_bps": 4000,
+      "unit_price": 250
+     },
+     {
+      "discount": 0,
+      "factor": 12,
+      "inclusive": true,
+      "qty_base": 7,
+      "rate_bps": 0,
+      "unit_price": 199
+     }
+    ],
+    "round_mode": "fifty"
+   },
+   "name": "random sale 16"
+  },
+  {
+   "expected": {
+    "cgst": 0,
+    "lines": [
+     {
+      "amount": -50,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": -50,
+      "total": -50
+     }
+    ],
+    "round_off": 0,
+    "sgst": 0,
+    "taxable": -50,
+    "total": -50,
+    "total_before_round": -50
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": true,
+      "qty_base": -250,
+      "rate_bps": 0,
+      "unit_price": 199
+     }
+    ],
+    "round_mode": "none"
+   },
+   "name": "random sale 17"
+  },
+  {
+   "expected": {
+    "cgst": 24325,
+    "lines": [
+     {
+      "amount": 1138,
+      "cgst": 23,
+      "sgst": 23,
+      "taxable": 116,
+      "total": 162
+     },
+     {
+      "amount": 1250000,
+      "cgst": 24302,
+      "sgst": 24301,
+      "taxable": 405021,
+      "total": 453624
+     }
+    ],
+    "round_off": 14,
+    "sgst": 24324,
+    "taxable": 405137,
+    "total": 453800,
+    "total_before_round": 453786
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 1022,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": 250,
+      "rate_bps": 4000,
+      "unit_price": 4550
+     },
+     {
+      "discount": 796376,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 5000,
+      "rate_bps": 1200,
+      "unit_price": 250
+     }
+    ],
+    "round_mode": "fifty"
+   },
+   "name": "random sale 18"
+  },
+  {
+   "expected": {
+    "cgst": 13512,
+    "lines": [
+     {
+      "amount": 249,
+      "cgst": 4,
+      "sgst": 3,
+      "taxable": 130,
+      "total": 137
+     },
+     {
+      "amount": 150000,
+      "cgst": 13509,
+      "sgst": 13508,
+      "taxable": 96491,
+      "total": 123508
+     },
+     {
+      "amount": -30,
+      "cgst": -1,
+      "sgst": -1,
+      "taxable": -30,
+      "total": -32
+     }
+    ],
+    "round_off": -13,
+    "sgst": 13510,
+    "taxable": 96591,
+    "total": 123600,
+    "total_before_round": 123613
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 112,
+      "factor": 1000,
+      "inclusive": true,
+      "qty_base": 1250,
+      "rate_bps": 500,
+      "unit_price": 199
+     },
+     {
+      "discount": 26492,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 3,
+      "rate_bps": 2800,
+      "unit_price": 50000
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": -3,
+      "rate_bps": 500,
+      "unit_price": 9999
+     }
+    ],
+    "round_mode": "rupee"
+   },
+   "name": "random sale 19"
+  },
+  {
+   "expected": {
+    "cgst": 18,
+    "lines": [
+     {
+      "amount": 17,
+      "cgst": 2,
+      "sgst": 2,
+      "taxable": 13,
+      "total": 17
+     },
+     {
+      "amount": 1250,
+      "cgst": 16,
+      "sgst": 15,
+      "taxable": 1250,
+      "total": 1281
+     }
+    ],
+    "round_off": 2,
+    "sgst": 17,
+    "taxable": 1263,
+    "total": 1300,
+    "total_before_round": 1298
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 12,
+      "inclusive": true,
+      "qty_base": 1,
+      "rate_bps": 2800,
+      "unit_price": 199
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": 5000,
+      "rate_bps": 250,
+      "unit_price": 250
+     }
+    ],
+    "round_mode": "fifty"
+   },
+   "name": "random sale 20"
+  },
+  {
+   "expected": {
+    "cgst": 21405,
+    "lines": [
+     {
+      "amount": 700,
+      "cgst": 54,
+      "sgst": 53,
+      "taxable": 593,
+      "total": 700
+     },
+     {
+      "amount": 500000,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 425715,
+      "total": 425715
+     },
+     {
+      "amount": 66,
+      "cgst": 5,
+      "sgst": 5,
+      "taxable": 56,
+      "total": 66
+     },
+     {
+      "amount": 416250,
+      "cgst": 19158,
+      "sgst": 19158,
+      "taxable": 212869,
+      "total": 251185
+     },
+     {
+      "amount": 200,
+      "cgst": 18,
+      "sgst": 18,
+      "taxable": 200,
+      "total": 236
+     },
+     {
+      "amount": 350000,
+      "cgst": 2170,
+      "sgst": 2170,
+      "taxable": 10851,
+      "total": 15191
+     }
+    ],
+    "round_off": 7,
+    "sgst": 21404,
+    "taxable": 650284,
+    "total": 693100,
+    "total_before_round": 693093
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 7,
+      "rate_bps": 1800,
+      "unit_price": 100
+     },
+     {
+      "discount": 74285,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 5000,
+      "rate_bps": 0,
+      "unit_price": 100
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": true,
+      "qty_base": 333,
+      "rate_bps": 1800,
+      "unit_price": 199
+     },
+     {
+      "discount": 203381,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 333,
+      "rate_bps": 1800,
+      "unit_price": 1250
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 2,
+      "rate_bps": 1800,
+      "unit_price": 100
+     },
+     {
+      "discount": 339149,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 7,
+      "rate_bps": 4000,
+      "unit_price": 50000
+     }
+    ],
+    "round_mode": "rupee"
+   },
+   "name": "random sale 21"
+  },
+  {
+   "expected": {
+    "cgst": 0,
+    "lines": [
+     {
+      "amount": 0,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 0,
+      "total": 0
+     }
+    ],
+    "round_off": 0,
+    "sgst": 0,
+    "taxable": 0,
+    "total": 0,
+    "total_before_round": 0
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 25000,
+      "inclusive": true,
+      "qty_base": 2,
+      "rate_bps": 4000,
+      "unit_price": 199
+     }
+    ],
+    "round_mode": "fifty"
+   },
+   "name": "random sale 22"
+  },
+  {
+   "expected": {
+    "cgst": -223,
+    "lines": [
+     {
+      "amount": 0,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 0,
+      "total": 0
+     },
+     {
+      "amount": 333,
+      "cgst": 37,
+      "sgst": 36,
+      "taxable": 260,
+      "total": 333
+     },
+     {
+      "amount": -20813,
+      "cgst": -260,
+      "sgst": -260,
+      "taxable": -20813,
+      "total": -21333
+     }
+    ],
+    "round_off": 0,
+    "sgst": -224,
+    "taxable": -20553,
+    "total": -21000,
+    "total_before_round": -21000
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": true,
+      "qty_base": 1,
+      "rate_bps": 1800,
+      "unit_price": 199
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": true,
+      "qty_base": 333,
+      "rate_bps": 2800,
+      "unit_price": 999
+     },
+     {
+      "discount": 0,
+      "factor": 12,
+      "inclusive": false,
+      "qty_base": -250,
+      "rate_bps": 250,
+      "unit_price": 999
+     }
+    ],
+    "round_mode": "none"
+   },
+   "name": "random sale 23"
+  },
+  {
+   "expected": {
+    "cgst": 448,
+    "lines": [
+     {
+      "amount": 500,
+      "cgst": 45,
+      "sgst": 45,
+      "taxable": 500,
+      "total": 590
+     },
+     {
+      "amount": 33300,
+      "cgst": 406,
+      "sgst": 406,
+      "taxable": 32488,
+      "total": 33300
+     },
+     {
+      "amount": -12,
+      "cgst": -3,
+      "sgst": -2,
+      "taxable": -12,
+      "total": -17
+     }
+    ],
+    "round_off": -23,
+    "sgst": 449,
+    "taxable": 32976,
+    "total": 33850,
+    "total_before_round": 33873
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 2,
+      "rate_bps": 1800,
+      "unit_price": 250
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 333,
+      "rate_bps": 250,
+      "unit_price": 100
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": -1,
+      "rate_bps": 4000,
+      "unit_price": 12345
+     }
+    ],
+    "round_mode": "fifty"
+   },
+   "name": "random sale 24"
+  },
+  {
+   "expected": {
+    "cgst": 1355934,
+    "lines": [
+     {
+      "amount": 22750000,
+      "cgst": 1365000,
+      "sgst": 1365000,
+      "taxable": 22750000,
+      "total": 25480000
+     },
+     {
+      "amount": -1,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": -1,
+      "total": -1
+     },
+     {
+      "amount": -150000,
+      "cgst": -9000,
+      "sgst": -9000,
+      "taxable": -150000,
+      "total": -168000
+     },
+     {
+      "amount": 24690,
+      "cgst": 309,
+      "sgst": 308,
+      "taxable": 24690,
+      "total": 25307
+     },
+     {
+      "amount": -29997,
+      "cgst": -375,
+      "sgst": -375,
+      "taxable": -29997,
+      "total": -30747
+     }
+    ],
+    "round_off": 0,
+    "sgst": 1355933,
+    "taxable": 22594692,
+    "total": 25306559,
+    "total_before_round": 25306559
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 5000,
+      "rate_bps": 1200,
+      "unit_price": 4550
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": true,
+      "qty_base": -1,
+      "rate_bps": 0,
+      "unit_price": 999
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": -3,
+      "rate_bps": 1200,
+      "unit_price": 50000
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 2,
+      "rate_bps": 250,
+      "unit_price": 12345
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": -3,
+      "rate_bps": 250,
+      "unit_price": 9999
+     }
+    ],
+    "round_mode": "none"
+   },
+   "name": "random sale 25"
+  },
+  {
+   "expected": {
+    "cgst": 408,
+    "lines": [
+     {
+      "amount": 146,
+      "cgst": 21,
+      "sgst": 21,
+      "taxable": 104,
+      "total": 146
+     },
+     {
+      "amount": -750,
+      "cgst": -10,
+      "sgst": -9,
+      "taxable": -750,
+      "total": -769
+     },
+     {
+      "amount": 0,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 0,
+      "total": 0
+     },
+     {
+      "amount": 12499,
+      "cgst": 397,
+      "sgst": 396,
+      "taxable": 2833,
+      "total": 3626
+     }
+    ],
+    "round_off": 0,
+    "sgst": 408,
+    "taxable": 2187,
+    "total": 3003,
+    "total_before_round": 3003
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 12,
+      "inclusive": true,
+      "qty_base": 7,
+      "rate_bps": 4000,
+      "unit_price": 250
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": -3,
+      "rate_bps": 250,
+      "unit_price": 250
+     },
+     {
+      "discount": 0,
+      "factor": 25000,
+      "inclusive": true,
+      "qty_base": 7,
+      "rate_bps": 500,
+      "unit_price": 250
+     },
+     {
+      "discount": 9666,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": 1250,
+      "rate_bps": 2800,
+      "unit_price": 9999
+     }
+    ],
+    "round_mode": "none"
+   },
+   "name": "random sale 26"
+  },
+  {
+   "expected": {
+    "cgst": -57,
+    "lines": [
+     {
+      "amount": -4550,
+      "cgst": -57,
+      "sgst": -57,
+      "taxable": -4550,
+      "total": -4664
+     },
+     {
+      "amount": -1,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": -1,
+      "total": -1
+     }
+    ],
+    "round_off": 15,
+    "sgst": -57,
+    "taxable": -4551,
+    "total": -4650,
+    "total_before_round": -4665
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": -1,
+      "rate_bps": 250,
+      "unit_price": 4550
+     },
+     {
+      "discount": 0,
+      "factor": 25000,
+      "inclusive": true,
+      "qty_base": -250,
+      "rate_bps": 1800,
+      "unit_price": 100
+     }
+    ],
+    "round_mode": "fifty"
+   },
+   "name": "random sale 27"
+  },
+  {
+   "expected": {
+    "cgst": 104131,
+    "lines": [
+     {
+      "amount": 1138,
+      "cgst": 163,
+      "sgst": 162,
+      "taxable": 813,
+      "total": 1138
+     },
+     {
+      "amount": -750,
+      "cgst": -19,
+      "sgst": -19,
+      "taxable": -750,
+      "total": -788
+     },
+     {
+      "amount": 312500,
+      "cgst": 7441,
+      "sgst": 7440,
+      "taxable": 297619,
+      "total": 312500
+     },
+     {
+      "amount": 31850,
+      "cgst": 2429,
+      "sgst": 2429,
+      "taxable": 26992,
+      "total": 31850
+     },
+     {
+      "amount": 700,
+      "cgst": 12,
+      "sgst": 11,
+      "taxable": 468,
+      "total": 491
+     },
+     {
+      "amount": 1895833,
+      "cgst": 94105,
+      "sgst": 94105,
+      "taxable": 1568417,
+      "total": 1756627
+     }
+    ],
+    "round_off": 0,
+    "sgst": 104128,
+    "taxable": 1893559,
+    "total": 2101818,
+    "total_before_round": 2101818
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": true,
+      "qty_base": 250,
+      "rate_bps": 4000,
+      "unit_price": 4550
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": -3,
+      "rate_bps": 500,
+      "unit_price": 250
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 250,
+      "rate_bps": 500,
+      "unit_price": 1250
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 7,
+      "rate_bps": 1800,
+      "unit_price": 4550
+     },
+     {
+      "discount": 232,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 7,
+      "rate_bps": 500,
+      "unit_price": 100
+     },
+     {
+      "discount": 327416,
+      "factor": 12,
+      "inclusive": false,
+      "qty_base": 5000,
+      "rate_bps": 1200,
+      "unit_price": 4550
+     }
+    ],
+    "round_mode": "none"
+   },
+   "name": "random sale 28"
+  },
+  {
+   "expected": {
+    "cgst": -2,
+    "lines": [
+     {
+      "amount": -2500,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": -2500,
+      "total": -2500
+     },
+     {
+      "amount": -25,
+      "cgst": -2,
+      "sgst": -2,
+      "taxable": -21,
+      "total": -25
+     }
+    ],
+    "round_off": -25,
+    "sgst": -2,
+    "taxable": -2521,
+    "total": -2550,
+    "total_before_round": -2525
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": -250,
+      "rate_bps": 0,
+      "unit_price": 9999
+     },
+     {
+      "discount": 0,
+      "factor": 12,
+      "inclusive": true,
+      "qty_base": -3,
+      "rate_bps": 1800,
+      "unit_price": 100
+     }
+    ],
+    "round_mode": "fifty"
+   },
+   "name": "random sale 29"
+  },
+  {
+   "expected": {
+    "cgst": 190597,
+    "lines": [
+     {
+      "amount": 1041667,
+      "cgst": 93750,
+      "sgst": 93750,
+      "taxable": 1041667,
+      "total": 1229167
+     },
+     {
+      "amount": 20833333,
+      "cgst": 96847,
+      "sgst": 96846,
+      "taxable": 7747720,
+      "total": 7941413
+     },
+     {
+      "amount": 0,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 0,
+      "total": 0
+     },
+     {
+      "amount": 3750,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 3750,
+      "total": 3750
+     }
+    ],
+    "round_off": 20,
+    "sgst": 190596,
+    "taxable": 8793137,
+    "total": 9174350,
+    "total_before_round": 9174330
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 12,
+      "inclusive": false,
+      "qty_base": 250,
+      "rate_bps": 1800,
+      "unit_price": 50000
+     },
+     {
+      "discount": 12891920,
+      "factor": 12,
+      "inclusive": true,
+      "qty_base": 5000,
+      "rate_bps": 250,
+      "unit_price": 50000
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": 1,
+      "rate_bps": 2800,
+      "unit_price": 199
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 3,
+      "rate_bps": 0,
+      "unit_price": 1250
+     }
+    ],
+    "round_mode": "fifty"
+   },
+   "name": "random sale 30"
+  },
+  {
+   "expected": {
+    "cgst": 6111,
+    "lines": [
+     {
+      "amount": 70,
+      "cgst": 1,
+      "sgst": 1,
+      "taxable": 70,
+      "total": 72
+     },
+     {
+      "amount": -9999,
+      "cgst": -600,
+      "sgst": -600,
+      "taxable": -9999,
+      "total": -11199
+     },
+     {
+      "amount": 125000,
+      "cgst": 6697,
+      "sgst": 6696,
+      "taxable": 111607,
+      "total": 125000
+     },
+     {
+      "amount": 208,
+      "cgst": 13,
+      "sgst": 12,
+      "taxable": 208,
+      "total": 233
+     },
+     {
+      "amount": -5,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": -5,
+      "total": -5
+     }
+    ],
+    "round_off": 0,
+    "sgst": 6109,
+    "taxable": 101881,
+    "total": 114101,
+    "total_before_round": 114101
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": 7,
+      "rate_bps": 250,
+      "unit_price": 9999
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": -1,
+      "rate_bps": 1200,
+      "unit_price": 9999
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 1250,
+      "rate_bps": 1200,
+      "unit_price": 100
+     },
+     {
+      "discount": 0,
+      "factor": 12,
+      "inclusive": false,
+      "qty_base": 2,
+      "rate_bps": 1200,
+      "unit_price": 1250
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": true,
+      "qty_base": -1,
+      "rate_bps": 250,
+      "unit_price": 4550
+     }
+    ],
+    "round_mode": "none"
+   },
+   "name": "random sale 31"
+  },
+  {
+   "expected": {
+    "cgst": -1350,
+    "lines": [
+     {
+      "amount": -12345,
+      "cgst": -1350,
+      "sgst": -1350,
+      "taxable": -9645,
+      "total": -12345
+     },
+     {
+      "amount": 63,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 63,
+      "total": 63
+     }
+    ],
+    "round_off": -18,
+    "sgst": -1350,
+    "taxable": -9582,
+    "total": -12300,
+    "total_before_round": -12282
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": -1,
+      "rate_bps": 2800,
+      "unit_price": 12345
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": true,
+      "qty_base": 250,
+      "rate_bps": 0,
+      "unit_price": 250
+     }
+    ],
+    "round_mode": "fifty"
+   },
+   "name": "random sale 32"
+  },
+  {
+   "expected": {
+    "cgst": 1700715,
+    "lines": [
+     {
+      "amount": 12345,
+      "cgst": 18,
+      "sgst": 17,
+      "taxable": 1394,
+      "total": 1429
+     },
+     {
+      "amount": -49750,
+      "cgst": -2665,
+      "sgst": -2665,
+      "taxable": -44420,
+      "total": -49750
+     },
+     {
+      "amount": 4995000,
+      "cgst": 118929,
+      "sgst": 118928,
+      "taxable": 4757143,
+      "total": 4995000
+     },
+     {
+      "amount": 49995000,
+      "cgst": 1584433,
+      "sgst": 1584433,
+      "taxable": 26407219,
+      "total": 29576085
+     },
+     {
+      "amount": -25,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": -25,
+      "total": -25
+     }
+    ],
+    "round_off": -39,
+    "sgst": 1700713,
+    "taxable": 31121311,
+    "total": 34522700,
+    "total_before_round": 34522739
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 10916,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 1,
+      "rate_bps": 250,
+      "unit_price": 12345
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": -250,
+      "rate_bps": 1200,
+      "unit_price": 199
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 5000,
+      "rate_bps": 500,
+      "unit_price": 999
+     },
+     {
+      "discount": 20418915,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 5000,
+      "rate_bps": 1200,
+      "unit_price": 9999
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": true,
+      "qty_base": -250,
+      "rate_bps": 0,
+      "unit_price": 100
+     }
+    ],
+    "round_mode": "rupee"
+   },
+   "name": "random sale 33"
+  },
+  {
+   "expected": {
+    "cgst": 42010,
+    "lines": [
+     {
+      "amount": 3329667,
+      "cgst": 41621,
+      "sgst": 41621,
+      "taxable": 3329667,
+      "total": 3412909
+     },
+     {
+      "amount": 31850,
+      "cgst": 389,
+      "sgst": 388,
+      "taxable": 31073,
+      "total": 31850
+     }
+    ],
+    "round_off": 0,
+    "sgst": 42009,
+    "taxable": 3360740,
+    "total": 3444759,
+    "total_before_round": 3444759
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 333,
+      "rate_bps": 250,
+      "unit_price": 9999
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 7,
+      "rate_bps": 250,
+      "unit_price": 4550
+     }
+    ],
+    "round_mode": "none"
+   },
+   "name": "random sale 34"
+  },
+  {
+   "expected": {
+    "cgst": 41789,
+    "lines": [
+     {
+      "amount": 250,
+      "cgst": 50,
+      "sgst": 50,
+      "taxable": 250,
+      "total": 350
+     },
+     {
+      "amount": 1250,
+      "cgst": 32,
+      "sgst": 31,
+      "taxable": 1250,
+      "total": 1313
+     },
+     {
+      "amount": 250,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 250,
+      "total": 250
+     },
+     {
+      "amount": 4110885,
+      "cgst": 41710,
+      "sgst": 41710,
+      "taxable": 3336797,
+      "total": 3420217
+     },
+     {
+      "amount": -14,
+      "cgst": -1,
+      "sgst": 0,
+      "taxable": -13,
+      "total": -14
+     },
+     {
+      "amount": -30,
+      "cgst": -2,
+      "sgst": -1,
+      "taxable": -27,
+      "total": -30
+     }
+    ],
+    "round_off": 14,
+    "sgst": 41790,
+    "taxable": 3338507,
+    "total": 3422100,
+    "total_before_round": 3422086
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 12,
+      "inclusive": false,
+      "qty_base": 3,
+      "rate_bps": 4000,
+      "unit_price": 999
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 1,
+      "rate_bps": 500,
+      "unit_price": 1250
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": true,
+      "qty_base": 250,
+      "rate_bps": 0,
+      "unit_price": 999
+     },
+     {
+      "discount": 774088,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 333,
+      "rate_bps": 250,
+      "unit_price": 12345
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": true,
+      "qty_base": -3,
+      "rate_bps": 500,
+      "unit_price": 4550
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": true,
+      "qty_base": -3,
+      "rate_bps": 1200,
+      "unit_price": 9999
+     }
+    ],
+    "round_mode": "rupee"
+   },
+   "name": "random sale 35"
+  },
+  {
+   "expected": {
+    "cgst": 19,
+    "lines": [
+     {
+      "amount": 133,
+      "cgst": 19,
+      "sgst": 19,
+      "taxable": 95,
+      "total": 133
+     }
+    ],
+    "round_off": 17,
+    "sgst": 19,
+    "taxable": 95,
+    "total": 150,
+    "total_before_round": 133
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 25000,
+      "inclusive": true,
+      "qty_base": 333,
+      "rate_bps": 4000,
+      "unit_price": 9999
+     }
+    ],
+    "round_mode": "fifty"
+   },
+   "name": "random sale 36"
+  },
+  {
+   "expected": {
+    "cgst": 4265,
+    "lines": [
+     {
+      "amount": 2469,
+      "cgst": 132,
+      "sgst": 132,
+      "taxable": 945,
+      "total": 1209
+     },
+     {
+      "amount": 29997,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 19609,
+      "total": 19609
+     },
+     {
+      "amount": -3,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": -3,
+      "total": -3
+     },
+     {
+      "amount": 0,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 0,
+      "total": 0
+     },
+     {
+      "amount": 83250,
+      "cgst": 4133,
+      "sgst": 4132,
+      "taxable": 20662,
+      "total": 28927
+     }
+    ],
+    "round_off": -42,
+    "sgst": 4264,
+    "taxable": 41213,
+    "total": 49700,
+    "total_before_round": 49742
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 1260,
+      "factor": 25000,
+      "inclusive": true,
+      "qty_base": 5000,
+      "rate_bps": 2800,
+      "unit_price": 12345
+     },
+     {
+      "discount": 10388,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 3,
+      "rate_bps": 0,
+      "unit_price": 9999
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": -3,
+      "rate_bps": 1200,
+      "unit_price": 999
+     },
+     {
+      "discount": 0,
+      "factor": 25000,
+      "inclusive": true,
+      "qty_base": -1,
+      "rate_bps": 250,
+      "unit_price": 4550
+     },
+     {
+      "discount": 62588,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 333,
+      "rate_bps": 4000,
+      "unit_price": 250
+     }
+    ],
+    "round_mode": "rupee"
+   },
+   "name": "random sale 37"
+  },
+  {
+   "expected": {
+    "cgst": 15877,
+    "lines": [
+     {
+      "amount": 83250,
+      "cgst": 6350,
+      "sgst": 6349,
+      "taxable": 70551,
+      "total": 83250
+     },
+     {
+      "amount": 249750,
+      "cgst": 8439,
+      "sgst": 8438,
+      "taxable": 60277,
+      "total": 77154
+     },
+     {
+      "amount": 33300,
+      "cgst": 2997,
+      "sgst": 2997,
+      "taxable": 33300,
+      "total": 39294
+     },
+     {
+      "amount": -13650,
+      "cgst": -1911,
+      "sgst": -1911,
+      "taxable": -13650,
+      "total": -17472
+     },
+     {
+      "amount": 199,
+      "cgst": 2,
+      "sgst": 1,
+      "taxable": 23,
+      "total": 26
+     }
+    ],
+    "round_off": 48,
+    "sgst": 15874,
+    "taxable": 150501,
+    "total": 182300,
+    "total_before_round": 182252
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 333,
+      "rate_bps": 1800,
+      "unit_price": 250
+     },
+     {
+      "discount": 172596,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 250,
+      "rate_bps": 2800,
+      "unit_price": 999
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 333,
+      "rate_bps": 1800,
+      "unit_price": 100
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": -3,
+      "rate_bps": 2800,
+      "unit_price": 4550
+     },
+     {
+      "discount": 176,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 1,
+      "rate_bps": 1200,
+      "unit_price": 199
+     }
+    ],
+    "round_mode": "rupee"
+   },
+   "name": "random sale 38"
+  },
+  {
+   "expected": {
+    "cgst": -14,
+    "lines": [
+     {
+      "amount": -100,
+      "cgst": -14,
+      "sgst": -14,
+      "taxable": -100,
+      "total": -128
+     },
+     {
+      "amount": 3,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 3,
+      "total": 3
+     }
+    ],
+    "round_off": 0,
+    "sgst": -14,
+    "taxable": -97,
+    "total": -125,
+    "total_before_round": -125
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": -1,
+      "rate_bps": 2800,
+      "unit_price": 100
+     },
+     {
+      "discount": 0,
+      "factor": 25000,
+      "inclusive": false,
+      "qty_base": 7,
+      "rate_bps": 250,
+      "unit_price": 9999
+     }
+    ],
+    "round_mode": "none"
+   },
+   "name": "random sale 39"
+  },
+  {
+   "expected": {
+    "cgst": 137,
+    "lines": [
+     {
+      "amount": 1250,
+      "cgst": 137,
+      "sgst": 136,
+      "taxable": 977,
+      "total": 1250
+     }
+    ],
+    "round_off": 0,
+    "sgst": 136,
+    "taxable": 977,
+    "total": 1250,
+    "total_before_round": 1250
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": true,
+      "qty_base": 5000,
+      "rate_bps": 2800,
+      "unit_price": 250
+     }
+    ],
+    "round_mode": "fifty"
+   },
+   "name": "random sale 40"
+  },
+  {
+   "expected": {
+    "cgst": 36096,
+    "lines": [
+     {
+      "amount": 473958,
+      "cgst": 36150,
+      "sgst": 36149,
+      "taxable": 401659,
+      "total": 473958
+     },
+     {
+      "amount": 1,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 1,
+      "total": 1
+     },
+     {
+      "amount": -500,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": -500,
+      "total": -500
+     },
+     {
+      "amount": 0,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 0,
+      "total": 0
+     },
+     {
+      "amount": -1,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": -1,
+      "total": -1
+     },
+     {
+      "amount": -999,
+      "cgst": -54,
+      "sgst": -53,
+      "taxable": -892,
+      "total": -999
+     }
+    ],
+    "round_off": -9,
+    "sgst": 36096,
+    "taxable": 400267,
+    "total": 472450,
+    "total_before_round": 472459
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 12,
+      "inclusive": true,
+      "qty_base": 1250,
+      "rate_bps": 1800,
+      "unit_price": 4550
+     },
+     {
+      "discount": 0,
+      "factor": 25000,
+      "inclusive": false,
+      "qty_base": 333,
+      "rate_bps": 4000,
+      "unit_price": 100
+     },
+     {
+      "discount": 0,
+      "factor": 25000,
+      "inclusive": true,
+      "qty_base": -250,
+      "rate_bps": 0,
+      "unit_price": 50000
+     },
+     {
+      "discount": 0,
+      "factor": 25000,
+      "inclusive": true,
+      "qty_base": -1,
+      "rate_bps": 500,
+      "unit_price": 250
+     },
+     {
+      "discount": 0,
+      "factor": 25000,
+      "inclusive": true,
+      "qty_base": -3,
+      "rate_bps": 250,
+      "unit_price": 12345
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": -1,
+      "rate_bps": 1200,
+      "unit_price": 999
+     }
+    ],
+    "round_mode": "fifty"
+   },
+   "name": "random sale 41"
+  },
+  {
+   "expected": {
+    "cgst": 168,
+    "lines": [
+     {
+      "amount": 199,
+      "cgst": 28,
+      "sgst": 28,
+      "taxable": 199,
+      "total": 255
+     },
+     {
+      "amount": 3750,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 3750,
+      "total": 3750
+     },
+     {
+      "amount": 100,
+      "cgst": 3,
+      "sgst": 2,
+      "taxable": 100,
+      "total": 105
+     },
+     {
+      "amount": 4995000,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 4995000,
+      "total": 4995000
+     },
+     {
+      "amount": 1250,
+      "cgst": 137,
+      "sgst": 136,
+      "taxable": 977,
+      "total": 1250
+     }
+    ],
+    "round_off": 0,
+    "sgst": 166,
+    "taxable": 5000026,
+    "total": 5000360,
+    "total_before_round": 5000360
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 1,
+      "rate_bps": 2800,
+      "unit_price": 199
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 3,
+      "rate_bps": 0,
+      "unit_price": 1250
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": 2,
+      "rate_bps": 500,
+      "unit_price": 50000
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 5000,
+      "rate_bps": 0,
+      "unit_price": 999
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 1,
+      "rate_bps": 2800,
+      "unit_price": 1250
+     }
+    ],
+    "round_mode": "none"
+   },
+   "name": "random sale 42"
+  },
+  {
+   "expected": {
+    "cgst": -735,
+    "lines": [
+     {
+      "amount": -25000,
+      "cgst": -1500,
+      "sgst": -1500,
+      "taxable": -25000,
+      "total": -28000
+     },
+     {
+      "amount": 6993,
+      "cgst": 765,
+      "sgst": 765,
+      "taxable": 5463,
+      "total": 6993
+     }
+    ],
+    "round_off": 0,
+    "sgst": -735,
+    "taxable": -19537,
+    "total": -21007,
+    "total_before_round": -21007
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": -250,
+      "rate_bps": 1200,
+      "unit_price": 100
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 7,
+      "rate_bps": 2800,
+      "unit_price": 999
+     }
+    ],
+    "round_mode": "none"
+   },
+   "name": "random sale 43"
+  },
+  {
+   "expected": {
+    "cgst": 5659,
+    "lines": [
+     {
+      "amount": -13,
+      "cgst": -1,
+      "sgst": -1,
+      "taxable": -13,
+      "total": -15
+     },
+     {
+      "amount": 1515,
+      "cgst": 10,
+      "sgst": 10,
+      "taxable": 796,
+      "total": 816
+     },
+     {
+      "amount": 34688,
+      "cgst": 4956,
+      "sgst": 4955,
+      "taxable": 24777,
+      "total": 34688
+     },
+     {
+      "amount": 9100,
+      "cgst": 694,
+      "sgst": 694,
+      "taxable": 7712,
+      "total": 9100
+     }
+    ],
+    "round_off": 11,
+    "sgst": 5658,
+    "taxable": 33272,
+    "total": 44600,
+    "total_before_round": 44589
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 25000,
+      "inclusive": false,
+      "qty_base": -250,
+      "rate_bps": 1200,
+      "unit_price": 1250
+     },
+     {
+      "discount": 719,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": 333,
+      "rate_bps": 250,
+      "unit_price": 4550
+     },
+     {
+      "discount": 0,
+      "factor": 12,
+      "inclusive": true,
+      "qty_base": 333,
+      "rate_bps": 4000,
+      "unit_price": 1250
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 2,
+      "rate_bps": 1800,
+      "unit_price": 4550
+     }
+    ],
+    "round_mode": "fifty"
+   },
+   "name": "random sale 44"
+  },
+  {
+   "expected": {
+    "cgst": 110,
+    "lines": [
+     {
+      "amount": 999,
+      "cgst": 110,
+      "sgst": 109,
+      "taxable": 780,
+      "total": 999
+     }
+    ],
+    "round_off": 1,
+    "sgst": 109,
+    "taxable": 780,
+    "total": 1000,
+    "total_before_round": 999
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 1,
+      "rate_bps": 2800,
+      "unit_price": 999
+     }
+    ],
+    "round_mode": "fifty"
+   },
+   "name": "random sale 45"
+  },
+  {
+   "expected": {
+    "cgst": 0,
+    "lines": [
+     {
+      "amount": 1563,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 1196,
+      "total": 1196
+     }
+    ],
+    "round_off": 4,
+    "sgst": 0,
+    "taxable": 1196,
+    "total": 1200,
+    "total_before_round": 1196
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 367,
+      "factor": 1000,
+      "inclusive": true,
+      "qty_base": 1250,
+      "rate_bps": 0,
+      "unit_price": 1250
+     }
+    ],
+    "round_mode": "fifty"
+   },
+   "name": "random sale 46"
+  },
+  {
+   "expected": {
+    "cgst": -598,
+    "lines": [
+     {
+      "amount": 10,
+      "cgst": 2,
+      "sgst": 2,
+      "taxable": 10,
+      "total": 14
+     },
+     {
+      "amount": -2997,
+      "cgst": -600,
+      "sgst": -599,
+      "taxable": -2997,
+      "total": -4196
+     }
+    ],
+    "round_off": 0,
+    "sgst": -597,
+    "taxable": -2987,
+    "total": -4182,
+    "total_before_round": -4182
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 25000,
+      "inclusive": false,
+      "qty_base": 250,
+      "rate_bps": 4000,
+      "unit_price": 999
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": -3,
+      "rate_bps": 4000,
+      "unit_price": 999
+     }
+    ],
+    "round_mode": "none"
+   },
+   "name": "random sale 47"
+  },
+  {
+   "expected": {
+    "cgst": 118,
+    "lines": [
+     {
+      "amount": 8750,
+      "cgst": 118,
+      "sgst": 117,
+      "taxable": 1306,
+      "total": 1541
+     }
+    ],
+    "round_off": 9,
+    "sgst": 117,
+    "taxable": 1306,
+    "total": 1550,
+    "total_before_round": 1541
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 7209,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 7,
+      "rate_bps": 1800,
+      "unit_price": 1250
+     }
+    ],
+    "round_mode": "fifty"
+   },
+   "name": "random sale 48"
+  },
+  {
+   "expected": {
+    "cgst": 15243,
+    "lines": [
+     {
+      "amount": -10,
+      "cgst": -1,
+      "sgst": -1,
+      "taxable": -10,
+      "total": -12
+     },
+     {
+      "amount": 1250000,
+      "cgst": 15244,
+      "sgst": 15244,
+      "taxable": 1219512,
+      "total": 1250000
+     },
+     {
+      "amount": 0,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 0,
+      "total": 0
+     },
+     {
+      "amount": 19998,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 19998,
+      "total": 19998
+     },
+     {
+      "amount": 0,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 0,
+      "total": 0
+     }
+    ],
+    "round_off": 0,
+    "sgst": 15243,
+    "taxable": 1239500,
+    "total": 1269986,
+    "total_before_round": 1269986
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 25000,
+      "inclusive": false,
+      "qty_base": -250,
+      "rate_bps": 1800,
+      "unit_price": 999
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 5000,
+      "rate_bps": 250,
+      "unit_price": 250
+     },
+     {
+      "discount": 0,
+      "factor": 25000,
+      "inclusive": false,
+      "qty_base": 7,
+      "rate_bps": 250,
+      "unit_price": 199
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 2,
+      "rate_bps": 0,
+      "unit_price": 9999
+     },
+     {
+      "discount": 0,
+      "factor": 25000,
+      "inclusive": true,
+      "qty_base": 1,
+      "rate_bps": 2800,
+      "unit_price": 100
+     }
+    ],
+    "round_mode": "none"
+   },
+   "name": "random sale 49"
+  },
+  {
+   "expected": {
+    "cgst": 65149,
+    "lines": [
+     {
+      "amount": 1998,
+      "cgst": 24,
+      "sgst": 24,
+      "taxable": 968,
+      "total": 1016
+     },
+     {
+      "amount": 5143750,
+      "cgst": 64297,
+      "sgst": 64297,
+      "taxable": 5143750,
+      "total": 5272344
+     },
+     {
+      "amount": 0,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 0,
+      "total": 0
+     },
+     {
+      "amount": -199,
+      "cgst": -5,
+      "sgst": -4,
+      "taxable": -190,
+      "total": -199
+     },
+     {
+      "amount": 33300,
+      "cgst": 833,
+      "sgst": 832,
+      "taxable": 33300,
+      "total": 34965
+     },
+     {
+      "amount": 0,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 0,
+      "total": 0
+     }
+    ],
+    "round_off": -26,
+    "sgst": 65149,
+    "taxable": 5177828,
+    "total": 5308100,
+    "total_before_round": 5308126
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 1030,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 2,
+      "rate_bps": 500,
+      "unit_price": 999
+     },
+     {
+      "discount": 0,
+      "factor": 12,
+      "inclusive": false,
+      "qty_base": 5000,
+      "rate_bps": 250,
+      "unit_price": 12345
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": 2,
+      "rate_bps": 0,
+      "unit_price": 100
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": -1,
+      "rate_bps": 500,
+      "unit_price": 199
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 333,
+      "rate_bps": 500,
+      "unit_price": 100
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": 1,
+      "rate_bps": 2800,
+      "unit_price": 250
+     }
+    ],
+    "round_mode": "rupee"
+   },
+   "name": "random sale 50"
+  },
+  {
+   "expected": {
+    "cgst": 4638,
+    "lines": [
+     {
+      "amount": 3750,
+      "cgst": 46,
+      "sgst": 45,
+      "taxable": 3659,
+      "total": 3750
+     },
+     {
+      "amount": 12345,
+      "cgst": 1019,
+      "sgst": 1019,
+      "taxable": 7280,
+      "total": 9318
+     },
+     {
+      "amount": 312500,
+      "cgst": 3573,
+      "sgst": 3572,
+      "taxable": 142892,
+      "total": 150037
+     }
+    ],
+    "round_off": -5,
+    "sgst": 4636,
+    "taxable": 153831,
+    "total": 163100,
+    "total_before_round": 163105
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 3,
+      "rate_bps": 250,
+      "unit_price": 1250
+     },
+     {
+      "discount": 5065,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 1,
+      "rate_bps": 2800,
+      "unit_price": 12345
+     },
+     {
+      "discount": 169608,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 1250,
+      "rate_bps": 500,
+      "unit_price": 250
+     }
+    ],
+    "round_mode": "rupee"
+   },
+   "name": "random sale 51"
+  },
+  {
+   "expected": {
+    "cgst": 263,
+    "lines": [
+     {
+      "amount": 0,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 0,
+      "total": 0
+     },
+     {
+      "amount": 0,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 0,
+      "total": 0
+     },
+     {
+      "amount": 312500,
+      "cgst": 75,
+      "sgst": 74,
+      "taxable": 2978,
+      "total": 3127
+     },
+     {
+      "amount": 37035,
+      "cgst": 331,
+      "sgst": 331,
+      "taxable": 13241,
+      "total": 13903
+     },
+     {
+      "amount": -1138,
+      "cgst": -160,
+      "sgst": -159,
+      "taxable": -1138,
+      "total": -1457
+     },
+     {
+      "amount": 999,
+      "cgst": 17,
+      "sgst": 17,
+      "taxable": 686,
+      "total": 720
+     }
+    ],
+    "round_off": 0,
+    "sgst": 263,
+    "taxable": 15767,
+    "total": 16293,
+    "total_before_round": 16293
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 25000,
+      "inclusive": false,
+      "qty_base": 7,
+      "rate_bps": 250,
+      "unit_price": 199
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": -1,
+      "rate_bps": 500,
+      "unit_price": 100
+     },
+     {
+      "discount": 309373,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 1250,
+      "rate_bps": 500,
+      "unit_price": 250
+     },
+     {
+      "discount": 23132,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 3,
+      "rate_bps": 500,
+      "unit_price": 12345
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": -250,
+      "rate_bps": 2800,
+      "unit_price": 4550
+     },
+     {
+      "discount": 313,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 1,
+      "rate_bps": 500,
+      "unit_price": 999
+     }
+    ],
+    "round_mode": "none"
+   },
+   "name": "random sale 52"
+  },
+  {
+   "expected": {
+    "cgst": -73482,
+    "lines": [
+     {
+      "amount": -3086250,
+      "cgst": -73482,
+      "sgst": -73482,
+      "taxable": -2939286,
+      "total": -3086250
+     }
+    ],
+    "round_off": -50,
+    "sgst": -73482,
+    "taxable": -2939286,
+    "total": -3086300,
+    "total_before_round": -3086250
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": -250,
+      "rate_bps": 500,
+      "unit_price": 12345
+     }
+    ],
+    "round_mode": "rupee"
+   },
+   "name": "random sale 53"
+  },
+  {
+   "expected": {
+    "cgst": 2,
+    "lines": [
+     {
+      "amount": 30,
+      "cgst": 2,
+      "sgst": 2,
+      "taxable": 30,
+      "total": 34
+     },
+     {
+      "amount": 0,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 0,
+      "total": 0
+     }
+    ],
+    "round_off": 0,
+    "sgst": 2,
+    "taxable": 30,
+    "total": 34,
+    "total_before_round": 34
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": 3,
+      "rate_bps": 1200,
+      "unit_price": 9999
+     },
+     {
+      "discount": 0,
+      "factor": 25000,
+      "inclusive": false,
+      "qty_base": 1,
+      "rate_bps": 1200,
+      "unit_price": 12345
+     }
+    ],
+    "round_mode": "none"
+   },
+   "name": "random sale 54"
+  },
+  {
+   "expected": {
+    "cgst": 0,
+    "lines": [
+     {
+      "amount": 1750,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 1750,
+      "total": 1750
+     }
+    ],
+    "round_off": 0,
+    "sgst": 0,
+    "taxable": 1750,
+    "total": 1750,
+    "total_before_round": 1750
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 7,
+      "rate_bps": 0,
+      "unit_price": 250
+     }
+    ],
+    "round_mode": "fifty"
+   },
+   "name": "random sale 55"
+  },
+  {
+   "expected": {
+    "cgst": 1084058,
+    "lines": [
+     {
+      "amount": 61725000,
+      "cgst": 80380,
+      "sgst": 80380,
+      "taxable": 3215200,
+      "total": 3375960
+     },
+     {
+      "amount": 332667,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 332667,
+      "total": 332667
+     },
+     {
+      "amount": 61725000,
+      "cgst": 1003670,
+      "sgst": 1003669,
+      "taxable": 5018349,
+      "total": 7025688
+     },
+     {
+      "amount": 0,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 0,
+      "total": 0
+     },
+     {
+      "amount": 313,
+      "cgst": 8,
+      "sgst": 8,
+      "taxable": 313,
+      "total": 329
+     }
+    ],
+    "round_off": 0,
+    "sgst": 1084057,
+    "taxable": 8566529,
+    "total": 10734644,
+    "total_before_round": 10734644
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 58509800,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 5000,
+      "rate_bps": 500,
+      "unit_price": 12345
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 333,
+      "rate_bps": 0,
+      "unit_price": 999
+     },
+     {
+      "discount": 54699312,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 5000,
+      "rate_bps": 4000,
+      "unit_price": 12345
+     },
+     {
+      "discount": 0,
+      "factor": 25000,
+      "inclusive": true,
+      "qty_base": -1,
+      "rate_bps": 1200,
+      "unit_price": 199
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": 250,
+      "rate_bps": 500,
+      "unit_price": 1250
+     }
+    ],
+    "round_mode": "none"
+   },
+   "name": "random sale 56"
+  },
+  {
+   "expected": {
+    "cgst": -4050,
+    "lines": [
+     {
+      "amount": -62500,
+      "cgst": -4767,
+      "sgst": -4767,
+      "taxable": -52966,
+      "total": -62500
+     },
+     {
+      "amount": -17,
+      "cgst": -3,
+      "sgst": -2,
+      "taxable": -12,
+      "total": -17
+     },
+     {
+      "amount": 8,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 8,
+      "total": 8
+     },
+     {
+      "amount": -3,
+      "cgst": -1,
+      "sgst": 0,
+      "taxable": -2,
+      "total": -3
+     },
+     {
+      "amount": -1138,
+      "cgst": -61,
+      "sgst": -61,
+      "taxable": -1016,
+      "total": -1138
+     },
+     {
+      "amount": 62500,
+      "cgst": 782,
+      "sgst": 781,
+      "taxable": 62500,
+      "total": 64063
+     }
+    ],
+    "round_off": -13,
+    "sgst": -4049,
+    "taxable": 8512,
+    "total": 400,
+    "total_before_round": 413
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": -250,
+      "rate_bps": 1800,
+      "unit_price": 250
+     },
+     {
+      "discount": 0,
+      "factor": 12,
+      "inclusive": true,
+      "qty_base": -1,
+      "rate_bps": 4000,
+      "unit_price": 199
+     },
+     {
+      "discount": 0,
+      "factor": 12,
+      "inclusive": true,
+      "qty_base": 1,
+      "rate_bps": 0,
+      "unit_price": 100
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": true,
+      "qty_base": -3,
+      "rate_bps": 2800,
+      "unit_price": 999
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": true,
+      "qty_base": -250,
+      "rate_bps": 1200,
+      "unit_price": 4550
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": 1250,
+      "rate_bps": 250,
+      "unit_price": 50000
+     }
+    ],
+    "round_mode": "rupee"
+   },
+   "name": "random sale 57"
+  },
+  {
+   "expected": {
+    "cgst": 0,
+    "lines": [
+     {
+      "amount": -1,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": -1,
+      "total": -1
+     },
+     {
+      "amount": 2,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 2,
+      "total": 2
+     }
+    ],
+    "round_off": -1,
+    "sgst": 0,
+    "taxable": 1,
+    "total": 0,
+    "total_before_round": 1
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": -1,
+      "rate_bps": 4000,
+      "unit_price": 999
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": 2,
+      "rate_bps": 1800,
+      "unit_price": 999
+     }
+    ],
+    "round_mode": "fifty"
+   },
+   "name": "random sale 58"
+  },
+  {
+   "expected": {
+    "cgst": 104167,
+    "lines": [
+     {
+      "amount": 520833,
+      "cgst": 104167,
+      "sgst": 104166,
+      "taxable": 520833,
+      "total": 729166
+     },
+     {
+      "amount": 9100,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 9100,
+      "total": 9100
+     },
+     {
+      "amount": 0,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 0,
+      "total": 0
+     }
+    ],
+    "round_off": 34,
+    "sgst": 104166,
+    "taxable": 529933,
+    "total": 738300,
+    "total_before_round": 738266
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 12,
+      "inclusive": false,
+      "qty_base": 5000,
+      "rate_bps": 4000,
+      "unit_price": 1250
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 2,
+      "rate_bps": 0,
+      "unit_price": 4550
+     },
+     {
+      "discount": 0,
+      "factor": 25000,
+      "inclusive": true,
+      "qty_base": 2,
+      "rate_bps": 1800,
+      "unit_price": 4550
+     }
+    ],
+    "round_mode": "rupee"
+   },
+   "name": "random sale 59"
+  },
+  {
+   "expected": {
+    "cgst": 206522,
+    "lines": [
+     {
+      "amount": -25000,
+      "cgst": -3572,
+      "sgst": -3571,
+      "taxable": -17857,
+      "total": -25000
+     },
+     {
+      "amount": 1387500,
+      "cgst": 151758,
+      "sgst": 151758,
+      "taxable": 1083984,
+      "total": 1387500
+     },
+     {
+      "amount": 1562500,
+      "cgst": 72205,
+      "sgst": 72204,
+      "taxable": 1203412,
+      "total": 1347821
+     },
+     {
+      "amount": 40,
+      "cgst": 3,
+      "sgst": 3,
+      "taxable": 34,
+      "total": 40
+     },
+     {
+      "amount": -1137500,
+      "cgst": -13872,
+      "sgst": -13872,
+      "taxable": -1109756,
+      "total": -1137500
+     }
+    ],
+    "round_off": 39,
+    "sgst": 206522,
+    "taxable": 1159817,
+    "total": 1572900,
+    "total_before_round": 1572861
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": -250,
+      "rate_bps": 4000,
+      "unit_price": 100
+     },
+     {
+      "discount": 0,
+      "factor": 12,
+      "inclusive": true,
+      "qty_base": 333,
+      "rate_bps": 2800,
+      "unit_price": 50000
+     },
+     {
+      "discount": 214679,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 1250,
+      "rate_bps": 1200,
+      "unit_price": 1250
+     },
+     {
+      "discount": 0,
+      "factor": 25000,
+      "inclusive": true,
+      "qty_base": 5000,
+      "rate_bps": 1800,
+      "unit_price": 199
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": -250,
+      "rate_bps": 250,
+      "unit_price": 4550
+     }
+    ],
+    "round_mode": "rupee"
+   },
+   "name": "random sale 60"
+  },
+  {
+   "expected": {
+    "cgst": 21680,
+    "lines": [
+     {
+      "amount": 12,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 4,
+      "total": 4
+     },
+     {
+      "amount": 100,
+      "cgst": 11,
+      "sgst": 11,
+      "taxable": 78,
+      "total": 100
+     },
+     {
+      "amount": 6993,
+      "cgst": 61,
+      "sgst": 60,
+      "taxable": 2427,
+      "total": 2548
+     },
+     {
+      "amount": 312500,
+      "cgst": 3811,
+      "sgst": 3811,
+      "taxable": 304878,
+      "total": 312500
+     },
+     {
+      "amount": 416250,
+      "cgst": 17779,
+      "sgst": 17779,
+      "taxable": 296314,
+      "total": 331872
+     },
+     {
+      "amount": 200,
+      "cgst": 18,
+      "sgst": 18,
+      "taxable": 200,
+      "total": 236
+     }
+    ],
+    "round_off": 40,
+    "sgst": 21679,
+    "taxable": 603901,
+    "total": 647300,
+    "total_before_round": 647260
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 8,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": 1,
+      "rate_bps": 500,
+      "unit_price": 12345
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 1,
+      "rate_bps": 2800,
+      "unit_price": 100
+     },
+     {
+      "discount": 4566,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 7,
+      "rate_bps": 500,
+      "unit_price": 999
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 1250,
+      "rate_bps": 250,
+      "unit_price": 250
+     },
+     {
+      "discount": 119936,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 333,
+      "rate_bps": 1200,
+      "unit_price": 1250
+     },
+     {
+      "discount": 0,
+      "factor": 25000,
+      "inclusive": false,
+      "qty_base": 5000,
+      "rate_bps": 1800,
+      "unit_price": 999
+     }
+    ],
+    "round_mode": "rupee"
+   },
+   "name": "random sale 61"
+  },
+  {
+   "expected": {
+    "cgst": 1519,
+    "lines": [
+     {
+      "amount": 2997,
+      "cgst": 270,
+      "sgst": 269,
+      "taxable": 2997,
+      "total": 3536
+     },
+     {
+      "amount": 1515150,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 385518,
+      "total": 385518
+     },
+     {
+      "amount": 20813,
+      "cgst": 1249,
+      "sgst": 1249,
+      "taxable": 20813,
+      "total": 23311
+     }
+    ],
+    "round_off": 0,
+    "sgst": 1518,
+    "taxable": 409328,
+    "total": 412365,
+    "total_before_round": 412365
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 3,
+      "rate_bps": 1800,
+      "unit_price": 999
+     },
+     {
+      "discount": 1129632,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 333,
+      "rate_bps": 0,
+      "unit_price": 4550
+     },
+     {
+      "discount": 0,
+      "factor": 12,
+      "inclusive": false,
+      "qty_base": 250,
+      "rate_bps": 1200,
+      "unit_price": 999
+     }
+    ],
+    "round_mode": "none"
+   },
+   "name": "random sale 62"
+  },
+  {
+   "expected": {
+    "cgst": 3715,
+    "lines": [
+     {
+      "amount": 27722,
+      "cgst": 5545,
+      "sgst": 5544,
+      "taxable": 27722,
+      "total": 38811
+     },
+     {
+      "amount": 5,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 0,
+      "total": 0
+     },
+     {
+      "amount": -150000,
+      "cgst": -1830,
+      "sgst": -1829,
+      "taxable": -146341,
+      "total": -150000
+     },
+     {
+      "amount": 0,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 0,
+      "total": 0
+     }
+    ],
+    "round_off": -11,
+    "sgst": 3715,
+    "taxable": -118619,
+    "total": -111200,
+    "total_before_round": -111189
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 12,
+      "inclusive": false,
+      "qty_base": 333,
+      "rate_bps": 4000,
+      "unit_price": 999
+     },
+     {
+      "discount": 5,
+      "factor": 1000,
+      "inclusive": true,
+      "qty_base": 1,
+      "rate_bps": 250,
+      "unit_price": 4550
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": -3,
+      "rate_bps": 250,
+      "unit_price": 50000
+     },
+     {
+      "discount": 0,
+      "factor": 25000,
+      "inclusive": true,
+      "qty_base": -1,
+      "rate_bps": 2800,
+      "unit_price": 1250
+     }
+    ],
+    "round_mode": "rupee"
+   },
+   "name": "random sale 63"
+  },
+  {
+   "expected": {
+    "cgst": 574439,
+    "lines": [
+     {
+      "amount": -10,
+      "cgst": -1,
+      "sgst": 0,
+      "taxable": -10,
+      "total": -11
+     },
+     {
+      "amount": -62500,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": -62500,
+      "total": -62500
+     },
+     {
+      "amount": 1041563,
+      "cgst": 33346,
+      "sgst": 33346,
+      "taxable": 555771,
+      "total": 622463
+     },
+     {
+      "amount": 62500000,
+      "cgst": 536120,
+      "sgst": 536120,
+      "taxable": 42889617,
+      "total": 43961857
+     },
+     {
+      "amount": 100000,
+      "cgst": 4974,
+      "sgst": 4973,
+      "taxable": 82893,
+      "total": 92840
+     }
+    ],
+    "round_off": 0,
+    "sgst": 574439,
+    "taxable": 43465771,
+    "total": 44614649,
+    "total_before_round": 44614649
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": -1,
+      "rate_bps": 1200,
+      "unit_price": 9999
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": -250,
+      "rate_bps": 0,
+      "unit_price": 250
+     },
+     {
+      "discount": 419100,
+      "factor": 12,
+      "inclusive": true,
+      "qty_base": 1250,
+      "rate_bps": 1200,
+      "unit_price": 9999
+     },
+     {
+      "discount": 18538143,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 1250,
+      "rate_bps": 250,
+      "unit_price": 50000
+     },
+     {
+      "discount": 17107,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 2,
+      "rate_bps": 1200,
+      "unit_price": 50000
+     }
+    ],
+    "round_mode": "none"
+   },
+   "name": "random sale 64"
+  },
+  {
+   "expected": {
+    "cgst": 1190605,
+    "lines": [
+     {
+      "amount": -250,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": -250,
+      "total": -250
+     },
+     {
+      "amount": 49995000,
+      "cgst": 1190357,
+      "sgst": 1190357,
+      "taxable": 47614286,
+      "total": 49995000
+     },
+     {
+      "amount": 19998,
+      "cgst": 244,
+      "sgst": 244,
+      "taxable": 19510,
+      "total": 19998
+     },
+     {
+      "amount": 25,
+      "cgst": 4,
+      "sgst": 3,
+      "taxable": 25,
+      "total": 32
+     }
+    ],
+    "round_off": 20,
+    "sgst": 1190604,
+    "taxable": 47633571,
+    "total": 50014800,
+    "total_before_round": 50014780
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": -1,
+      "rate_bps": 0,
+      "unit_price": 250
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 5000,
+      "rate_bps": 500,
+      "unit_price": 9999
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 2,
+      "rate_bps": 250,
+      "unit_price": 9999
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": 2,
+      "rate_bps": 2800,
+      "unit_price": 12345
+     }
+    ],
+    "round_mode": "rupee"
+   },
+   "name": "random sale 65"
+  },
+  {
+   "expected": {
+    "cgst": 1302,
+    "lines": [
+     {
+      "amount": 9,
+      "cgst": 1,
+      "sgst": 1,
+      "taxable": 6,
+      "total": 8
+     },
+     {
+      "amount": 14,
+      "cgst": 1,
+      "sgst": 0,
+      "taxable": 10,
+      "total": 11
+     },
+     {
+      "amount": 9100,
+      "cgst": 1300,
+      "sgst": 1300,
+      "taxable": 6500,
+      "total": 9100
+     }
+    ],
+    "round_off": -19,
+    "sgst": 1301,
+    "taxable": 6516,
+    "total": 9100,
+    "total_before_round": 9119
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 3,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": 7,
+      "rate_bps": 2800,
+      "unit_price": 1250
+     },
+     {
+      "discount": 4,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": 3,
+      "rate_bps": 1200,
+      "unit_price": 4550
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 2,
+      "rate_bps": 4000,
+      "unit_price": 4550
+     }
+    ],
+    "round_mode": "rupee"
+   },
+   "name": "random sale 66"
+  },
+  {
+   "expected": {
+    "cgst": 23998797,
+    "lines": [
+     {
+      "amount": 16650000,
+      "cgst": 1498500,
+      "sgst": 1498500,
+      "taxable": 16650000,
+      "total": 19647000
+     },
+     {
+      "amount": 398,
+      "cgst": 3,
+      "sgst": 3,
+      "taxable": 245,
+      "total": 251
+     },
+     {
+      "amount": 0,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 0,
+      "total": 0
+     },
+     {
+      "amount": 250000000,
+      "cgst": 22500000,
+      "sgst": 22500000,
+      "taxable": 250000000,
+      "total": 295000000
+     },
+     {
+      "amount": 2058,
+      "cgst": 294,
+      "sgst": 294,
+      "taxable": 1470,
+      "total": 2058
+     }
+    ],
+    "round_off": -9,
+    "sgst": 23998797,
+    "taxable": 266651715,
+    "total": 314649300,
+    "total_before_round": 314649309
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 333,
+      "rate_bps": 1800,
+      "unit_price": 50000
+     },
+     {
+      "discount": 147,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 2,
+      "rate_bps": 250,
+      "unit_price": 199
+     },
+     {
+      "discount": 0,
+      "factor": 25000,
+      "inclusive": false,
+      "qty_base": 1,
+      "rate_bps": 4000,
+      "unit_price": 9999
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 5000,
+      "rate_bps": 1800,
+      "unit_price": 50000
+     },
+     {
+      "discount": 0,
+      "factor": 12,
+      "inclusive": true,
+      "qty_base": 2,
+      "rate_bps": 4000,
+      "unit_price": 12345
+     }
+    ],
+    "round_mode": "rupee"
+   },
+   "name": "random sale 67"
+  },
+  {
+   "expected": {
+    "cgst": 787,
+    "lines": [
+     {
+      "amount": -63,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": -63,
+      "total": -63
+     },
+     {
+      "amount": 69993,
+      "cgst": 787,
+      "sgst": 786,
+      "taxable": 62932,
+      "total": 64505
+     }
+    ],
+    "round_off": -42,
+    "sgst": 786,
+    "taxable": 62869,
+    "total": 64400,
+    "total_before_round": 64442
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": -250,
+      "rate_bps": 0,
+      "unit_price": 250
+     },
+     {
+      "discount": 5488,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 7,
+      "rate_bps": 250,
+      "unit_price": 9999
+     }
+    ],
+    "round_mode": "rupee"
+   },
+   "name": "random sale 68"
+  },
+  {
+   "expected": {
+    "cgst": 618,
+    "lines": [
+     {
+      "amount": 24690,
+      "cgst": 618,
+      "sgst": 617,
+      "taxable": 24690,
+      "total": 25925
+     }
+    ],
+    "round_off": -25,
+    "sgst": 617,
+    "taxable": 24690,
+    "total": 25900,
+    "total_before_round": 25925
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 2,
+      "rate_bps": 500,
+      "unit_price": 12345
+     }
+    ],
+    "round_mode": "rupee"
+   },
+   "name": "random sale 69"
+  },
+  {
+   "expected": {
+    "cgst": 10437,
+    "lines": [
+     {
+      "amount": 3086,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 3086,
+      "total": 3086
+     },
+     {
+      "amount": -100,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": -100,
+      "total": -100
+     },
+     {
+      "amount": 1250,
+      "cgst": 96,
+      "sgst": 95,
+      "taxable": 1059,
+      "total": 1250
+     },
+     {
+      "amount": 130208,
+      "cgst": 9931,
+      "sgst": 9931,
+      "taxable": 110346,
+      "total": 130208
+     },
+     {
+      "amount": 4550,
+      "cgst": 410,
+      "sgst": 409,
+      "taxable": 4550,
+      "total": 5369
+     }
+    ],
+    "round_off": -13,
+    "sgst": 10435,
+    "taxable": 118941,
+    "total": 139800,
+    "total_before_round": 139813
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": true,
+      "qty_base": 250,
+      "rate_bps": 0,
+      "unit_price": 12345
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": -1,
+      "rate_bps": 0,
+      "unit_price": 100
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 1,
+      "rate_bps": 1800,
+      "unit_price": 1250
+     },
+     {
+      "discount": 0,
+      "factor": 12,
+      "inclusive": true,
+      "qty_base": 1250,
+      "rate_bps": 1800,
+      "unit_price": 1250
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 1,
+      "rate_bps": 1800,
+      "unit_price": 4550
+     }
+    ],
+    "round_mode": "rupee"
+   },
+   "name": "random sale 70"
+  },
+  {
+   "expected": {
+    "cgst": 28138,
+    "lines": [
+     {
+      "amount": 33,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 15,
+      "total": 15
+     },
+     {
+      "amount": 37,
+      "cgst": 5,
+      "sgst": 4,
+      "taxable": 32,
+      "total": 41
+     },
+     {
+      "amount": 86,
+      "cgst": 8,
+      "sgst": 7,
+      "taxable": 86,
+      "total": 101
+     },
+     {
+      "amount": -250,
+      "cgst": -7,
+      "sgst": -6,
+      "taxable": -250,
+      "total": -263
+     },
+     {
+      "amount": 312500,
+      "cgst": 28125,
+      "sgst": 28125,
+      "taxable": 312500,
+      "total": 368750
+     },
+     {
+      "amount": 83,
+      "cgst": 7,
+      "sgst": 6,
+      "taxable": 70,
+      "total": 83
+     }
+    ],
+    "round_off": 23,
+    "sgst": 28136,
+    "taxable": 312453,
+    "total": 368750,
+    "total_before_round": 368727
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 18,
+      "factor": 12,
+      "inclusive": true,
+      "qty_base": 2,
+      "rate_bps": 0,
+      "unit_price": 199
+     },
+     {
+      "discount": 5,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": 3,
+      "rate_bps": 2800,
+      "unit_price": 12345
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": 7,
+      "rate_bps": 1800,
+      "unit_price": 12345
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": -250,
+      "rate_bps": 500,
+      "unit_price": 999
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 250,
+      "rate_bps": 1800,
+      "unit_price": 1250
+     },
+     {
+      "discount": 0,
+      "factor": 12,
+      "inclusive": true,
+      "qty_base": 1,
+      "rate_bps": 1800,
+      "unit_price": 999
+     }
+    ],
+    "round_mode": "fifty"
+   },
+   "name": "random sale 71"
+  },
+  {
+   "expected": {
+    "cgst": 1321,
+    "lines": [
+     {
+      "amount": 33300,
+      "cgst": 1321,
+      "sgst": 1321,
+      "taxable": 22018,
+      "total": 24660
+     }
+    ],
+    "round_off": 0,
+    "sgst": 1321,
+    "taxable": 22018,
+    "total": 24660,
+    "total_before_round": 24660
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 11282,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 333,
+      "rate_bps": 1200,
+      "unit_price": 100
+     }
+    ],
+    "round_mode": "none"
+   },
+   "name": "random sale 72"
+  },
+  {
+   "expected": {
+    "cgst": 0,
+    "lines": [
+     {
+      "amount": 10,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 10,
+      "total": 10
+     }
+    ],
+    "round_off": 0,
+    "sgst": 0,
+    "taxable": 10,
+    "total": 10,
+    "total_before_round": 10
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": true,
+      "qty_base": 1,
+      "rate_bps": 500,
+      "unit_price": 9999
+     }
+    ],
+    "round_mode": "none"
+   },
+   "name": "random sale 73"
+  },
+  {
+   "expected": {
+    "cgst": 0,
+    "lines": [
+     {
+      "amount": -150,
+      "cgst": -2,
+      "sgst": -2,
+      "taxable": -146,
+      "total": -150
+     },
+     {
+      "amount": 248750,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 248750,
+      "total": 248750
+     },
+     {
+      "amount": 6938,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 6938,
+      "total": 6938
+     },
+     {
+      "amount": 13,
+      "cgst": 2,
+      "sgst": 1,
+      "taxable": 10,
+      "total": 13
+     }
+    ],
+    "round_off": -1,
+    "sgst": -1,
+    "taxable": 255552,
+    "total": 255550,
+    "total_before_round": 255551
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": true,
+      "qty_base": -3,
+      "rate_bps": 250,
+      "unit_price": 50000
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 1250,
+      "rate_bps": 0,
+      "unit_price": 199
+     },
+     {
+      "discount": 0,
+      "factor": 12,
+      "inclusive": false,
+      "qty_base": 333,
+      "rate_bps": 0,
+      "unit_price": 250
+     },
+     {
+      "discount": 0,
+      "factor": 25000,
+      "inclusive": true,
+      "qty_base": 1250,
+      "rate_bps": 2800,
+      "unit_price": 250
+     }
+    ],
+    "round_mode": "fifty"
+   },
+   "name": "random sale 74"
+  },
+  {
+   "expected": {
+    "cgst": 60,
+    "lines": [
+     {
+      "amount": 999,
+      "cgst": 60,
+      "sgst": 60,
+      "taxable": 999,
+      "total": 1119
+     }
+    ],
+    "round_off": 0,
+    "sgst": 60,
+    "taxable": 999,
+    "total": 1119,
+    "total_before_round": 1119
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 1,
+      "rate_bps": 1200,
+      "unit_price": 999
+     }
+    ],
+    "round_mode": "none"
+   },
+   "name": "random sale 75"
+  },
+  {
+   "expected": {
+    "cgst": 148130,
+    "lines": [
+     {
+      "amount": 20,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 3,
+      "total": 3
+     },
+     {
+      "amount": 1250,
+      "cgst": 16,
+      "sgst": 15,
+      "taxable": 1250,
+      "total": 1281
+     },
+     {
+      "amount": 1,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 1,
+      "total": 1
+     },
+     {
+      "amount": 3,
+      "cgst": 1,
+      "sgst": 0,
+      "taxable": 2,
+      "total": 3
+     },
+     {
+      "amount": 3329667,
+      "cgst": 146614,
+      "sgst": 146614,
+      "taxable": 2443563,
+      "total": 2736791
+     },
+     {
+      "amount": 16650,
+      "cgst": 1499,
+      "sgst": 1498,
+      "taxable": 16650,
+      "total": 19647
+     }
+    ],
+    "round_off": 24,
+    "sgst": 148127,
+    "taxable": 2461469,
+    "total": 2757750,
+    "total_before_round": 2757726
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 17,
+      "factor": 1000,
+      "inclusive": true,
+      "qty_base": 2,
+      "rate_bps": 0,
+      "unit_price": 9999
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": 5000,
+      "rate_bps": 250,
+      "unit_price": 250
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": 7,
+      "rate_bps": 1200,
+      "unit_price": 199
+     },
+     {
+      "discount": 0,
+      "factor": 25000,
+      "inclusive": true,
+      "qty_base": 250,
+      "rate_bps": 2800,
+      "unit_price": 250
+     },
+     {
+      "discount": 592876,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 333,
+      "rate_bps": 1200,
+      "unit_price": 9999
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": 333,
+      "rate_bps": 1800,
+      "unit_price": 50000
+     }
+    ],
+    "round_mode": "fifty"
+   },
+   "name": "random sale 76"
+  },
+  {
+   "expected": {
+    "cgst": -388,
+    "lines": [
+     {
+      "amount": 1,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 1,
+      "total": 1
+     },
+     {
+      "amount": -13650,
+      "cgst": -731,
+      "sgst": -731,
+      "taxable": -12188,
+      "total": -13650
+     },
+     {
+      "amount": 313,
+      "cgst": 45,
+      "sgst": 44,
+      "taxable": 224,
+      "total": 313
+     },
+     {
+      "amount": 49750,
+      "cgst": 298,
+      "sgst": 297,
+      "taxable": 3303,
+      "total": 3898
+     },
+     {
+      "amount": -2,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": -2,
+      "total": -2
+     },
+     {
+      "amount": 208313,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 208313,
+      "total": 208313
+     }
+    ],
+    "round_off": 0,
+    "sgst": -390,
+    "taxable": 199651,
+    "total": 198873,
+    "total_before_round": 198873
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 25000,
+      "inclusive": true,
+      "qty_base": 3,
+      "rate_bps": 1800,
+      "unit_price": 12345
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": -3,
+      "rate_bps": 1200,
+      "unit_price": 4550
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": true,
+      "qty_base": 1250,
+      "rate_bps": 4000,
+      "unit_price": 250
+     },
+     {
+      "discount": 46447,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 250,
+      "rate_bps": 1800,
+      "unit_price": 199
+     },
+     {
+      "discount": 0,
+      "factor": 25000,
+      "inclusive": true,
+      "qty_base": -1,
+      "rate_bps": 1800,
+      "unit_price": 50000
+     },
+     {
+      "discount": 0,
+      "factor": 12,
+      "inclusive": false,
+      "qty_base": 250,
+      "rate_bps": 0,
+      "unit_price": 9999
+     }
+    ],
+    "round_mode": "none"
+   },
+   "name": "random sale 77"
+  },
+  {
+   "expected": {
+    "cgst": 1643,
+    "lines": [
+     {
+      "amount": 199,
+      "cgst": 1,
+      "sgst": 1,
+      "taxable": 20,
+      "total": 22
+     },
+     {
+      "amount": 9100,
+      "cgst": 1642,
+      "sgst": 1642,
+      "taxable": 8209,
+      "total": 11493
+     },
+     {
+      "amount": 5,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 5,
+      "total": 5
+     },
+     {
+      "amount": 1,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 1,
+      "total": 1
+     }
+    ],
+    "round_off": -21,
+    "sgst": 1643,
+    "taxable": 8235,
+    "total": 11500,
+    "total_before_round": 11521
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 179,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 1,
+      "rate_bps": 1200,
+      "unit_price": 199
+     },
+     {
+      "discount": 891,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 2,
+      "rate_bps": 4000,
+      "unit_price": 4550
+     },
+     {
+      "discount": 0,
+      "factor": 25000,
+      "inclusive": false,
+      "qty_base": 1250,
+      "rate_bps": 500,
+      "unit_price": 100
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": 1,
+      "rate_bps": 0,
+      "unit_price": 1250
+     }
+    ],
+    "round_mode": "fifty"
+   },
+   "name": "random sale 78"
+  },
+  {
+   "expected": {
+    "cgst": 37460,
+    "lines": [
+     {
+      "amount": -37,
+      "cgst": -5,
+      "sgst": -5,
+      "taxable": -37,
+      "total": -47
+     },
+     {
+      "amount": 416250,
+      "cgst": 37463,
+      "sgst": 37462,
+      "taxable": 416250,
+      "total": 491175
+     },
+     {
+      "amount": 17,
+      "cgst": 2,
+      "sgst": 2,
+      "taxable": 9,
+      "total": 13
+     }
+    ],
+    "round_off": 0,
+    "sgst": 37459,
+    "taxable": 416222,
+    "total": 491141,
+    "total_before_round": 491141
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": -3,
+      "rate_bps": 2800,
+      "unit_price": 12345
+     },
+     {
+      "discount": 0,
+      "factor": 12,
+      "inclusive": false,
+      "qty_base": 5000,
+      "rate_bps": 1800,
+      "unit_price": 999
+     },
+     {
+      "discount": 4,
+      "factor": 12,
+      "inclusive": true,
+      "qty_base": 1,
+      "rate_bps": 4000,
+      "unit_price": 199
+     }
+    ],
+    "round_mode": "none"
+   },
+   "name": "random sale 79"
+  },
+  {
+   "expected": {
+    "cgst": 1218103,
+    "lines": [
+     {
+      "amount": 22750000,
+      "cgst": 1218750,
+      "sgst": 1218750,
+      "taxable": 20312500,
+      "total": 22750000
+     },
+     {
+      "amount": -4550,
+      "cgst": -637,
+      "sgst": -637,
+      "taxable": -4550,
+      "total": -5824
+     },
+     {
+      "amount": -750,
+      "cgst": -10,
+      "sgst": -9,
+      "taxable": -750,
+      "total": -769
+     }
+    ],
+    "round_off": -7,
+    "sgst": 1218104,
+    "taxable": 20307200,
+    "total": 22743400,
+    "total_before_round": 22743407
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 5000,
+      "rate_bps": 1200,
+      "unit_price": 4550
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": -1,
+      "rate_bps": 2800,
+      "unit_price": 4550
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": -3,
+      "rate_bps": 250,
+      "unit_price": 250
+     }
+    ],
+    "round_mode": "rupee"
+   },
+   "name": "random sale 80"
+  },
+  {
+   "expected": {
+    "cgst": 11652,
+    "lines": [
+     {
+      "amount": 249750,
+      "cgst": 14985,
+      "sgst": 14985,
+      "taxable": 249750,
+      "total": 279720
+     },
+     {
+      "amount": -37035,
+      "cgst": -3333,
+      "sgst": -3333,
+      "taxable": -37035,
+      "total": -43701
+     }
+    ],
+    "round_off": -19,
+    "sgst": 11652,
+    "taxable": 212715,
+    "total": 236000,
+    "total_before_round": 236019
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 250,
+      "rate_bps": 1200,
+      "unit_price": 999
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": -3,
+      "rate_bps": 1800,
+      "unit_price": 12345
+     }
+    ],
+    "round_mode": "rupee"
+   },
+   "name": "random sale 81"
+  },
+  {
+   "expected": {
+    "cgst": 1492366,
+    "lines": [
+     {
+      "amount": -250,
+      "cgst": -15,
+      "sgst": -15,
+      "taxable": -250,
+      "total": -280
+     },
+     {
+      "amount": 29997,
+      "cgst": 4286,
+      "sgst": 4285,
+      "taxable": 21426,
+      "total": 29997
+     },
+     {
+      "amount": 300,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 300,
+      "total": 300
+     },
+     {
+      "amount": 62500000,
+      "cgst": 1488095,
+      "sgst": 1488095,
+      "taxable": 59523810,
+      "total": 62500000
+     }
+    ],
+    "round_off": 0,
+    "sgst": 1492365,
+    "taxable": 59545286,
+    "total": 62530017,
+    "total_before_round": 62530017
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 12,
+      "inclusive": false,
+      "qty_base": -3,
+      "rate_bps": 1200,
+      "unit_price": 999
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 3,
+      "rate_bps": 4000,
+      "unit_price": 9999
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 3,
+      "rate_bps": 0,
+      "unit_price": 100
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 1250,
+      "rate_bps": 500,
+      "unit_price": 50000
+     }
+    ],
+    "round_mode": "none"
+   },
+   "name": "random sale 82"
+  },
+  {
+   "expected": {
+    "cgst": 110,
+    "lines": [
+     {
+      "amount": 2058,
+      "cgst": 110,
+      "sgst": 110,
+      "taxable": 1838,
+      "total": 2058
+     },
+     {
+      "amount": 416250,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 416250,
+      "total": 416250
+     },
+     {
+      "amount": 1250,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 782,
+      "total": 782
+     }
+    ],
+    "round_off": 0,
+    "sgst": 110,
+    "taxable": 418870,
+    "total": 419090,
+    "total_before_round": 419090
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 12,
+      "inclusive": true,
+      "qty_base": 2,
+      "rate_bps": 1200,
+      "unit_price": 12345
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 333,
+      "rate_bps": 0,
+      "unit_price": 1250
+     },
+     {
+      "discount": 468,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 1,
+      "rate_bps": 0,
+      "unit_price": 1250
+     }
+    ],
+    "round_mode": "none"
+   },
+   "name": "random sale 83"
+  },
+  {
+   "expected": {
+    "cgst": 375163,
+    "lines": [
+     {
+      "amount": 4166250,
+      "cgst": 176927,
+      "sgst": 176926,
+      "taxable": 2948774,
+      "total": 3302627
+     },
+     {
+      "amount": -999,
+      "cgst": -90,
+      "sgst": -90,
+      "taxable": -999,
+      "total": -1179
+     },
+     {
+      "amount": 86415,
+      "cgst": 12345,
+      "sgst": 12345,
+      "taxable": 61725,
+      "total": 86415
+     },
+     {
+      "amount": 3086250,
+      "cgst": 185175,
+      "sgst": 185175,
+      "taxable": 3086250,
+      "total": 3456600
+     },
+     {
+      "amount": 5833,
+      "cgst": 806,
+      "sgst": 805,
+      "taxable": 5753,
+      "total": 7364
+     }
+    ],
+    "round_off": 23,
+    "sgst": 375161,
+    "taxable": 6101503,
+    "total": 6851850,
+    "total_before_round": 6851827
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 1217476,
+      "factor": 12,
+      "inclusive": false,
+      "qty_base": 5000,
+      "rate_bps": 1200,
+      "unit_price": 9999
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": -1,
+      "rate_bps": 1800,
+      "unit_price": 999
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 7,
+      "rate_bps": 4000,
+      "unit_price": 12345
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 250,
+      "rate_bps": 1200,
+      "unit_price": 12345
+     },
+     {
+      "discount": 80,
+      "factor": 12,
+      "inclusive": false,
+      "qty_base": 7,
+      "rate_bps": 2800,
+      "unit_price": 9999
+     }
+    ],
+    "round_mode": "fifty"
+   },
+   "name": "random sale 84"
+  },
+  {
+   "expected": {
+    "cgst": 34,
+    "lines": [
+     {
+      "amount": 3086,
+      "cgst": 23,
+      "sgst": 23,
+      "taxable": 166,
+      "total": 212
+     },
+     {
+      "amount": -5,
+      "cgst": -1,
+      "sgst": 0,
+      "taxable": -5,
+      "total": -6
+     },
+     {
+      "amount": 312500,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 312500,
+      "total": 312500
+     },
+     {
+      "amount": 1250,
+      "cgst": 12,
+      "sgst": 12,
+      "taxable": 86,
+      "total": 110
+     }
+    ],
+    "round_off": -16,
+    "sgst": 35,
+    "taxable": 312747,
+    "total": 312800,
+    "total_before_round": 312816
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 2874,
+      "factor": 12,
+      "inclusive": true,
+      "qty_base": 3,
+      "rate_bps": 2800,
+      "unit_price": 12345
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": -1,
+      "rate_bps": 2800,
+      "unit_price": 4550
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 1250,
+      "rate_bps": 0,
+      "unit_price": 250
+     },
+     {
+      "discount": 1140,
+      "factor": 1000,
+      "inclusive": true,
+      "qty_base": 5000,
+      "rate_bps": 2800,
+      "unit_price": 250
+     }
+    ],
+    "round_mode": "rupee"
+   },
+   "name": "random sale 85"
+  },
+  {
+   "expected": {
+    "cgst": 21590,
+    "lines": [
+     {
+      "amount": 63,
+      "cgst": 5,
+      "sgst": 5,
+      "taxable": 26,
+      "total": 36
+     },
+     {
+      "amount": -597,
+      "cgst": -120,
+      "sgst": -119,
+      "taxable": -597,
+      "total": -836
+     },
+     {
+      "amount": 104063,
+      "cgst": 20813,
+      "sgst": 20812,
+      "taxable": 104063,
+      "total": 145688
+     },
+     {
+      "amount": 16650,
+      "cgst": 892,
+      "sgst": 892,
+      "taxable": 14866,
+      "total": 16650
+     }
+    ],
+    "round_off": 0,
+    "sgst": 21590,
+    "taxable": 118358,
+    "total": 161538,
+    "total_before_round": 161538
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 27,
+      "factor": 25000,
+      "inclusive": true,
+      "qty_base": 1250,
+      "rate_bps": 4000,
+      "unit_price": 1250
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": -3,
+      "rate_bps": 4000,
+      "unit_price": 199
+     },
+     {
+      "discount": 0,
+      "factor": 12,
+      "inclusive": false,
+      "qty_base": 1250,
+      "rate_bps": 4000,
+      "unit_price": 999
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": true,
+      "qty_base": 333,
+      "rate_bps": 1200,
+      "unit_price": 50000
+     }
+    ],
+    "round_mode": "none"
+   },
+   "name": "random sale 86"
+  },
+  {
+   "expected": {
+    "cgst": -3996,
+    "lines": [
+     {
+      "amount": -4550,
+      "cgst": -57,
+      "sgst": -57,
+      "taxable": -4550,
+      "total": -4664
+     },
+     {
+      "amount": 750,
+      "cgst": 9,
+      "sgst": 9,
+      "taxable": 732,
+      "total": 750
+     },
+     {
+      "amount": 100,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 100,
+      "total": 100
+     },
+     {
+      "amount": 17,
+      "cgst": 2,
+      "sgst": 2,
+      "taxable": 13,
+      "total": 17
+     },
+     {
+      "amount": 2469,
+      "cgst": 250,
+      "sgst": 250,
+      "taxable": 1787,
+      "total": 2287
+     },
+     {
+      "amount": -29997,
+      "cgst": -4200,
+      "sgst": -4199,
+      "taxable": -29997,
+      "total": -38396
+     }
+    ],
+    "round_off": 0,
+    "sgst": -3995,
+    "taxable": -31915,
+    "total": -39906,
+    "total_before_round": -39906
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": -1,
+      "rate_bps": 250,
+      "unit_price": 4550
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 3,
+      "rate_bps": 250,
+      "unit_price": 250
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 1,
+      "rate_bps": 0,
+      "unit_price": 100
+     },
+     {
+      "discount": 0,
+      "factor": 12,
+      "inclusive": true,
+      "qty_base": 2,
+      "rate_bps": 2800,
+      "unit_price": 100
+     },
+     {
+      "discount": 182,
+      "factor": 25000,
+      "inclusive": true,
+      "qty_base": 5000,
+      "rate_bps": 2800,
+      "unit_price": 12345
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": -3,
+      "rate_bps": 2800,
+      "unit_price": 9999
+     }
+    ],
+    "round_mode": "none"
+   },
+   "name": "random sale 87"
+  },
+  {
+   "expected": {
+    "cgst": 121068,
+    "lines": [
+     {
+      "amount": 1562500,
+      "cgst": 170899,
+      "sgst": 170898,
+      "taxable": 1220703,
+      "total": 1562500
+     },
+     {
+      "amount": -312500,
+      "cgst": -44643,
+      "sgst": -44643,
+      "taxable": -223214,
+      "total": -312500
+     },
+     {
+      "amount": 100,
+      "cgst": 20,
+      "sgst": 20,
+      "taxable": 100,
+      "total": 140
+     },
+     {
+      "amount": 0,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 0,
+      "total": 0
+     },
+     {
+      "amount": 12,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 12,
+      "total": 12
+     },
+     {
+      "amount": -208313,
+      "cgst": -5208,
+      "sgst": -5208,
+      "taxable": -208313,
+      "total": -218729
+     }
+    ],
+    "round_off": -23,
+    "sgst": 121067,
+    "taxable": 789288,
+    "total": 1031400,
+    "total_before_round": 1031423
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 1250,
+      "rate_bps": 2800,
+      "unit_price": 1250
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": -250,
+      "rate_bps": 4000,
+      "unit_price": 1250
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": 2,
+      "rate_bps": 4000,
+      "unit_price": 50000
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": -3,
+      "rate_bps": 2800,
+      "unit_price": 100
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": 1,
+      "rate_bps": 0,
+      "unit_price": 12345
+     },
+     {
+      "discount": 0,
+      "factor": 12,
+      "inclusive": false,
+      "qty_base": -250,
+      "rate_bps": 500,
+      "unit_price": 9999
+     }
+    ],
+    "round_mode": "fifty"
+   },
+   "name": "random sale 88"
+  },
+  {
+   "expected": {
+    "cgst": 3,
+    "lines": [
+     {
+      "amount": 6,
+      "cgst": 1,
+      "sgst": 0,
+      "taxable": 6,
+      "total": 7
+     },
+     {
+      "amount": 14,
+      "cgst": 2,
+      "sgst": 2,
+      "taxable": 10,
+      "total": 14
+     }
+    ],
+    "round_off": -21,
+    "sgst": 2,
+    "taxable": 16,
+    "total": 0,
+    "total_before_round": 21
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 25000,
+      "inclusive": false,
+      "qty_base": 3,
+      "rate_bps": 1200,
+      "unit_price": 50000
+     },
+     {
+      "discount": 0,
+      "factor": 25000,
+      "inclusive": true,
+      "qty_base": 7,
+      "rate_bps": 4000,
+      "unit_price": 50000
+     }
+    ],
+    "round_mode": "rupee"
+   },
+   "name": "random sale 89"
+  },
+  {
+   "expected": {
+    "cgst": -4,
+    "lines": [
+     {
+      "amount": -300,
+      "cgst": -4,
+      "sgst": -4,
+      "taxable": -300,
+      "total": -308
+     }
+    ],
+    "round_off": 8,
+    "sgst": -4,
+    "taxable": -300,
+    "total": -300,
+    "total_before_round": -308
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": -3,
+      "rate_bps": 250,
+      "unit_price": 100
+     }
+    ],
+    "round_mode": "fifty"
+   },
+   "name": "random sale 90"
+  },
+  {
+   "expected": {
+    "cgst": -53260,
+    "lines": [
+     {
+      "amount": 0,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 0,
+      "total": 0
+     },
+     {
+      "amount": -2499750,
+      "cgst": -59518,
+      "sgst": -59518,
+      "taxable": -2380714,
+      "total": -2499750
+     },
+     {
+      "amount": 500,
+      "cgst": 7,
+      "sgst": 6,
+      "taxable": 500,
+      "total": 513
+     },
+     {
+      "amount": 5,
+      "cgst": 1,
+      "sgst": 0,
+      "taxable": 5,
+      "total": 6
+     },
+     {
+      "amount": 500000,
+      "cgst": 6250,
+      "sgst": 6250,
+      "taxable": 500000,
+      "total": 512500
+     }
+    ],
+    "round_off": 31,
+    "sgst": -53262,
+    "taxable": -1880209,
+    "total": -1986700,
+    "total_before_round": -1986731
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 25000,
+      "inclusive": false,
+      "qty_base": -1,
+      "rate_bps": 2800,
+      "unit_price": 12345
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": -250,
+      "rate_bps": 500,
+      "unit_price": 9999
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": 5000,
+      "rate_bps": 250,
+      "unit_price": 100
+     },
+     {
+      "discount": 0,
+      "factor": 25000,
+      "inclusive": false,
+      "qty_base": 1250,
+      "rate_bps": 2800,
+      "unit_price": 100
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 5000,
+      "rate_bps": 250,
+      "unit_price": 100
+     }
+    ],
+    "round_mode": "rupee"
+   },
+   "name": "random sale 91"
+  },
+  {
+   "expected": {
+    "cgst": 0,
+    "lines": [
+     {
+      "amount": 249750,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 249750,
+      "total": 249750
+     }
+    ],
+    "round_off": 50,
+    "sgst": 0,
+    "taxable": 249750,
+    "total": 249800,
+    "total_before_round": 249750
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 250,
+      "rate_bps": 0,
+      "unit_price": 999
+     }
+    ],
+    "round_mode": "rupee"
+   },
+   "name": "random sale 92"
+  },
+  {
+   "expected": {
+    "cgst": 1505,
+    "lines": [
+     {
+      "amount": 3,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 2,
+      "total": 2
+     },
+     {
+      "amount": 63,
+      "cgst": 6,
+      "sgst": 6,
+      "taxable": 44,
+      "total": 56
+     },
+     {
+      "amount": 16650,
+      "cgst": 1499,
+      "sgst": 1498,
+      "taxable": 16650,
+      "total": 19647
+     },
+     {
+      "amount": -1,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": -1,
+      "total": -1
+     }
+    ],
+    "round_off": 0,
+    "sgst": 1504,
+    "taxable": 16695,
+    "total": 19704,
+    "total_before_round": 19704
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 1,
+      "factor": 25000,
+      "inclusive": true,
+      "qty_base": 250,
+      "rate_bps": 2800,
+      "unit_price": 250
+     },
+     {
+      "discount": 7,
+      "factor": 12,
+      "inclusive": true,
+      "qty_base": 3,
+      "rate_bps": 2800,
+      "unit_price": 250
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": 333,
+      "rate_bps": 1800,
+      "unit_price": 50000
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": true,
+      "qty_base": -1,
+      "rate_bps": 1800,
+      "unit_price": 1250
+     }
+    ],
+    "round_mode": "none"
+   },
+   "name": "random sale 93"
+  },
+  {
+   "expected": {
+    "cgst": 3295,
+    "lines": [
+     {
+      "amount": 150000,
+      "cgst": 3572,
+      "sgst": 3571,
+      "taxable": 142857,
+      "total": 150000
+     },
+     {
+      "amount": 62500,
+      "cgst": 782,
+      "sgst": 781,
+      "taxable": 62500,
+      "total": 64063
+     },
+     {
+      "amount": -49750,
+      "cgst": -1185,
+      "sgst": -1184,
+      "taxable": -47381,
+      "total": -49750
+     },
+     {
+      "amount": 2,
+      "cgst": 1,
+      "sgst": 0,
+      "taxable": 2,
+      "total": 3
+     },
+     {
+      "amount": 24690,
+      "cgst": 588,
+      "sgst": 588,
+      "taxable": 23514,
+      "total": 24690
+     },
+     {
+      "amount": -37035,
+      "cgst": -463,
+      "sgst": -463,
+      "taxable": -37035,
+      "total": -37961
+     }
+    ],
+    "round_off": 5,
+    "sgst": 3293,
+    "taxable": 144457,
+    "total": 151050,
+    "total_before_round": 151045
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 3,
+      "rate_bps": 500,
+      "unit_price": 50000
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 250,
+      "rate_bps": 250,
+      "unit_price": 250
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": -250,
+      "rate_bps": 500,
+      "unit_price": 199
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": 7,
+      "rate_bps": 4000,
+      "unit_price": 250
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 2,
+      "rate_bps": 500,
+      "unit_price": 12345
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": -3,
+      "rate_bps": 250,
+      "unit_price": 12345
+     }
+    ],
+    "round_mode": "fifty"
+   },
+   "name": "random sale 94"
+  },
+  {
+   "expected": {
+    "cgst": 1,
+    "lines": [
+     {
+      "amount": -1,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": -1,
+      "total": -1
+     },
+     {
+      "amount": 1,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 1,
+      "total": 1
+     },
+     {
+      "amount": 1393,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 1393,
+      "total": 1393
+     },
+     {
+      "amount": 200,
+      "cgst": 1,
+      "sgst": 1,
+      "taxable": 19,
+      "total": 21
+     }
+    ],
+    "round_off": -14,
+    "sgst": 1,
+    "taxable": 1412,
+    "total": 1400,
+    "total_before_round": 1414
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": true,
+      "qty_base": -1,
+      "rate_bps": 2800,
+      "unit_price": 1250
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": true,
+      "qty_base": 2,
+      "rate_bps": 1200,
+      "unit_price": 250
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 7,
+      "rate_bps": 0,
+      "unit_price": 199
+     },
+     {
+      "discount": 179,
+      "factor": 25000,
+      "inclusive": true,
+      "qty_base": 5000,
+      "rate_bps": 1200,
+      "unit_price": 999
+     }
+    ],
+    "round_mode": "fifty"
+   },
+   "name": "random sale 95"
+  },
+  {
+   "expected": {
+    "cgst": 36,
+    "lines": [
+     {
+      "amount": 597,
+      "cgst": 36,
+      "sgst": 36,
+      "taxable": 597,
+      "total": 669
+     }
+    ],
+    "round_off": 0,
+    "sgst": 36,
+    "taxable": 597,
+    "total": 669,
+    "total_before_round": 669
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 3,
+      "rate_bps": 1200,
+      "unit_price": 199
+     }
+    ],
+    "round_mode": "none"
+   },
+   "name": "random sale 96"
+  },
+  {
+   "expected": {
+    "cgst": -47,
+    "lines": [
+     {
+      "amount": -3750,
+      "cgst": -47,
+      "sgst": -47,
+      "taxable": -3750,
+      "total": -3844
+     }
+    ],
+    "round_off": 44,
+    "sgst": -47,
+    "taxable": -3750,
+    "total": -3800,
+    "total_before_round": -3844
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": -3,
+      "rate_bps": 250,
+      "unit_price": 1250
+     }
+    ],
+    "round_mode": "rupee"
+   },
+   "name": "random sale 97"
+  },
+  {
+   "expected": {
+    "cgst": 28,
+    "lines": [
+     {
+      "amount": 999,
+      "cgst": 28,
+      "sgst": 28,
+      "taxable": 464,
+      "total": 520
+     }
+    ],
+    "round_off": -20,
+    "sgst": 28,
+    "taxable": 464,
+    "total": 500,
+    "total_before_round": 520
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 535,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 1,
+      "rate_bps": 1200,
+      "unit_price": 999
+     }
+    ],
+    "round_mode": "rupee"
+   },
+   "name": "random sale 98"
+  },
+  {
+   "expected": {
+    "cgst": 9000,
+    "lines": [
+     {
+      "amount": 250,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 46,
+      "total": 46
+     },
+     {
+      "amount": 150000,
+      "cgst": 9000,
+      "sgst": 9000,
+      "taxable": 150000,
+      "total": 168000
+     }
+    ],
+    "round_off": -46,
+    "sgst": 9000,
+    "taxable": 150046,
+    "total": 168000,
+    "total_before_round": 168046
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 204,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 1,
+      "rate_bps": 0,
+      "unit_price": 250
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 3,
+      "rate_bps": 1200,
+      "unit_price": 50000
+     }
+    ],
+    "round_mode": "rupee"
+   },
+   "name": "random sale 99"
+  },
+  {
+   "expected": {
+    "cgst": -124,
+    "lines": [
+     {
+      "amount": 70,
+      "cgst": 7,
+      "sgst": 6,
+      "taxable": 70,
+      "total": 83
+     },
+     {
+      "amount": 164,
+      "cgst": 3,
+      "sgst": 2,
+      "taxable": 109,
+      "total": 114
+     },
+     {
+      "amount": 150,
+      "cgst": 21,
+      "sgst": 21,
+      "taxable": 150,
+      "total": 192
+     },
+     {
+      "amount": -12345,
+      "cgst": -155,
+      "sgst": -154,
+      "taxable": -12345,
+      "total": -12654
+     },
+     {
+      "amount": 50,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 50,
+      "total": 50
+     }
+    ],
+    "round_off": 15,
+    "sgst": -125,
+    "taxable": -11966,
+    "total": -12200,
+    "total_before_round": -12215
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": 7,
+      "rate_bps": 1800,
+      "unit_price": 9999
+     },
+     {
+      "discount": 50,
+      "factor": 25000,
+      "inclusive": true,
+      "qty_base": 333,
+      "rate_bps": 500,
+      "unit_price": 12345
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": 3,
+      "rate_bps": 2800,
+      "unit_price": 50000
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": -1,
+      "rate_bps": 250,
+      "unit_price": 12345
+     },
+     {
+      "discount": 0,
+      "factor": 12,
+      "inclusive": false,
+      "qty_base": 3,
+      "rate_bps": 0,
+      "unit_price": 199
+     }
+    ],
+    "round_mode": "fifty"
+   },
+   "name": "random sale 100"
+  },
+  {
+   "expected": {
+    "cgst": 571,
+    "lines": [
+     {
+      "amount": -150,
+      "cgst": -14,
+      "sgst": -13,
+      "taxable": -150,
+      "total": -177
+     },
+     {
+      "amount": 666,
+      "cgst": 40,
+      "sgst": 40,
+      "taxable": 666,
+      "total": 746
+     },
+     {
+      "amount": 49750,
+      "cgst": 545,
+      "sgst": 544,
+      "taxable": 43554,
+      "total": 44643
+     },
+     {
+      "amount": 14,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 14,
+      "total": 14
+     }
+    ],
+    "round_off": 0,
+    "sgst": 571,
+    "taxable": 44084,
+    "total": 45226,
+    "total_before_round": 45226
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": -3,
+      "rate_bps": 1800,
+      "unit_price": 50000
+     },
+     {
+      "discount": 0,
+      "factor": 25000,
+      "inclusive": false,
+      "qty_base": 333,
+      "rate_bps": 1200,
+      "unit_price": 50000
+     },
+     {
+      "discount": 5107,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 250,
+      "rate_bps": 250,
+      "unit_price": 199
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": 3,
+      "rate_bps": 0,
+      "unit_price": 4550
+     }
+    ],
+    "round_mode": "none"
+   },
+   "name": "random sale 101"
+  },
+  {
+   "expected": {
+    "cgst": 0,
+    "lines": [
+     {
+      "amount": 1,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 0,
+      "total": 0
+     }
+    ],
+    "round_off": 0,
+    "sgst": 0,
+    "taxable": 0,
+    "total": 0,
+    "total_before_round": 0
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 1,
+      "factor": 1000,
+      "inclusive": true,
+      "qty_base": 1,
+      "rate_bps": 2800,
+      "unit_price": 999
+     }
+    ],
+    "round_mode": "rupee"
+   },
+   "name": "random sale 102"
+  },
+  {
+   "expected": {
+    "cgst": 609736,
+    "lines": [
+     {
+      "amount": 123,
+      "cgst": 18,
+      "sgst": 17,
+      "taxable": 88,
+      "total": 123
+     },
+     {
+      "amount": 100,
+      "cgst": 2,
+      "sgst": 1,
+      "taxable": 25,
+      "total": 28
+     },
+     {
+      "amount": 49995000,
+      "cgst": 609695,
+      "sgst": 609695,
+      "taxable": 48775610,
+      "total": 49995000
+     },
+     {
+      "amount": 228,
+      "cgst": 21,
+      "sgst": 20,
+      "taxable": 228,
+      "total": 269
+     }
+    ],
+    "round_off": 0,
+    "sgst": 609733,
+    "taxable": 48775951,
+    "total": 49995420,
+    "total_before_round": 49995420
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 25000,
+      "inclusive": true,
+      "qty_base": 250,
+      "rate_bps": 4000,
+      "unit_price": 12345
+     },
+     {
+      "discount": 72,
+      "factor": 25000,
+      "inclusive": true,
+      "qty_base": 250,
+      "rate_bps": 1200,
+      "unit_price": 9999
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 5000,
+      "rate_bps": 250,
+      "unit_price": 9999
+     },
+     {
+      "discount": 0,
+      "factor": 25000,
+      "inclusive": false,
+      "qty_base": 1250,
+      "rate_bps": 1800,
+      "unit_price": 4550
+     }
+    ],
+    "round_mode": "none"
+   },
+   "name": "random sale 103"
+  },
+  {
+   "expected": {
+    "cgst": 781250,
+    "lines": [
+     {
+      "amount": 62500000,
+      "cgst": 781250,
+      "sgst": 781250,
+      "taxable": 62500000,
+      "total": 64062500
+     }
+    ],
+    "round_off": 0,
+    "sgst": 781250,
+    "taxable": 62500000,
+    "total": 64062500,
+    "total_before_round": 64062500
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 1250,
+      "rate_bps": 250,
+      "unit_price": 50000
+     }
+    ],
+    "round_mode": "rupee"
+   },
+   "name": "random sale 104"
+  },
+  {
+   "expected": {
+    "cgst": 81,
+    "lines": [
+     {
+      "amount": 17,
+      "cgst": 4,
+      "sgst": 3,
+      "taxable": 17,
+      "total": 24
+     },
+     {
+      "amount": 3086,
+      "cgst": 77,
+      "sgst": 77,
+      "taxable": 3086,
+      "total": 3240
+     }
+    ],
+    "round_off": 0,
+    "sgst": 80,
+    "taxable": 3103,
+    "total": 3264,
+    "total_before_round": 3264
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 25000,
+      "inclusive": false,
+      "qty_base": 333,
+      "rate_bps": 4000,
+      "unit_price": 1250
+     },
+     {
+      "discount": 0,
+      "factor": 12,
+      "inclusive": false,
+      "qty_base": 3,
+      "rate_bps": 500,
+      "unit_price": 12345
+     }
+    ],
+    "round_mode": "none"
+   },
+   "name": "random sale 105"
+  },
+  {
+   "expected": {
+    "cgst": 13655407,
+    "lines": [
+     {
+      "amount": 61725000,
+      "cgst": 10400947,
+      "sgst": 10400947,
+      "taxable": 52004736,
+      "total": 72806630
+     },
+     {
+      "amount": 0,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 0,
+      "total": 0
+     },
+     {
+      "amount": 22750000,
+      "cgst": 3250000,
+      "sgst": 3250000,
+      "taxable": 16250000,
+      "total": 22750000
+     },
+     {
+      "amount": 83250,
+      "cgst": 4460,
+      "sgst": 4460,
+      "taxable": 74330,
+      "total": 83250
+     }
+    ],
+    "round_off": 20,
+    "sgst": 13655407,
+    "taxable": 68329066,
+    "total": 95639900,
+    "total_before_round": 95639880
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 9720264,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 5000,
+      "rate_bps": 4000,
+      "unit_price": 12345
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": 1,
+      "rate_bps": 4000,
+      "unit_price": 199
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 5000,
+      "rate_bps": 4000,
+      "unit_price": 4550
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 333,
+      "rate_bps": 1200,
+      "unit_price": 250
+     }
+    ],
+    "round_mode": "fifty"
+   },
+   "name": "random sale 106"
+  },
+  {
+   "expected": {
+    "cgst": 875,
+    "lines": [
+     {
+      "amount": 69993,
+      "cgst": 875,
+      "sgst": 875,
+      "taxable": 69993,
+      "total": 71743
+     }
+    ],
+    "round_off": -43,
+    "sgst": 875,
+    "taxable": 69993,
+    "total": 71700,
+    "total_before_round": 71743
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 7,
+      "rate_bps": 250,
+      "unit_price": 9999
+     }
+    ],
+    "round_mode": "rupee"
+   },
+   "name": "random sale 107"
+  },
+  {
+   "expected": {
+    "cgst": 83,
+    "lines": [
+     {
+      "amount": 1138,
+      "cgst": 83,
+      "sgst": 82,
+      "taxable": 411,
+      "total": 576
+     }
+    ],
+    "round_off": 24,
+    "sgst": 82,
+    "taxable": 411,
+    "total": 600,
+    "total_before_round": 576
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 562,
+      "factor": 12,
+      "inclusive": true,
+      "qty_base": 3,
+      "rate_bps": 4000,
+      "unit_price": 4550
+     }
+    ],
+    "round_mode": "fifty"
+   },
+   "name": "random sale 108"
+  },
+  {
+   "expected": {
+    "cgst": 10487,
+    "lines": [
+     {
+      "amount": 1667,
+      "cgst": 40,
+      "sgst": 40,
+      "taxable": 1607,
+      "total": 1687
+     },
+     {
+      "amount": 1750,
+      "cgst": 42,
+      "sgst": 42,
+      "taxable": 299,
+      "total": 383
+     },
+     {
+      "amount": -50000,
+      "cgst": -3814,
+      "sgst": -3813,
+      "taxable": -42373,
+      "total": -50000
+     },
+     {
+      "amount": 1250,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 1250,
+      "total": 1250
+     },
+     {
+      "amount": 1137500,
+      "cgst": 14219,
+      "sgst": 14219,
+      "taxable": 1137500,
+      "total": 1165938
+     }
+    ],
+    "round_off": 42,
+    "sgst": 10488,
+    "taxable": 1098283,
+    "total": 1119300,
+    "total_before_round": 1119258
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 60,
+      "factor": 12,
+      "inclusive": false,
+      "qty_base": 2,
+      "rate_bps": 500,
+      "unit_price": 9999
+     },
+     {
+      "discount": 1451,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 7,
+      "rate_bps": 2800,
+      "unit_price": 250
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": -1,
+      "rate_bps": 1800,
+      "unit_price": 50000
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": 5000,
+      "rate_bps": 0,
+      "unit_price": 250
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 250,
+      "rate_bps": 250,
+      "unit_price": 4550
+     }
+    ],
+    "round_mode": "rupee"
+   },
+   "name": "random sale 109"
+  },
+  {
+   "expected": {
+    "cgst": 0,
+    "lines": [
+     {
+      "amount": 0,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 0,
+      "total": 0
+     }
+    ],
+    "round_off": 0,
+    "sgst": 0,
+    "taxable": 0,
+    "total": 0,
+    "total_before_round": 0
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": true,
+      "qty_base": 3,
+      "rate_bps": 500,
+      "unit_price": 100
+     }
+    ],
+    "round_mode": "rupee"
+   },
+   "name": "random sale 110"
+  },
+  {
+   "expected": {
+    "cgst": 124429,
+    "lines": [
+     {
+      "amount": 1137500,
+      "cgst": 124414,
+      "sgst": 124414,
+      "taxable": 888672,
+      "total": 1137500
+     },
+     {
+      "amount": 104,
+      "cgst": 15,
+      "sgst": 15,
+      "taxable": 74,
+      "total": 104
+     }
+    ],
+    "round_off": -4,
+    "sgst": 124429,
+    "taxable": 888746,
+    "total": 1137600,
+    "total_before_round": 1137604
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 250,
+      "rate_bps": 2800,
+      "unit_price": 4550
+     },
+     {
+      "discount": 0,
+      "factor": 12,
+      "inclusive": true,
+      "qty_base": 1,
+      "rate_bps": 4000,
+      "unit_price": 1250
+     }
+    ],
+    "round_mode": "fifty"
+   },
+   "name": "random sale 111"
+  },
+  {
+   "expected": {
+    "cgst": 14,
+    "lines": [
+     {
+      "amount": 0,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 0,
+      "total": 0
+     },
+     {
+      "amount": 1138,
+      "cgst": 14,
+      "sgst": 14,
+      "taxable": 1110,
+      "total": 1138
+     }
+    ],
+    "round_off": 12,
+    "sgst": 14,
+    "taxable": 1110,
+    "total": 1150,
+    "total_before_round": 1138
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 25000,
+      "inclusive": true,
+      "qty_base": 2,
+      "rate_bps": 250,
+      "unit_price": 250
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": true,
+      "qty_base": 250,
+      "rate_bps": 250,
+      "unit_price": 4550
+     }
+    ],
+    "round_mode": "fifty"
+   },
+   "name": "random sale 112"
+  },
+  {
+   "expected": {
+    "cgst": 21,
+    "lines": [
+     {
+      "amount": 398,
+      "cgst": 6,
+      "sgst": 6,
+      "taxable": 248,
+      "total": 260
+     },
+     {
+      "amount": 1249,
+      "cgst": 15,
+      "sgst": 15,
+      "taxable": 1198,
+      "total": 1228
+     },
+     {
+      "amount": -14,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": -14,
+      "total": -14
+     }
+    ],
+    "round_off": -24,
+    "sgst": 21,
+    "taxable": 1432,
+    "total": 1450,
+    "total_before_round": 1474
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 138,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 2,
+      "rate_bps": 500,
+      "unit_price": 199
+     },
+     {
+      "discount": 51,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": 1250,
+      "rate_bps": 250,
+      "unit_price": 999
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": true,
+      "qty_base": -3,
+      "rate_bps": 250,
+      "unit_price": 4550
+     }
+    ],
+    "round_mode": "fifty"
+   },
+   "name": "random sale 113"
+  },
+  {
+   "expected": {
+    "cgst": 1831499,
+    "lines": [
+     {
+      "amount": -5,
+      "cgst": -1,
+      "sgst": 0,
+      "taxable": -5,
+      "total": -6
+     },
+     {
+      "amount": 350000,
+      "cgst": 8334,
+      "sgst": 8333,
+      "taxable": 333333,
+      "total": 350000
+     },
+     {
+      "amount": 0,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": 0,
+      "total": 0
+     },
+     {
+      "amount": 12498750,
+      "cgst": 1822921,
+      "sgst": 1822920,
+      "taxable": 9114603,
+      "total": 12760444
+     },
+     {
+      "amount": 1750,
+      "cgst": 245,
+      "sgst": 245,
+      "taxable": 1750,
+      "total": 2240
+     }
+    ],
+    "round_off": 22,
+    "sgst": 1831498,
+    "taxable": 9449681,
+    "total": 13112700,
+    "total_before_round": 13112678
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": -1,
+      "rate_bps": 1800,
+      "unit_price": 4550
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 7,
+      "rate_bps": 500,
+      "unit_price": 50000
+     },
+     {
+      "discount": 0,
+      "factor": 25000,
+      "inclusive": true,
+      "qty_base": 7,
+      "rate_bps": 1200,
+      "unit_price": 100
+     },
+     {
+      "discount": 3384147,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 1250,
+      "rate_bps": 4000,
+      "unit_price": 9999
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 7,
+      "rate_bps": 2800,
+      "unit_price": 250
+     }
+    ],
+    "round_mode": "fifty"
+   },
+   "name": "random sale 114"
+  },
+  {
+   "expected": {
+    "cgst": 13506,
+    "lines": [
+     {
+      "amount": 69993,
+      "cgst": 6300,
+      "sgst": 6299,
+      "taxable": 69993,
+      "total": 82592
+     },
+     {
+      "amount": 20,
+      "cgst": 1,
+      "sgst": 0,
+      "taxable": 20,
+      "total": 21
+     },
+     {
+      "amount": 49995,
+      "cgst": 7142,
+      "sgst": 7142,
+      "taxable": 35711,
+      "total": 49995
+     },
+     {
+      "amount": 416,
+      "cgst": 38,
+      "sgst": 37,
+      "taxable": 416,
+      "total": 491
+     },
+     {
+      "amount": 1998,
+      "cgst": 25,
+      "sgst": 25,
+      "taxable": 1998,
+      "total": 2048
+     }
+    ],
+    "round_off": 3,
+    "sgst": 13503,
+    "taxable": 108138,
+    "total": 135150,
+    "total_before_round": 135147
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 7,
+      "rate_bps": 1800,
+      "unit_price": 9999
+     },
+     {
+      "discount": 0,
+      "factor": 25000,
+      "inclusive": false,
+      "qty_base": 5000,
+      "rate_bps": 500,
+      "unit_price": 100
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": true,
+      "qty_base": 5000,
+      "rate_bps": 4000,
+      "unit_price": 9999
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": 333,
+      "rate_bps": 1800,
+      "unit_price": 1250
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 2,
+      "rate_bps": 250,
+      "unit_price": 999
+     }
+    ],
+    "round_mode": "fifty"
+   },
+   "name": "random sale 115"
+  },
+  {
+   "expected": {
+    "cgst": 0,
+    "lines": [
+     {
+      "amount": -12500,
+      "cgst": 0,
+      "sgst": 0,
+      "taxable": -12500,
+      "total": -12500
+     }
+    ],
+    "round_off": 0,
+    "sgst": 0,
+    "taxable": -12500,
+    "total": -12500,
+    "total_before_round": -12500
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 12,
+      "inclusive": false,
+      "qty_base": -3,
+      "rate_bps": 0,
+      "unit_price": 50000
+     }
+    ],
+    "round_mode": "none"
+   },
+   "name": "random sale 116"
+  },
+  {
+   "expected": {
+    "cgst": 335181,
+    "lines": [
+     {
+      "amount": 4550,
+      "cgst": 650,
+      "sgst": 650,
+      "taxable": 3250,
+      "total": 4550
+     },
+     {
+      "amount": 995,
+      "cgst": 15,
+      "sgst": 15,
+      "taxable": 107,
+      "total": 137
+     },
+     {
+      "amount": 1250000,
+      "cgst": 29762,
+      "sgst": 29762,
+      "taxable": 1190476,
+      "total": 1250000
+     },
+     {
+      "amount": 1250,
+      "cgst": 30,
+      "sgst": 29,
+      "taxable": 212,
+      "total": 271
+     },
+     {
+      "amount": 5687500,
+      "cgst": 304688,
+      "sgst": 304687,
+      "taxable": 5078125,
+      "total": 5687500
+     },
+     {
+      "amount": 666,
+      "cgst": 36,
+      "sgst": 35,
+      "taxable": 394,
+      "total": 465
+     }
+    ],
+    "round_off": -23,
+    "sgst": 335178,
+    "taxable": 6272564,
+    "total": 6942900,
+    "total_before_round": 6942923
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 1,
+      "rate_bps": 4000,
+      "unit_price": 4550
+     },
+     {
+      "discount": 858,
+      "factor": 1000,
+      "inclusive": true,
+      "qty_base": 5000,
+      "rate_bps": 2800,
+      "unit_price": 199
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 5000,
+      "rate_bps": 500,
+      "unit_price": 250
+     },
+     {
+      "discount": 1038,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": 5000,
+      "rate_bps": 2800,
+      "unit_price": 250
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 1250,
+      "rate_bps": 1200,
+      "unit_price": 4550
+     },
+     {
+      "discount": 272,
+      "factor": 25000,
+      "inclusive": false,
+      "qty_base": 333,
+      "rate_bps": 1800,
+      "unit_price": 50000
+     }
+    ],
+    "round_mode": "fifty"
+   },
+   "name": "random sale 117"
+  },
+  {
+   "expected": {
+    "cgst": -60920,
+    "lines": [
+     {
+      "amount": -1137500,
+      "cgst": -60938,
+      "sgst": -60937,
+      "taxable": -1015625,
+      "total": -1137500
+     },
+     {
+      "amount": 70,
+      "cgst": 3,
+      "sgst": 2,
+      "taxable": 12,
+      "total": 17
+     },
+     {
+      "amount": 1250,
+      "cgst": 15,
+      "sgst": 15,
+      "taxable": 1220,
+      "total": 1250
+     }
+    ],
+    "round_off": 0,
+    "sgst": -60920,
+    "taxable": -1014393,
+    "total": -1136233,
+    "total_before_round": -1136233
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": -250,
+      "rate_bps": 1200,
+      "unit_price": 4550
+     },
+     {
+      "discount": 58,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": 7,
+      "rate_bps": 4000,
+      "unit_price": 9999
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 1,
+      "rate_bps": 250,
+      "unit_price": 1250
+     }
+    ],
+    "round_mode": "none"
+   },
+   "name": "random sale 118"
+  },
+  {
+   "expected": {
+    "cgst": 17380044,
+    "lines": [
+     {
+      "amount": 8750,
+      "cgst": 1750,
+      "sgst": 1750,
+      "taxable": 8750,
+      "total": 12250
+     },
+     {
+      "amount": 250000000,
+      "cgst": 15000000,
+      "sgst": 15000000,
+      "taxable": 250000000,
+      "total": 280000000
+     },
+     {
+      "amount": 16650000,
+      "cgst": 2378572,
+      "sgst": 2378571,
+      "taxable": 11892857,
+      "total": 16650000
+     },
+     {
+      "amount": -3086,
+      "cgst": -278,
+      "sgst": -277,
+      "taxable": -3086,
+      "total": -3641
+     }
+    ],
+    "round_off": -9,
+    "sgst": 17380044,
+    "taxable": 261898521,
+    "total": 296658600,
+    "total_before_round": 296658609
+   },
+   "input": {
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 7,
+      "rate_bps": 4000,
+      "unit_price": 1250
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": false,
+      "qty_base": 5000,
+      "rate_bps": 1200,
+      "unit_price": 50000
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 333,
+      "rate_bps": 4000,
+      "unit_price": 50000
+     },
+     {
+      "discount": 0,
+      "factor": 1000,
+      "inclusive": false,
+      "qty_base": -250,
+      "rate_bps": 1800,
+      "unit_price": 12345
+     }
+    ],
+    "round_mode": "rupee"
+   },
+   "name": "random sale 119"
+  }
+ ],
+ "description": "Generated by tools/gen_vectors.py (independent oracle). Do not edit by hand."
+}

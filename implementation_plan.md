@@ -2,7 +2,11 @@
 
 Status: **PROPOSED, not approved. No production code exists and none may be written until the owner approves.** Sequencing, effort and acceptance are in `phases.md`; this file is how work will be run, what could go wrong, what the independent review found, and exactly what is being asked for approval.
 
-## 1. What approval is requested
+## 0. Approval record
+
+**2026-12-27: the owner approved Phase 0 "with the defaults"** (O-01…O-07 and TRD D-01…D-15 as proposed). Later phases are not approved. The same message gave: one-counter pilot, owner devices must stay in sync, Windows PC availability "currently" (taken as: a Windows PC exists; version and attachment to this session unconfirmed; none is attached, so Windows work is blocked on the owner running tools or attaching the PC).
+
+## 1. What approval is requested (original request, now answered for Phase 0)
 
 1. **Approve Phase 0 only** (`phases.md` §4 P0; 7 / 11 / 17 person-weeks, the sum of the work packages in §3). Approval of P0 is not approval of P1 or later phases; each phase gets its own approval after its predecessor's exit report.
 2. Approve or amend the defaults assumed since Gate 3: PRD §9 (O-01…O-07) and TRD decisions D-01…D-14 (all `PROPOSED`).

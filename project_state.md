@@ -66,3 +66,17 @@ Playwright (runtime) is available. Connector tools for Gmail, Google Drive, Supa
 1. If material arrives: read it, rebuild the requirement knowledge base, re-run `audit.md`, correct `research.md`.
 2. Otherwise on approval: Gate 3 product definition (personas, workflows, P0/P1/P2, pilot scope) using only owner-confirmed facts, with unknowns listed.
 3. Close the gaps in `research.md` §5.
+
+## 9. Phase 0 log (approved 2026-12-27)
+
+| WP | Status | Evidence |
+|---|---|---|
+| 0.1 Repo skeleton | Done (Linux part) | Cargo workspace, `crates/kosh-core`, `vectors/`, `tools/`, `contracts/`, `.github/workflows/ci.yml`. **CI file is untested** (never run on GitHub; Windows runner availability unverified) |
+| 0.2 S-01 `kosh-core` | **Partly passed** | Native: 4 unit tests + 344 golden vectors pass. Vectors come from an independent Python oracle (`tools/gen_vectors.py`), reproducible (identical hash on regeneration). Mutation check: 3 deliberately broken rules were caught, 1 equivalent mutant not (expected). WASM build (190 KB) run in Node 22: all 344 vectors identical (`tools/wasm_check.mjs`). `cargo fmt`, `clippy -D warnings` clean. **Not done:** TS/Dart contract generators (Dart not installed), running inside Tauri on Windows. The vectors test the code, not the rules: rounding, CGST/SGST split and round-off modes are still proposals awaiting CA/accountant |
+| 0.3 S-02 Tauri on Windows | **Blocked** | No Windows machine attached; no PC folder available to this session |
+| 0.4 S-03 Desktop E2E | **Blocked** | Needs 0.3 |
+| 0.5 Simulators / S-05, S-06 | Not started | Virtual printer/scale tools unverified; real devices unknown (U-04) |
+| 0.6 S-07 Baselines | **Blocked** | Needs the pilot PC. Prepared `tools/windows_survey.ps1` (read-only, **untested**: PowerShell not available here) |
+| 0.7 Design mock-ups | Not started | |
+| 0.8 Accountant/CA package | Not started | Needs owner to name the accountant/CA |
+| 0.9 Re-estimate | Partly done | Pilot total re-baselined to 59 / 89 / 131 pw for the one-counter + cloud sync scope; will be redone after Windows spikes |

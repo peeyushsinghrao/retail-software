@@ -1,6 +1,6 @@
 # KoshOS — phases.md (Gate 5 draft v0.1)
 
-Status: **PROPOSED, not approved.** Dependency-based roadmap built from `PRD.md`, `TRD.md` and `design.md`. It replaces V1's 18-week idea, which the master prompt itself declares unapproved. Phase numbers here supersede the V1 labels (Phase 0–5) and the "Phase 4" references in earlier drafts (corrected in this revision). Execution procedure, risk register and review-board findings are in `implementation_plan.md`; this file holds sequencing, effort, acceptance and traceability.
+Status: **Phase 0 approved by the owner on 2026-12-27 ("Approve Phase 0 with the defaults"). Later phases remain PROPOSED.** Revision 2 (same day) re-baselines for the owner's Gate 5 answers: one-counter pilot, owner-device sync through the cloud (Supabase), no fixed date. Dependency-based roadmap built from `PRD.md`, `TRD.md` and `design.md`. It replaces V1's 18-week idea, which the master prompt itself declares unapproved. Phase numbers here supersede the V1 labels (Phase 0–5) and the "Phase 4" references in earlier drafts (corrected in this revision). Execution procedure, risk register and review-board findings are in `implementation_plan.md`; this file holds sequencing, effort, acceptance and traceability.
 
 ## 1. How the estimates were made (read before trusting any number)
 
@@ -13,7 +13,7 @@ Status: **PROPOSED, not approved.** Dependency-based roadmap built from `PRD.md`
 
 ```
 P0 Foundations ──► P1 Core domain & local store ──► P2 Counter POS slice ──┐
-      │                         │                                           ├─► P4 Store hub & sync ─► P5 Pilot readiness ─► [Gate P: pilot go-live]
+      │                         │                                           ├─► P4 Cloud sync & owner devices ─► P5 Pilot readiness ─► [Gate P: pilot go-live]
       └── S-02/S-03/S-05/S-06 ──┘                    P3 Back-office ops ────┘                                                   │
  Parallel from P0: design mock-ups, accountant/CA validation, hardware procurement              P6 P1 operations ◄───────────────┤
                                                                                                 P7 Cloud, Web, Mobile ◄──────────┘ ─► P8 Commercial release
@@ -26,11 +26,11 @@ P3 can start once P1 delivers lots, ledger and posting, and runs in parallel wit
 | P1 | Core domain and local store | 8 / 12 / 18 | Vectors and fault-injection green; accountant has the posting matrix |
 | P2 | Counter POS slice | 12 / 18 / 26 | Cashier trial on pilot hardware; performance baseline |
 | P3 | Back-office operations | 12 / 18 / 26 | Accountant reviews books output; CA reviews invoice layout |
-| P4 | Store hub and multi-counter sync | 10 / 15 / 22 | W7 passes automated and staged drill |
+| P4 | Cloud sync and owner devices (counter ↔ Supabase ↔ owner devices) | 12 / 18 / 26 | Replay/idempotency tests, tenant isolation suite, variance workflow pass |
 | P5 | Pilot readiness and parallel run | 8 / 12 / 18 (+ store calendar time) | Gate P checklist signed |
-| | **Total to pilot go-live** | **57 / 86 / 127** | |
-| P6 | P1 operations | 16 / 24 / 36 | |
-| P7 | Cloud, Web Admin, mobile | 20 / 30 / 46 | |
+| | **Total to pilot go-live** | **59 / 89 / 131** | |
+| P6 | P1 operations, incl. store hub and multi-counter | 26 / 39 / 58 | |
+| P7 | Full Web Admin, Flutter owner app, hardening | 10 / 16 / 26 | |
 | P8 | Commercial release | 6 / 10 / 16 | |
 
 ## 3. Calendar scenarios to pilot go-live (P0–P5)
@@ -39,11 +39,11 @@ Calendar weeks = pw ÷ (engineers × 0.8 productive fraction × team efficiency)
 
 | Engineers | Optimistic (L) weeks | Likely (M) weeks | Pessimistic (H) weeks |
 |---|---|---|---|
-| 1 | 71 | 108 | 159 |
-| 2 | 40 | 60 | 88 |
-| 3 | 28 | 42 | 62 |
-| 4 | 22 | 34 | 50 |
-| 6 | 16 | 24 | 35 |
+| 1 | 74 | 111 | 164 |
+| 2 | 41 | 62 | 91 |
+| 3 | 29 | 44 | 64 |
+| 4 | 23 | 35 | 51 |
+| 6 | 16 | 25 | 36 |
 
 Reading: V1's 18 weeks is reachable only with about six engineers and optimistic effort, and it still excludes external lead times. With one engineer (the stated setup) the likely case is about 108 weeks (roughly two years); how much AI-assisted implementation shortens this is unmeasured, and Phase 0 should measure it. The cheapest way to move the date is cutting scope (§7), not adding people late.
 
@@ -93,16 +93,16 @@ Reading: V1's 18 weeks is reachable only with about six engineers and optimistic
 - **Acceptance:** accountant reviews posting output on sample data; stock valuation reconciles to the ledger; Khata balance equals ledger entries always.
 - **Exit:** accountant sign-off on the posting matrix (or recorded changes); CA comments on the layout.
 
-### P4 — Store hub and multi-counter sync
-- **Goal:** several counters trade offline and converge safely.
-- **Scope:** sync protocol, event envelope and signing, hub mode and LAN TLS, pairing, push/pull, quarantine, variance cases (W7), credit-overrun cases, Sync centre, clock-skew rules, revocation, island mode, hub rebuild from backup and counter events.
-- **Dependencies:** P2 events, P3 documents; U-02/U-03 for capacity and topology.
-- **Deliverables:** hub build, replay simulator, W7 automated test and a staged drill script.
-- **Skills:** `security-review`; `code-review`; third-party `superpowers` debugging workflows; `architecture-diagram`.
-- **Risks:** hub as store-wide dependency; split-brain edge cases; clock handling; network variability at the store.
-- **Testing:** replay ×100, out-of-order, gaps, interrupted sync, duplicate device sequence, device revoked while offline, hub loss and rebuild, two-counter last-unit drill, long offline soak.
-- **Acceptance:** SYN-001…008 and POS-022 pass; zero duplicated financial effects in replay; staged W7 drill passes with the store's staff.
-- **Exit:** owner reviews the W7 drill record.
+### P4 — Cloud sync and owner devices
+- **Goal:** the counter and every owner device converge through the cloud, safely, with the counter still trading offline.
+- **Scope:** Supabase project (only after the owner approves plan, region and spend); S-04 spike first; sync gateway (event ingest with device-sequence idempotency, `kosh-core` re-validation, quarantine); tenant isolation with RLS and composite keys; device pairing and revocation; downstream pull of master data and read models; owner edits flowing to the counter; variance cases for conflicts between counter sales and owner-device adjustments/counts; Sync centre; clock-skew rules; minimal owner browser view (sales, stock, dues, approvals) usable on a phone; cloud backup upload.
+- **Dependencies:** P2 events, P3 documents; D-15 confirmed; Supabase account approval; internet characteristics of the store (still unknown).
+- **Deliverables:** gateway service, Supabase schema and RLS policies, replay simulator, tenant-isolation test suite, owner browser view, staged W7 drill (counter vs owner-device).
+- **Skills:** `security-review`; `code-review`; `supabase:supabase-postgres-best-practices` as Postgres guidance only; third-party `superpowers` debugging workflows after approval.
+- **Risks:** Supabase cost/region/limits (R16); pooler constraints; offline-edit conflicts; owner-device security (lost phone).
+- **Testing:** replay ×100, out-of-order, gaps, interrupted sync, device revoked while offline, cross-tenant read/write/jobs/export, long offline soak, W7 drill.
+- **Acceptance:** SYN-002/003/004/006/008/010, STF-005, SEC-001 pass; zero duplicated financial effects in replay; all cross-tenant tests negative.
+- **Exit:** owner reviews the drill record.
 
 ### P5 — Pilot readiness and parallel run
 - **Goal:** the store can adopt KoshOS safely.
@@ -117,7 +117,7 @@ Reading: V1's 18 weeks is reachable only with about six engineers and optimistic
 
 ### P6 — P1 operations
 - **Goal:** the procurement, promotion and reporting depth that competes with established products.
-- **Scope:** purchase orders, partial/multiple receipts, three-way match, landed cost, purchase returns and debit notes, purchase schemes; promotion engine; loyalty with offline budgets; reminders (WhatsApp/SMS via authorised provider, consent); P&L and balance sheet; blind/cycle counts; label printing; period locks; expenses; accountant exports; composition mode; owner dashboard; licensing/activation; onboarding training mode.
+- **Scope:** store hub, LAN sync and multi-counter operation (TRD §7.7, POS-022, SYN-007); purchase orders, partial/multiple receipts, three-way match, landed cost, purchase returns and debit notes, purchase schemes; promotion engine; loyalty with offline budgets; reminders (WhatsApp/SMS via authorised provider, consent); P&L and balance sheet; blind/cycle counts; label printing; period locks; expenses; accountant exports; composition mode; owner dashboard; licensing/activation; onboarding training mode.
 - **Dependencies:** pilot feedback; U-13, U-08, U-11.
 - **Skills:** as P3; `design-taste-frontend` and `animate` for owner views; `dataviz` for charts.
 - **Risks:** scope sprawl; provider contracts; accounting standard review.
@@ -125,7 +125,7 @@ Reading: V1's 18 weeks is reachable only with about six engineers and optimistic
 
 ### P7 — Cloud, Web Admin and mobile
 - **Goal:** multi-tenant cloud, remote visibility and owner mobile experience.
-- **Scope:** Fastify modular monolith, PostgreSQL with RLS (S-04 spike first), identity and device auth, sync gateway, PG queue, reports read models, backups to cloud, Web Admin, Flutter owner app (Android/iOS), notifications, security hardening, tenant export/retention, webhook signing.
+- **Scope:** full Web Admin, Flutter owner app (Android/iOS), reports read models at scale, notifications, security hardening, tenant export/retention, webhook signing (core cloud, gateway, RLS and pairing are already in P4).
 - **Dependencies:** P4 protocol; D-05/D-06/D-15 decisions; Supabase plan, region and spend approved by the owner (no project exists yet).
 - **Skills:** `supabase:supabase-postgres-best-practices` as general Postgres guidance (no Supabase service use without approval); `security-review`; `code-review`; `frontend-design`.
 - **Risks:** pooled-connection tenant leakage; mobile store review; hosting cost.
@@ -146,7 +146,7 @@ Reading: V1's 18 weeks is reachable only with about six engineers and optimistic
 | Loyalty, reminders, statements, customer groups, consent UI (export/erase) | P6 |
 | P&L, balance sheet, period locks, expenses, accountant exports, dashboard, slow/dead stock, GMROI | P6 |
 | Composition mode, GSTR export data | P6 |
-| Web Admin, mobile, cloud sync, webhooks, tenant isolation | P7 |
+| Full Web Admin, Flutter app, webhooks, tenant export | P7 |
 | E-invoice/IRN, e-way bill, GSTR-2B reconciliation, inter-store transfers, pole display, AI insights, payment links | P8 or later, only if confirmed needed |
 
 ## 6. External lead times (calendar items outside the engineering estimate)
@@ -157,7 +157,7 @@ Windows code-signing certificate (procurement and validation); accountant and CA
 
 | Lever | Effect | Cost |
 |---|---|---|
-| Pilot on one counter first, hub in second wave | Removes P4 from the first go-live (~10–22 pw) | Does not meet the multi-counter pilot; island-mode only |
+| Browser owner view only, Flutter later | Already assumed | Phone use via browser, no push notifications |
 | Capture batch/expiry only, no FEFO block at POS (O-02 lighter) | Saves part of P3 | Weaker expiry control |
 | Defer Hindi/Devanagari receipts | Saves part of P5 | Depends on U-09 |
 | Simple daily report only, no custom reports | Saves part of P3 | Less owner insight |
@@ -187,7 +187,6 @@ Generated from `PRD.md` rows; mapping reviewed manually. "PRD §" is the section
 | POS-019 | P0 | 5.1 | §8 | SCR-02, SCR-23 | P2 | I |
 | POS-020 | P0 | 5.1 | §5, §6 | SCR-23 | P2 | I/E2E |
 | POS-021 | P0 | 5.1 | §8.6 | SCR-05 | P2 | H |
-| POS-022 | P0 | 5.1 | §7.7 | SCR-05 | P4 | I/P |
 | POS-023 | P0 | 5.1 | §8.2 | SCR-05 | P2 | E2E/M |
 | POS-024 | P0 | 5.1 | §12 | SCR-05, SCR-07 | P2 | P |
 | INV-001 | P0 | 5.2 | §4.1 | SCR-10, SCR-11 | P3 | U/D |
@@ -234,7 +233,7 @@ Generated from `PRD.md` rows; mapping reviewed manually. "PRD §" is the section
 | STF-005 | P0 | 5.7 | §7.7 | SCR-03, SCR-29 | P4 | I |
 | STF-006 | P0 | 5.7 | §10 | SCR-02 | P2 | I |
 | STF-007 | P0 | 5.7 | §4.1 | SCR-30 | P3 | I |
-| SEC-001 | P0 when cloud exists | 5.7 | §4.3 | - | P7 | D/I |
+| SEC-001 | P0 (cloud is in the pilot) | 5.7 | §4.3, D-15 | - | P4 | D/I |
 | SEC-002 | P0 | 5.7 | D-13, §8.4 | SCR-33 | P1 | I/M |
 | SEC-003 | P0 before pilot | 5.7 | §8.7 | - | P5 | I/X |
 | SEC-004 | P0 | 5.7 | D-12, §8.6 | SCR-31 | P2 | I |
@@ -245,8 +244,8 @@ Generated from `PRD.md` rows; mapping reviewed manually. "PRD §" is the section
 | SYN-004 | P0 | 5.8 | §7.6 | SCR-35 | P4 | I/E2E |
 | SYN-005 | P0 | 5.8 | §13 | - | P1 | I (fault injection) |
 | SYN-006 | P0 | 5.8 | §7 | SCR-32 | P4 | E2E |
-| SYN-007 | P0 (guarantee level per O-03) | 5.8 | D-08, §7.7 | SCR-32 | P4 | I/E2E |
 | SYN-008 | P0 | 5.8 | §7.8 | SCR-32 | P4 | I |
+| SYN-010 | P0 | 5.8 | §7.4, D-15 | SCR-32, SCR-04 | P4 | I/E2E |
 | RPT-001 | P0 | 5.9 | §4 | SCR-28 | P3 | I |
 | RPT-002 | P0 | 5.9 | §3.5 | SCR-28 | P3 | I/M |
 | RPT-003 | P0 | 5.9 | §3.5 | SCR-28 | P3 | I |

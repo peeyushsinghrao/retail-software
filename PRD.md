@@ -14,6 +14,8 @@ KoshOS is a retail operating system for independent Indian supermarkets and kira
 
 ## 2. Market and pilot context
 
+**Owner answers at Gate 5 (2026-12-27):** the pilot supermarket has **one billing counter**; the owner wants the counter and **all of the owner's devices to stay in sync**; team is owner + Claude; no fixed date; cloud on Supabase. Consequence: multi-counter operation and the in-store hub move out of the pilot; cloud sync to owner devices moves into it. The product remains multi-counter for later customers.
+
 Confirmed by the master prompt: pilot is a multi-counter supermarket in Chittorgarh, Rajasthan; grocery, FMCG, packaged and loose staples; multiple counters; barcode products; weighing-scale products; thermal printers; cash drawers; stockrooms and shelves; customers on credit; several employees; daily purchases and sales. Long-term: kirana, supermarkets, general and department stores across India; multi-tenant.
 
 ### 2.1 Unknowns register (blocks or shapes decisions)
@@ -21,7 +23,7 @@ Confirmed by the master prompt: pilot is a multi-counter supermarket in Chittorg
 | ID | Unknown | Why it matters | Who answers | Blocks |
 |---|---|---|---|---|
 | U-01 | Decisions and corrections in the ChatGPT conversation; V1 files | May override anything here | Owner | All priorities |
-| U-02 | Number of counters, staff, SKUs, bills/day, peak bills/hour | Capacity targets, licence tiers, sync design | Owner / store | NFR targets, D-08 |
+| U-02 | Staff, SKUs, bills/day, peak bills/hour (counters = 1, answered at Gate 5) | Capacity targets, licence tiers, sync design | Owner / store | NFR targets, D-08 |
 | U-03 | Store network: wired LAN? Wi-Fi? how often does the internet fail? **Still open:** the Gate 5 answer was "We will setup supabase", which is a cloud choice, not the store network | Decides whether counters can see each other offline | Owner / store | D-08 |
 | U-04 | Exact models: scanners, printers (58/80 mm, interface), cash drawers, scales (protocol), pole display | Hardware drivers and test plan | Store | HW-001–008 |
 | U-05 | Barcode formats for loose/weighed goods (prefix, weight vs price embedded, check digits) | Scale workflow | Store / scale vendor | POS-005 |
@@ -96,7 +98,7 @@ All statuses `PROPOSED`. "Pilot" column: ✔ in pilot scope (P0), ○ later.
 | POS-019 | Cashier session with login, shift open with opening float | P0 | M§6.1 | I |
 | POS-020 | Shift close: denomination count, expected vs counted, variance recorded, report printed; cash paid out of the drawer is recorded with reason and counted in expected cash | P0 | M§6.1 | I/E2E |
 | POS-021 | Cash drawer opens on cash tender; "no sale" opens are logged with user | P0 | M§6.1, 6.12 | H |
-| POS-022 | Several counters trade at once in one store; count from U-02 | P0 | M§1.3 | I/P |
+| POS-022 | Several counters trade at once in one store (pilot has one counter) | P1 | M§1.3 | I/P |
 | POS-023 | No network call, blocking animation or unneeded modal in the normal checkout path | P0 | M§6.1 | E2E/M |
 | POS-024 | Five-item keyboard-only mixed-tender checkout under 12 s (target; scripted protocol in TRD) | P0 | M§6.1, A14 | P |
 | POS-025 | Touch operation of POS (large targets) | P1 | M§10.1 | M |
@@ -196,7 +198,7 @@ All statuses `PROPOSED`. "Pilot" column: ✔ in pilot scope (P0), ○ later.
 | STF-005 | Device registration, assignment, revocation | P0 | M§9 | I |
 | STF-006 | Offline PIN login with lockout and rate limiting | P0 | M§9 | I |
 | STF-007 | Profit/cost visibility is a separate permission | P0 | M§6.9 | I |
-| SEC-001 | Tenant isolation by PostgreSQL RLS; tested for reads, writes, jobs, API, exports, webhooks | P0 when cloud exists | M§9 | D/I |
+| SEC-001 | Tenant isolation by PostgreSQL RLS; tested for reads, writes, jobs, API, exports, webhooks | P0 (cloud is in the pilot) | M§9 | D/I |
 | SEC-002 | Local database encrypted at rest with a documented key and recovery plan | P0 | M§9, A08 | I/M |
 | SEC-003 | Signed installers/updates; refuse unsigned | P0 before pilot | M§9 | I/X |
 | SEC-004 | Hardware access only through authenticated local interface; no raw port exposure to LAN | P0 | M§9, A09 | I |
@@ -212,8 +214,9 @@ All statuses `PROPOSED`. "Pilot" column: ✔ in pilot scope (P0), ○ later.
 | SYN-004 | W7 last-unit scenario: both sales kept, no duplicates, variance detected, owner alerted, investigation case, authorised correction, full audit | P0 | M§8.1 | I/E2E |
 | SYN-005 | Process kill or power loss mid-sale leaves either a complete sale or none; DB recovers on restart | P0 | M§8 | I (fault injection) |
 | SYN-006 | Sync centre showing queue depth, last success, errors, conflicts | P0 | M§10.2 | E2E |
-| SYN-007 | Same-store counters stay consistent offline (mechanism per D-08) | P0 (guarantee level per O-03) | M§1.3 | I/E2E |
+| SYN-007 | Same-store counters stay consistent offline (mechanism per D-08; pilot has one counter) | P1 | M§1.3 | I/E2E |
 | SYN-008 | Clock-skew tolerance; ordering by server version and device sequence, not wall clock | P0 | M§8 | I |
+| SYN-010 | The counter and the owner's other devices (phone, browser, second PC) converge through the cloud: sales and stock flow to owner devices; owner edits (products, prices, approvals, adjustments) flow to the counter; the counter keeps trading when internet is down and catches up automatically | P0 | Gate 5 owner answer | I/E2E |
 | SYN-009 | Mobile and Web Admin sync | P1 (phases.md P7) | M§7 | I |
 
 ### 5.9 Reports and owner view
@@ -266,7 +269,7 @@ All statuses `PROPOSED`. "Pilot" column: ✔ in pilot scope (P0), ○ later.
 
 ## 7. Pilot scope (proposed)
 
-**In pilot (P0):** Windows POS for N counters; product, units, batch/expiry for flagged items; stock ledger, receiving, counts, adjustments; supplier invoices and payments; Khata; cash shifts and day close; regular-GST invoicing with credit notes; automatic double-entry postings with an accountant-signed matrix; daily reports and expiry/low-stock; roles, PIN approvals, audit; offline operation and the W7 conflict workflow; encrypted backup with a drill; hardware diagnostics for the pilot's own devices; migration and parallel-run cutover.
+**In pilot (P0):** Windows POS for **one counter**, with cloud sync to the owner's devices (a browser-based owner view first; the Flutter app later); product, units, batch/expiry for flagged items; stock ledger, receiving, counts, adjustments; supplier invoices and payments; Khata; cash shifts and day close; regular-GST invoicing with credit notes; automatic double-entry postings with an accountant-signed matrix; daily reports and expiry/low-stock; roles, PIN approvals, audit; offline operation and the W7 conflict workflow; encrypted backup with a drill; hardware diagnostics for the pilot's own devices; migration and parallel-run cutover.
 
 **After pilot (P1):** PO and three-way match, promotions, loyalty, reminders, P&L/BS, blind/cycle count, label printing, Web Admin, owner mobile app, period locks, accountant exports, licence/activation.
 
@@ -289,7 +292,7 @@ Pilot exit criteria (proposed): see §8.
 |---|---|---|
 | O-01 | Approve P0/P1/P2 and pilot scope above | As written |
 | O-02 | Batch/expiry depth for pilot: capture + FEFO + expired-sale block, or lighter | Capture + FEFO + block |
-| O-03 | Offline guarantee between counters in one store: (a) full shared view over LAN; (b) each counter independent, reconcile on reconnect | Cannot choose until U-03 answered; design (a) if wired LAN exists. **Gate 4 applied this default:** store hub with island-mode fallback (`TRD.md` D-08, §7.7) |
+| O-03 | Offline guarantee between counters in one store | **Resolved by the one-counter pilot:** hub deferred to P6; pilot syncs counter ↔ cloud ↔ owner devices (`TRD.md` D-08) |
 | O-04 | Costing policy (A04, D-03) | Actual batch cost for batch items; accountant to confirm |
 | O-05 | Pilot includes loyalty? | No (P1) |
 | O-06 | Return without invoice in pilot? | No (P1) |
