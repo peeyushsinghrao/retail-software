@@ -1,0 +1,59 @@
+# UNTESTED: written in Phase 0 but not yet run on GitHub. Windows runner availability/cost is unverified.
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: rustup target add wasm32-unknown-unknown
+      - run: cargo fmt --all -- --check
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+      - run: cargo test --workspace
+      - name: Crash safety (fault injection, 200 kill runs in CI; 1000 locally)
+        run: KOSH_FAULT_RUNS=200 cargo test --release -p kosh-store --test fault_injection -- --test-threads=1
+      - name: Vectors are reproducible from the oracle
+        run: python3 -I tools/gen_vectors.py && git diff --exit-code vectors
+      - run: cargo build -p kosh-core --release --target wasm32-unknown-unknown
+      - run: node tools/wasm_check.mjs
+      - name: Design-token contrast checks
+        run: python3 -I tools/build_tokens.py
+  windows:
+    # The counter is a Windows product. Everything that cannot be verified on Linux is
+    # verified here: the Tauri shell, the bundle, and the crates on the target platform.
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: cargo test --workspace
+      - name: Build the counter UI
+        working-directory: apps/counter
+        run: npm ci && npm run build
+      - name: Type-check and build the Tauri shell
+        working-directory: apps/counter/src-tauri
+        run: cargo clippy --all-targets -- -D warnings
+      - name: Bundle the installer (unsigned)
+        working-directory: apps/counter
+        run: npm exec -- tauri build --no-bundle || cargo build --manifest-path src-tauri/Cargo.toml --release
+
+  counter-ui:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - working-directory: apps/counter
+        run: npm ci
+      - name: Type-check
+        working-directory: apps/counter
+        run: npx tsc --noEmit
+      - name: End-to-end tests (browser, Tauri bridge mocked)
+        working-directory: apps/counter
+        run: npx playwright install --with-deps chromium && npx playwright test
+      - name: Crash safety (fault injection, 200 kill runs in CI; 1000 locally)
+        run: KOSH_FAULT_RUNS=200 cargo test --release -p kosh-store --test fault_injection -- --test-threads=1

@@ -1,0 +1,435 @@
+{
+ "cases": [
+  {
+   "expected": {
+    "journal": [
+     {
+      "account": "customer_receivable",
+      "credit": 0,
+      "debit": 52000
+     },
+     {
+      "account": "sales",
+      "credit": 49524,
+      "debit": 0
+     },
+     {
+      "account": "output_cgst",
+      "credit": 1238,
+      "debit": 0
+     },
+     {
+      "account": "output_sgst",
+      "credit": 1238,
+      "debit": 0
+     },
+     {
+      "account": "cogs",
+      "credit": 0,
+      "debit": 40000
+     },
+     {
+      "account": "inventory",
+      "credit": 40000,
+      "debit": 0
+     }
+    ],
+    "sale": {
+     "cess": 0,
+     "cgst": 1238,
+     "igst": 0,
+     "lines": [
+      {
+       "amount": 52000,
+       "cess": 0,
+       "cgst": 1238,
+       "igst": 0,
+       "sgst": 1238,
+       "taxable": 49524,
+       "total": 52000
+      }
+     ],
+     "round_off": 0,
+     "sgst": 1238,
+     "taxable": 49524,
+     "total": 52000,
+     "total_before_round": 52000
+    }
+   },
+   "input": {
+    "cogs_total": 40000,
+    "kind": "credit_sale",
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 1,
+      "rate_bps": 500,
+      "unit_price": 52000
+     }
+    ],
+    "round_mode": "none",
+    "tenders": [
+     {
+      "amount": 52000,
+      "type": "credit"
+     }
+    ]
+   },
+   "name": "credit sale"
+  },
+  {
+   "expected": {
+    "journal": [
+     {
+      "account": "cash",
+      "credit": 0,
+      "debit": 30000
+     },
+     {
+      "account": "upi_clearing",
+      "credit": 0,
+      "debit": 20000
+     },
+     {
+      "account": "card_clearing",
+      "credit": 0,
+      "debit": 10000
+     },
+     {
+      "account": "sales",
+      "credit": 56304,
+      "debit": 0
+     },
+     {
+      "account": "output_cgst",
+      "credit": 1848,
+      "debit": 0
+     },
+     {
+      "account": "output_sgst",
+      "credit": 1848,
+      "debit": 0
+     },
+     {
+      "account": "cogs",
+      "credit": 0,
+      "debit": 45000
+     },
+     {
+      "account": "inventory",
+      "credit": 45000,
+      "debit": 0
+     }
+    ],
+    "sale": {
+     "cess": 0,
+     "cgst": 1848,
+     "igst": 0,
+     "lines": [
+      {
+       "amount": 52000,
+       "cess": 0,
+       "cgst": 1238,
+       "igst": 0,
+       "sgst": 1238,
+       "taxable": 49524,
+       "total": 52000
+      },
+      {
+       "amount": 8000,
+       "cess": 0,
+       "cgst": 610,
+       "igst": 0,
+       "sgst": 610,
+       "taxable": 6780,
+       "total": 8000
+      }
+     ],
+     "round_off": 0,
+     "sgst": 1848,
+     "taxable": 56304,
+     "total": 60000,
+     "total_before_round": 60000
+    }
+   },
+   "input": {
+    "cogs_total": 45000,
+    "kind": "split_sale",
+    "lines": [
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 1,
+      "rate_bps": 500,
+      "unit_price": 52000
+     },
+     {
+      "discount": 0,
+      "factor": 1,
+      "inclusive": true,
+      "qty_base": 1,
+      "rate_bps": 1800,
+      "unit_price": 8000
+     }
+    ],
+    "round_mode": "rupee",
+    "tenders": [
+     {
+      "amount": 30000,
+      "type": "cash"
+     },
+     {
+      "amount": 20000,
+      "type": "upi"
+     },
+     {
+      "amount": 10000,
+      "type": "card"
+     }
+    ]
+   },
+   "name": "split cash + upi + card"
+  },
+  {
+   "expected": {
+    "journal": [
+     {
+      "account": "inventory",
+      "credit": 0,
+      "debit": 570000
+     },
+     {
+      "account": "input_cgst",
+      "credit": 0,
+      "debit": 14250
+     },
+     {
+      "account": "input_sgst",
+      "credit": 0,
+      "debit": 14250
+     },
+     {
+      "account": "supplier_payable",
+      "credit": 598500,
+      "debit": 0
+     }
+    ]
+   },
+   "input": {
+    "goods_value": 570000,
+    "input_cgst": 14250,
+    "input_sgst": 14250,
+    "kind": "purchase"
+   },
+   "name": "purchase with input GST"
+  },
+  {
+   "expected": {
+    "journal": [
+     {
+      "account": "supplier_payable",
+      "credit": 0,
+      "debit": 505000
+     },
+     {
+      "account": "bank",
+      "credit": 500000,
+      "debit": 0
+     },
+     {
+      "account": "discount_received",
+      "credit": 5000,
+      "debit": 0
+     }
+    ]
+   },
+   "input": {
+    "amount": 500000,
+    "discount_received": 5000,
+    "kind": "supplier_payment",
+    "via": "bank"
+   },
+   "name": "supplier payment with cash discount"
+  },
+  {
+   "expected": {
+    "journal": [
+     {
+      "account": "cash",
+      "credit": 0,
+      "debit": 25000
+     },
+     {
+      "account": "customer_receivable",
+      "credit": 25000,
+      "debit": 0
+     }
+    ]
+   },
+   "input": {
+    "amount": 25000,
+    "kind": "customer_receipt",
+    "via": "cash"
+   },
+   "name": "customer receipt"
+  },
+  {
+   "expected": {
+    "journal": [
+     {
+      "account": "sales_returns",
+      "credit": 0,
+      "debit": 13810
+     },
+     {
+      "account": "output_cgst",
+      "credit": 0,
+      "debit": 345
+     },
+     {
+      "account": "output_sgst",
+      "credit": 0,
+      "debit": 345
+     },
+     {
+      "account": "inventory",
+      "credit": 0,
+      "debit": 10000
+     },
+     {
+      "account": "cash",
+      "credit": 14500,
+      "debit": 0
+     },
+     {
+      "account": "cogs",
+      "credit": 10000,
+      "debit": 0
+     }
+    ]
+   },
+   "input": {
+    "cgst": 345,
+    "cogs": 10000,
+    "kind": "sales_return",
+    "sgst": 345,
+    "taxable": 13810
+   },
+   "name": "sales return, cash refund"
+  },
+  {
+   "expected": {
+    "journal": [
+     {
+      "account": "sales_returns",
+      "credit": 0,
+      "debit": 13810
+     },
+     {
+      "account": "output_cgst",
+      "credit": 0,
+      "debit": 345
+     },
+     {
+      "account": "output_sgst",
+      "credit": 0,
+      "debit": 345
+     },
+     {
+      "account": "inventory_loss",
+      "credit": 0,
+      "debit": 10000
+     },
+     {
+      "account": "cash",
+      "credit": 14500,
+      "debit": 0
+     },
+     {
+      "account": "cogs",
+      "credit": 10000,
+      "debit": 0
+     }
+    ]
+   },
+   "input": {
+    "cgst": 345,
+    "cogs": 10000,
+    "damaged": true,
+    "kind": "sales_return",
+    "sgst": 345,
+    "taxable": 13810
+   },
+   "name": "damaged return goes to loss"
+  },
+  {
+   "expected": {
+    "journal": [
+     {
+      "account": "inventory_loss",
+      "credit": 0,
+      "debit": 12000
+     },
+     {
+      "account": "inventory",
+      "credit": 12000,
+      "debit": 0
+     }
+    ]
+   },
+   "input": {
+    "amount": 12000,
+    "kind": "stock_loss"
+   },
+   "name": "stock write-off"
+  },
+  {
+   "expected": {
+    "journal": [
+     {
+      "account": "cash_short",
+      "credit": 0,
+      "debit": 500
+     },
+     {
+      "account": "cash",
+      "credit": 500,
+      "debit": 0
+     }
+    ]
+   },
+   "input": {
+    "counted": 215206,
+    "expected": 215706,
+    "kind": "cash_diff"
+   },
+   "name": "cash short"
+  },
+  {
+   "expected": {
+    "journal": [
+     {
+      "account": "cash",
+      "credit": 0,
+      "debit": 100
+     },
+     {
+      "account": "cash_over",
+      "credit": 100,
+      "debit": 0
+     }
+    ]
+   },
+   "input": {
+    "counted": 215806,
+    "expected": 215706,
+    "kind": "cash_diff"
+   },
+   "name": "cash over"
+  }
+ ],
+ "description": "Generated by tools/gen_vectors.py (independent oracle). Do not edit by hand."
+}

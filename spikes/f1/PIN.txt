@@ -1,0 +1,4 @@
+Odoo 19.0 (version_info 19.0.0 FINAL)
+commit 8cbf39884b28b9f362c815fbfba4ff26229cde2f (2026-12-26)
+previous reads in research.md were on 20.0 @ 5baf35cafb92 (also FINAL); re-verified against 19.0 in F-1 report
+deviation: psycopg2-binary instead of source psycopg2, python-ldap omitted (LDAP login not needed)

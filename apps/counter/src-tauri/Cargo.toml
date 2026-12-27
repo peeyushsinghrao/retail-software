@@ -1,0 +1,24 @@
+[workspace]
+
+[package]
+name = "kosh-counter"
+version = "0.0.1"
+edition = "2021"
+license = "UNLICENSED"
+publish = false
+description = "KoshOS counter: Tauri desktop shell over kosh-store, kosh-core and kosh-hw."
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+kosh-core = { path = "../../../crates/kosh-core" }
+kosh-store = { path = "../../../crates/kosh-store" }
+kosh-hw = { path = "../../../crates/kosh-hw" }
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+parking_lot = "0.12"
+
+[features]
+default = []

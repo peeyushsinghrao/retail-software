@@ -1,0 +1,6 @@
+target/
+node_modules/
+*.wasm
+design/mockups/screens/
+__pycache__/
+reference-repos/

@@ -1,0 +1,445 @@
+{
+ "cases": [
+  {
+   "expected": {
+    "applied": [
+     {
+      "amount": 15960,
+      "id": "P1"
+     }
+    ],
+    "lines": [
+     {
+      "discount": 10400,
+      "sku": "RICE"
+     },
+     {
+      "discount": 4440,
+      "sku": "OIL"
+     },
+     {
+      "discount": 1120,
+      "sku": "SALT"
+     }
+    ],
+    "skipped": [],
+    "total_discount": 15960
+   },
+   "input": {
+    "lines": [
+     {
+      "qty": 2,
+      "sku": "RICE",
+      "unit_price": 52000
+     },
+     {
+      "qty": 3,
+      "sku": "OIL",
+      "unit_price": 14800
+     },
+     {
+      "qty": 4,
+      "sku": "SALT",
+      "unit_price": 2800
+     }
+    ],
+    "promos": [
+     {
+      "bps": 1000,
+      "id": "P1",
+      "kind": "percent"
+     }
+    ]
+   },
+   "name": "10% off everything"
+  },
+  {
+   "expected": {
+    "applied": [
+     {
+      "amount": 5000,
+      "id": "P2"
+     }
+    ],
+    "lines": [
+     {
+      "discount": 5000,
+      "sku": "RICE"
+     },
+     {
+      "discount": 0,
+      "sku": "OIL"
+     },
+     {
+      "discount": 0,
+      "sku": "SALT"
+     }
+    ],
+    "skipped": [],
+    "total_discount": 5000
+   },
+   "input": {
+    "lines": [
+     {
+      "qty": 2,
+      "sku": "RICE",
+      "unit_price": 52000
+     },
+     {
+      "qty": 3,
+      "sku": "OIL",
+      "unit_price": 14800
+     },
+     {
+      "qty": 4,
+      "sku": "SALT",
+      "unit_price": 2800
+     }
+    ],
+    "promos": [
+     {
+      "bps": 1000,
+      "cap": 5000,
+      "id": "P2",
+      "kind": "percent"
+     }
+    ]
+   },
+   "name": "10% capped at 50.00"
+  },
+  {
+   "expected": {
+    "applied": [
+     {
+      "amount": 10000,
+      "id": "P3"
+     }
+    ],
+    "lines": [
+     {
+      "discount": 6516,
+      "sku": "RICE"
+     },
+     {
+      "discount": 2782,
+      "sku": "OIL"
+     },
+     {
+      "discount": 702,
+      "sku": "SALT"
+     }
+    ],
+    "skipped": [],
+    "total_discount": 10000
+   },
+   "input": {
+    "lines": [
+     {
+      "qty": 2,
+      "sku": "RICE",
+      "unit_price": 52000
+     },
+     {
+      "qty": 3,
+      "sku": "OIL",
+      "unit_price": 14800
+     },
+     {
+      "qty": 4,
+      "sku": "SALT",
+      "unit_price": 2800
+     }
+    ],
+    "promos": [
+     {
+      "amount": 10000,
+      "id": "P3",
+      "kind": "amount"
+     }
+    ]
+   },
+   "name": "100.00 off the bill"
+  },
+  {
+   "expected": {
+    "applied": [
+     {
+      "amount": 2800,
+      "id": "P4"
+     }
+    ],
+    "lines": [
+     {
+      "discount": 0,
+      "sku": "RICE"
+     },
+     {
+      "discount": 0,
+      "sku": "OIL"
+     },
+     {
+      "discount": 2800,
+      "sku": "SALT"
+     }
+    ],
+    "skipped": [],
+    "total_discount": 2800
+   },
+   "input": {
+    "lines": [
+     {
+      "qty": 2,
+      "sku": "RICE",
+      "unit_price": 52000
+     },
+     {
+      "qty": 3,
+      "sku": "OIL",
+      "unit_price": 14800
+     },
+     {
+      "qty": 4,
+      "sku": "SALT",
+      "unit_price": 2800
+     }
+    ],
+    "promos": [
+     {
+      "buy": 2,
+      "get": 1,
+      "id": "P4",
+      "kind": "bogo",
+      "sku": "SALT"
+     }
+    ]
+   },
+   "name": "buy 2 get 1 salt"
+  },
+  {
+   "expected": {
+    "applied": [
+     {
+      "amount": 7980,
+      "id": "P5"
+     },
+     {
+      "amount": 5000,
+      "id": "P6"
+     }
+    ],
+    "lines": [
+     {
+      "discount": 8458,
+      "sku": "RICE"
+     },
+     {
+      "discount": 3611,
+      "sku": "OIL"
+     },
+     {
+      "discount": 911,
+      "sku": "SALT"
+     }
+    ],
+    "skipped": [],
+    "total_discount": 12980
+   },
+   "input": {
+    "lines": [
+     {
+      "qty": 2,
+      "sku": "RICE",
+      "unit_price": 52000
+     },
+     {
+      "qty": 3,
+      "sku": "OIL",
+      "unit_price": 14800
+     },
+     {
+      "qty": 4,
+      "sku": "SALT",
+      "unit_price": 2800
+     }
+    ],
+    "promos": [
+     {
+      "bps": 500,
+      "id": "P5",
+      "kind": "percent"
+     },
+     {
+      "amount": 5000,
+      "id": "P6",
+      "kind": "amount"
+     }
+    ]
+   },
+   "name": "stacked percent then amount"
+  },
+  {
+   "expected": {
+    "applied": [
+     {
+      "amount": 11120,
+      "id": "P7"
+     }
+    ],
+    "lines": [
+     {
+      "discount": 0,
+      "sku": "RICE"
+     },
+     {
+      "discount": 8880,
+      "sku": "OIL"
+     },
+     {
+      "discount": 2240,
+      "sku": "SALT"
+     }
+    ],
+    "skipped": [],
+    "total_discount": 11120
+   },
+   "input": {
+    "lines": [
+     {
+      "qty": 2,
+      "sku": "RICE",
+      "unit_price": 52000
+     },
+     {
+      "qty": 3,
+      "sku": "OIL",
+      "unit_price": 14800
+     },
+     {
+      "qty": 4,
+      "sku": "SALT",
+      "unit_price": 2800
+     }
+    ],
+    "promos": [
+     {
+      "bps": 2000,
+      "exclude": [
+       "RICE"
+      ],
+      "id": "P7",
+      "kind": "percent"
+     }
+    ]
+   },
+   "name": "excluded sku"
+  },
+  {
+   "expected": {
+    "applied": [],
+    "lines": [
+     {
+      "discount": 0,
+      "sku": "RICE"
+     },
+     {
+      "discount": 0,
+      "sku": "OIL"
+     },
+     {
+      "discount": 0,
+      "sku": "SALT"
+     }
+    ],
+    "skipped": [
+     {
+      "id": "P8",
+      "reason": "min_amount"
+     }
+    ],
+    "total_discount": 0
+   },
+   "input": {
+    "lines": [
+     {
+      "qty": 2,
+      "sku": "RICE",
+      "unit_price": 52000
+     },
+     {
+      "qty": 3,
+      "sku": "OIL",
+      "unit_price": 14800
+     },
+     {
+      "qty": 4,
+      "sku": "SALT",
+      "unit_price": 2800
+     }
+    ],
+    "promos": [
+     {
+      "bps": 1000,
+      "id": "P8",
+      "kind": "percent",
+      "min_amount": 1000000
+     }
+    ]
+   },
+   "name": "min amount not met"
+  },
+  {
+   "expected": {
+    "applied": [
+     {
+      "amount": 159600,
+      "id": "P9"
+     }
+    ],
+    "lines": [
+     {
+      "discount": 104000,
+      "sku": "RICE"
+     },
+     {
+      "discount": 44400,
+      "sku": "OIL"
+     },
+     {
+      "discount": 11200,
+      "sku": "SALT"
+     }
+    ],
+    "skipped": [],
+    "total_discount": 159600
+   },
+   "input": {
+    "lines": [
+     {
+      "qty": 2,
+      "sku": "RICE",
+      "unit_price": 52000
+     },
+     {
+      "qty": 3,
+      "sku": "OIL",
+      "unit_price": 14800
+     },
+     {
+      "qty": 4,
+      "sku": "SALT",
+      "unit_price": 2800
+     }
+    ],
+    "promos": [
+     {
+      "amount": 9999900,
+      "id": "P9",
+      "kind": "amount"
+     }
+    ]
+   },
+   "name": "amount larger than cart"
+  }
+ ],
+ "description": "Generated by tools/gen_vectors.py (independent oracle). Do not edit by hand."
+}

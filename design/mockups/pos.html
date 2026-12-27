@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KoshOS mock-up: POS (SCR-05)</title><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="app.css">
+<script>const t=new URLSearchParams(location.search).get('theme');if(t)document.documentElement.dataset.theme=t;</script></head><body class="w1366"><header class="strip"><div class="who"><b>Sample Mart</b><span>Counter 1</span><span>Cashier: Ramesh</span><span>Shift open 3 h 12 min</span></div>
+<div class="chips"><span class="chip ok">Online, synced</span><span class="chip ok">Printer ready</span><span class="chip ok">Scale 0.000 kg stable</span><span class="chip warn">2 bills on hold</span></div></header>
+<main class="pos"><section class="tape">
+<table class="cart"><thead><tr><th>#</th><th>Item</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Discount</th><th class="num">Amount</th></tr></thead><tbody><tr><td class="n">1</td><td><div class="nm">Basmati Rice 5 kg</div><div class="hi" lang="hi">बासमती चावल</div></td>
+<td class="num">1</td><td class="num">₹ 520.00</td><td class="num dsc"></td><td class="num amt">₹ 520.00</td></tr><tr><td class="n">2</td><td><div class="nm">Sunflower Oil 1 L</div><div class="hi" lang="hi">सूरजमुखी तेल</div></td>
+<td class="num">2</td><td class="num">₹ 148.00</td><td class="num dsc">-₹ 6.00</td><td class="num amt">₹ 290.00</td></tr><tr class="sel"><td class="n">3</td><td><div class="nm">Tur Dal (loose)</div><div class="hi" lang="hi">तुअर दाल</div></td>
+<td class="num">1.250 kg</td><td class="num">₹ 142.00</td><td class="num dsc"></td><td class="num amt">₹ 177.50</td></tr><tr><td class="n">4</td><td><div class="nm">Biscuits 800 g</div><div class="hi" lang="hi">बिस्कुट</div></td>
+<td class="num">1</td><td class="num">₹ 80.00</td><td class="num dsc"></td><td class="num amt">₹ 80.00</td></tr><tr><td class="n">5</td><td><div class="nm">Butter 500 g</div><div class="hi" lang="hi">मक्खन</div></td>
+<td class="num">1</td><td class="num">₹ 285.00</td><td class="num dsc"></td><td class="num amt">₹ 285.00</td></tr><tr><td class="n">6</td><td><div class="nm">Iodised Salt 1 kg</div><div class="hi" lang="hi">नमक</div></td>
+<td class="num">2</td><td class="num">₹ 28.00</td><td class="num dsc"></td><td class="num amt">₹ 56.00</td></tr></tbody></table>
+<div class="note warn" role="status"><b>Biscuits 800 g:</b> batch B2412 expires in 6 days. FEFO batch selected.</div>
+<div class="scan"><label for="s">Scan or type item code</label><input id="s" placeholder="Scan an item" autofocus>
+<div class="last"><b>Last scanned</b> Iodised Salt 1 kg, ₹ 28.00 each</div></div></section>
+<aside class="sum"><div class="cust"><span>Customer</span><b>Walk-in</b><kbd>F2</kbd></div>
+<dl class="lines"><div><dt>Items</dt><dd>6 lines, 8 units</dd></div><div><dt>Discount</dt><dd>-₹ 6.00</dd></div>
+<div><dt>GST included</dt><dd>₹ 64.34</dd></div><div><dt>Round off</dt><dd>₹ 0.50</dd></div></dl>
+<div class="total"><span>To pay</span><b>₹ 1,409.00</b></div>
+<button class="pay"><kbd>F9</kbd> Pay</button>
+<div class="keys"><span class="keyhint"><kbd>F2</kbd>Customer</span><span class="keyhint"><kbd>F3</kbd>Find item</span><span class="keyhint"><kbd>F4</kbd>Quantity</span><span class="keyhint"><kbd>F6</kbd>Discount</span><span class="keyhint"><kbd>F7</kbd>Hold</span><span class="keyhint"><kbd>F8</kbd>Recall</span></div>
+<p class="bill">Bill C1-2627-000124</p></aside></main></body></html>

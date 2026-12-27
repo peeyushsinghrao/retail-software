@@ -1,0 +1,48 @@
+MATRIX1
+| Criterion | Weight | A ERPNext | B Odoo | C Custom | D Hybrid |
+|---|---|---|---|---|---|
+| Functional coverage | 15 | 4 | 5 | 1 | 4 |
+| Reusable code | 15 | 3 | 4 | 3 | 4 |
+| Indian retail suitability | 15 | 3 | 4 | 2 | 4 |
+| Financial maturity vs owner invariants | 15 | 2 | 3 | 3 | 3 |
+| Offline and multi-counter | 10 | 1 | 2 | 4 | 4 |
+| Hardware | 10 | 2 | 3 | 4 | 4 |
+| UX / customisation | 5 | 2 | 2 | 4 | 3 |
+| Cross-platform | 5 | 2 | 3 | 4 | 4 |
+| Licensing flexibility | 5 | 2 | 4 | 5 | 4 |
+| Long-term maintenance | 5 | 3 | 3 | 2 | 2 |
+| **Total (of 100)** | 100 | **51.0** | **70.0** | **58.0** | **74.0** |
+
+MATRIX2
+| Criterion | Weight | A ERPNext | B Odoo | C Custom | D Hybrid |
+|---|---|---|---|---|---|
+| Functional coverage | 10 | 4 | 5 | 1 | 4 |
+| Reusable code | 10 | 3 | 4 | 3 | 4 |
+| Indian retail workflows | 10 | 3 | 3 | 3 | 4 |
+| GST (rates, IGST/CGST, credit notes, returns data) | 8 | 3 | 3 | 2 | 3 |
+| Accounting and owner invariants | 12 | 2 | 3 | 3 | 3 |
+| Offline reliability | 10 | 1 | 2 | 4 | 4 |
+| Hardware support | 8 | 2 | 3 | 4 | 4 |
+| UX / customisation | 4 | 2 | 2 | 4 | 3 |
+| Cross-platform | 3 | 2 | 3 | 4 | 4 |
+| Licensing | 5 | 2 | 4 | 5 | 4 |
+| Multi-tenant architecture | 5 | 3 | 3 | 4 | 3 |
+| Integration effort (5 = least) | 5 | 4 | 4 | 3 | 2 |
+| Hosting and operations | 5 | 3 | 3 | 3 | 2 |
+| Upgrades and long-term maintenance | 5 | 3 | 3 | 2 | 2 |
+| **Total (of 100)** | 100 | **52.6** | **65.2** | **61.4** | **68.2** |
+
+SENSITIVITY
+| Weighting | A ERPNext | B Odoo | C Custom | D Hybrid | Winner |
+|---|---|---|---|---|---|
+| baseline (matrix 2 weights) | 52.6 | 65.2 | 61.4 | 68.2 | D Hybrid |
+| offline and hardware x2 | 49.0 | 62.7 | 64.2 | 70.0 | D Hybrid |
+| accounting invariants and licensing x2 | 50.8 | 65.3 | 62.9 | 67.9 | D Hybrid |
+| functional coverage, reuse and integration effort x2 | 56.5 | 69.8 | 57.9 | 69.0 | B Odoo |
+| operations (hosting, upgrades, maintenance, multi-tenant) x2 | 53.6 | 64.5 | 61.2 | 65.4 | D Hybrid |
+| equal weights | 52.9 | 64.3 | 64.3 | 65.7 | D Hybrid |
+
+IF-PROVEN CASES
+C and D offline reliability proven in a build (5, 5): [52.6, 65.2, 63.4, 70.2]
+D integration effort turns out 3 (thin ingest only): [52.6, 65.2, 61.4, 69.2]
+B offline restart fixed by a custom service worker (offline 3): [52.6, 67.2, 61.4, 68.2]

@@ -1,0 +1,314 @@
+[
+ {
+  "id": "A1",
+  "desc": "POS accepts and completes a sale with no connection; receipt shows GSTIN and CGST/SGST",
+  "status": "PASS",
+  "detail": "browser (Chromium via Playwright), network set offline: 2 sales completed, receipts printed with local numbers 266-1-000002/000003; a one-time \"Connection Lost\" notice must be dismissed"
+ },
+ {
+  "id": "A2",
+  "desc": "sales made offline are held on the device and not yet on the server",
+  "status": "PASS",
+  "detail": "server order count unchanged while offline; browser IndexedDB store point-of-sale-1-f1_d held pos.order=3 (2 sales + 1 empty draft), pos.payment=2"
+ },
+ {
+  "id": "A3",
+  "desc": "POS page can be reloaded while offline",
+  "status": "FAIL",
+  "detail": "page.reload while offline failed with net::ERR_FAILED; the POS cannot restart without the server even though service workers are registered (scopes /odoo and /pos/)"
+ },
+ {
+  "id": "A4",
+  "desc": "POS can be reopened offline after the browser process is killed (SIGKILL)",
+  "status": "FAIL",
+  "detail": "after kill -9 and relaunch of the same profile, navigation to the POS failed (net::ERR_FAILED) until the network was restored; billing cannot resume offline after a crash or restart"
+ },
+ {
+  "id": "A5",
+  "desc": "unsynchronised sales survive a SIGKILL and reach the server exactly once after reconnecting",
+  "status": "PASS",
+  "detail": "3 orders created by the test (1 online, 2 offline) all present on the server after reconnect: no loss; duplicate-UUID count 0. (Run 3 times; every run identical)"
+ },
+ {
+  "id": "A6",
+  "desc": "two real browser counters offline both selling the last unit",
+  "status": "NOT TESTED",
+  "detail": "only the API-level replay (B5) was run; two simultaneous offline browser sessions were not driven"
+ },
+ {
+  "id": "A7",
+  "desc": "browser closed normally (not killed) while offline, then reopened",
+  "status": "NOT TESTED",
+  "detail": "SIGKILL (harsher) was tested; the reopen-offline limitation in A4 applies equally"
+ },
+ {
+  "id": "A8",
+  "desc": "server saved the order but the HTTP response was lost (real network cut mid-request)",
+  "status": "NOT TESTED",
+  "detail": "simulated only at API level (B2: client resends with regenerated line and payment ids); no real mid-request network cut"
+ },
+ {
+  "id": "B1",
+  "desc": "same order UUID delivered 3 times -> one order, one picking, stock decremented once",
+  "status": "PASS",
+  "detail": "orders=1 pickings=1 payments=1 onhand 100.0->97.0"
+ },
+ {
+  "id": "B2",
+  "desc": "retry after saved-but-no-response (client regenerated line/payment ids)",
+  "status": "PASS",
+  "detail": "orders=1 payments=1 lines=1"
+ },
+ {
+  "id": "B3",
+  "desc": "retry carrying an extra payment line for an already paid order",
+  "status": "PASS",
+  "detail": "payments=1 amount_paid=28.0 total=28.0"
+ },
+ {
+  "id": "B4",
+  "desc": "sync an order stamped with an already-closed session",
+  "status": "FAIL",
+  "detail": "UserError: No open session available. Please open a new session to capture the order.  (order rejected; the sale must be re-entered or recovered manually)"
+ },
+ {
+  "id": "B5a",
+  "desc": "two counters both sell the last unit: both sales preserved",
+  "status": "PASS",
+  "detail": "orderA=Counter 1 - 000004/paid orderB=Counter 2 - 000001/paid"
+ },
+ {
+  "id": "B5b",
+  "desc": "resulting negative stock is recorded",
+  "status": "PASS",
+  "detail": "on hand 1.0 -> -1.0"
+ },
+ {
+  "id": "B5c",
+  "desc": "negative stock raises an alert / investigation case automatically",
+  "status": "FAIL",
+  "detail": "negative quants=2 (visible in Inventory > Reporting); activities/alerts created on quant=0; no case/workflow object exists in stock or POS modules"
+ },
+ {
+  "id": "B6",
+  "desc": "server rejects or corrects client-supplied totals that do not match line prices",
+  "status": "FAIL",
+  "detail": "true total 56.00; payload claimed 156.00 (line subtotal inflated by 100); Odoo stored amount_total=156.00, state=paid, no error: totals from the client are trusted"
+ },
+ {
+  "id": "C1",
+  "desc": "split payment cash + UPI + card on one order",
+  "status": "PASS",
+  "detail": "state=paid payments=[('Cash 1', 300.0), ('UPI', 200.0), ('Card', 140.4)] total=640.4"
+ },
+ {
+  "id": "C2a",
+  "desc": "discounts and mixed GST rates, tax-excluded prices: order accepted",
+  "status": "PASS",
+  "detail": "total=1571.06 tax=101.8599999999999 lines=[('Rice 5kg', 1040.0, 1092.0), ('Sunflower Oil 1L', 133.2, 139.86), ('Biscuits 800g', 240.0, 283.2), ('Salt 1kg', 56.0, 56.0)]"
+ },
+ {
+  "id": "C2b",
+  "desc": "GST-inclusive prices: Odoo totals/taxable value vs KoshOS oracle (rounding)",
+  "status": "FAIL",
+  "detail": "odoo total/taxable/tax=146920/137672/9248 oracle total/taxable/tax=146920/137673/9247 | oracle cgst=4624 sgst=4623 | odoo components(paise)={'2.5% SGST S': 2793, '2.5% CGST S': 2793, '9% SGST S': 1831, '9% CGST S': 1831, '0% Exempt': 0}"
+ },
+ {
+  "id": "C3a",
+  "desc": "inter-state sale to a Gujarat customer, invoiced, with the Inter State fiscal position: IGST applied",
+  "status": "PASS",
+  "detail": "invoice=INV/26-27/0005 fp=Inter State tax lines=['18% IGST S', '5% IGST S'] total=600.0; Odoo backend auto-detects \"Inter State\" for this partner, but the POS order only used it because the test set it; in the POS UI it applies only if listed in the counter configuration and the partner carries it (UI behaviour not exercised)"
+ },
+ {
+  "id": "C3b",
+  "desc": "intra-state sale to a Rajasthan customer, invoiced, with Within Rajasthan fiscal position: CGST+SGST",
+  "status": "PASS",
+  "detail": "invoice=INV/26-27/0006 fp=Within Rajasthan tax lines=['2.5% CGST S', '2.5% SGST S', '9% CGST S', '9% SGST S']"
+ },
+ {
+  "id": "C4a",
+  "desc": "partial return (1 of 2) of a non-invoiced order",
+  "status": "PASS",
+  "detail": "orig=Counter 1 - 000010 total=1040.0 refund=Counter 1 - 000010 REFUND total=-520.0 state=paid refunded_line_link=True picking_in=['WH/POS/00012']/['outgoing']"
+ },
+ {
+  "id": "C4b",
+  "desc": "partial return of an invoiced order creates a posted credit note",
+  "status": "PASS",
+  "detail": "invoice=INV/26-27/0003 refund_move=RINV/26-27/0001 type=out_refund state=posted total=80.0 reversed_entry=INV/26-27/0003"
+ },
+ {
+  "id": "C5a",
+  "desc": "unpaid (draft) order creates no stock/accounting and can be cancelled",
+  "status": "PASS",
+  "detail": "unpaid order state=draft pickings=0; after cancel state=cancel"
+ },
+ {
+  "id": "C5b",
+  "desc": "a paid order cannot be silently cancelled (must be refunded)",
+  "status": "PASS",
+  "detail": "cancel call returned without error; order state afterwards=paid (no-op if still paid)"
+ },
+ {
+  "id": "C6a",
+  "desc": "close session with cash 5.00 short",
+  "status": "PASS",
+  "detail": "state=closed results=({'successful': True}, {'successful': True})"
+ },
+ {
+  "id": "C6b",
+  "desc": "close second counter session with exact cash",
+  "status": "PASS",
+  "detail": "state=closed"
+ },
+ {
+  "id": "C7a",
+  "desc": "invoice number format fits 16-char limit (CGST Rule 46 per our summary of S10)",
+  "status": "PASS",
+  "detail": "invoice names (len)=[('INV/26-27/0002', 14), ('INV/26-27/0001', 14)]; pilot-review-pack assumption: <=16 chars alnum + \"-\" \"/\" (to be confirmed by CA)"
+ },
+ {
+  "id": "C7b",
+  "desc": "B2C receipt number is a GST invoice series",
+  "status": "INFO",
+  "detail": "receipts without an invoice carry the POS reference (e.g. 266-1-000002: session-based, local); account.move invoice numbers (INV/26-27/0005, 14 chars) are assigned by the server at sync and only for invoiced orders. Which one satisfies the CA is unresolved (review pack C6/C7)"
+ },
+ {
+  "id": "C8",
+  "desc": "e-invoice (IRN, QR), e-way bill generation",
+  "status": "NOT TESTED",
+  "detail": "needs Odoo IAP credits and NIC/GST-portal credentials: l10n_in_edi calls iap.account._l10n_in_connect_to_server (/iap/l10n_in_edi/1/authenticate)"
+ },
+ {
+  "id": "C9",
+  "desc": "GSTR-1/3B return reports in Community edition",
+  "status": "INFO",
+  "detail": "odoo/addons has l10n_in, l10n_in_edi, l10n_in_ewaybill*, l10n_in_pos, l10n_in_sale*, l10n_in_stock, l10n_in_purchase_stock, l10n_in_boe, l10n_in_hr_holidays: no l10n_in_reports module (return reports are not in the Community repository)"
+ },
+ {
+  "id": "D1",
+  "desc": "stock decremented when the order is synced, not at session close",
+  "status": "PASS",
+  "detail": "observed in B1: salt 100 -> 97 while the session was still open; picking state done at sync (smoke test)"
+ },
+ {
+  "id": "D2a",
+  "desc": "average cost (AVCO): weighted average updates on a second receipt and prices the sale",
+  "status": "PASS",
+  "detail": "on hand 98.0 @ 110.0, then +100 @ 130: expected avg 120.1010, Odoo 120.1010; 10 units sold value=1201.01"
+ },
+ {
+  "id": "D3",
+  "desc": "backdated purchase (FIFO): effect on earlier sale valuation and on already-posted accounting",
+  "status": "INFO",
+  "detail": "rice move values changed for 0 earlier moves: {} | ledger journals (count, debit total) before={'CSH1': (2, 2162.06), 'CSH2': (1, 118.0), 'POSS': (6, 5905.46), 'INV': (4, 2540.0), 'BILL': (0, 0), 'BNK1': (2, 340.4), 'MISC': (0, 0), 'CABA': (0, 0), 'EXCH': (0, 0), 'STJ': (6, 72070.0)} after={'CSH1': (2, 2162.06), 'CSH2': (1, 118.0), 'POSS': (6, 5905.46), 'INV': (4, 2540.0), 'BILL': (0, 0), 'BNK1': (2, 340.4), 'MISC': (0, 0), 'CABA': (0, 0), 'EXCH': (0, 0), 'STJ': (7, 87070.0)} | session move before={'name': 'POSS/26-27/12/0001', 'cogs_line': [1780.0], 'total_debit': 4277.46, 'write_date': '2026-12-27 05:51:25.031770'} after={'name': 'POSS/26-27/12/0001', 'cogs_line': [1780.0], 'total_debit': 4277.46, 'write_date': '2026-12-27 05:51:25.031770'}"
+ },
+ {
+  "id": "D3m",
+  "desc": "minimal backdating scenario (10@100 bought, 5 sold, then 10@80 dated before the first receipt)",
+  "status": "INFO",
+  "detail": "sale move value frozen at 500 and ledger COGS stays 500; remaining stock valuation 1400 vs inventory ledger 1300: gap 100 with no correcting entry (spikes/f1/tests/53_backdate_min.py)"
+ },
+ {
+  "id": "D4",
+  "desc": "damaged stock written off via scrap: stock and value reduced",
+  "status": "PASS",
+  "detail": "scrap state=done move value=[120.0] new account moves=1 linked=[('STJ/26-27/12/0008', 'STJ')]"
+ },
+ {
+  "id": "D5",
+  "desc": "customer return re-enters stock at the original sale cost",
+  "status": "PASS",
+  "detail": "return move WH/POS/00012 value=400.0 (original sale cost 400.0/unit)"
+ },
+ {
+  "id": "D6a",
+  "desc": "ledger Inventories balance equals stock valuation (no double or missing postings)",
+  "status": "FAIL",
+  "detail": "ledger=81368.99 valuation=82338.99 diff=-970.0"
+ },
+ {
+  "id": "D6b",
+  "desc": "ledger COGS equals net value of goods delivered to customers",
+  "status": "PASS",
+  "detail": "ledger=5581.01 stock-move value=5581.01 diff=0.0"
+ },
+ {
+  "id": "D6c",
+  "desc": "backdated receipt: ledger and stock valuation stay equal",
+  "status": "FAIL",
+  "detail": "rice scenario: valuation 900 above ledger (9 units sold at frozen 400 would have come from the backdated 300 lot); same mechanism as D3m"
+ },
+ {
+  "id": "D6d",
+  "desc": "negative stock is valued consistently in ledger and valuation report",
+  "status": "FAIL",
+  "detail": "\"last unit\" item: stock -1; ledger nets -70 (in 70, out 140) while the stock valuation report shows 0; reporting artefact, not a posting error"
+ },
+ {
+  "id": "D7a",
+  "desc": "FEFO: stock picking reserves the earliest-expiring lot first, expired lot not offered",
+  "status": "PASS",
+  "detail": "reserved lot=['LOT-SOON'] (lots: late +20d, soon +3d, expired -2d); removal strategy=First Expiry First Out (FEFO)"
+ },
+ {
+  "id": "D7b",
+  "desc": "POS refuses or warns when selling an expired lot",
+  "status": "NOT TESTED",
+  "detail": "requires driving the POS lot-selection UI with lot-tracked products; not exercised in F-1"
+ },
+ {
+  "id": "D8",
+  "desc": "stock valuation entries and POS session-close COGS do not double count (Customers location carries a valuation account)",
+  "status": "FAIL",
+  "detail": "variant A (database f1_c): ledger COGS 11,162.02 = exactly 2 x 5,581.01 (value of goods delivered): COGS posted once per delivery and again at session close. Variant B (Customers location unvalued): ledger COGS 5,581.01, exact"
+ },
+ {
+  "id": "D9",
+  "desc": "stock accounting works with the India chart without extra setup",
+  "status": "FAIL",
+  "detail": "no stock entries until (1) valuation accounts were set on Vendors/Inventory-adjustment locations and (2) the company stock journal was set; categories needed valuation, stock-journal and price-difference accounts; payment methods needed an outstanding-receipts account (SETUP1/2)"
+ },
+ {
+  "id": "E1",
+  "desc": "multi-store / multi-company flows, per-tenant isolation, upgrade path",
+  "status": "NOT TESTED",
+  "detail": "analysed only (TRD 18); no second company or upgrade was exercised"
+ },
+ {
+  "id": "H1",
+  "desc": "posted POS session accounting entry cannot be altered (hash mode off, default)",
+  "status": "FAIL",
+  "detail": "POS session move POSS/26-27/12/0001: reset-to-draft, edited a line and re-posted WITHOUT error"
+ },
+ {
+  "id": "H2",
+  "desc": "posted customer invoice cannot be altered (hash mode off, default)",
+  "status": "FAIL",
+  "detail": "customer invoice INV/26-27/0003: reset-to-draft, edited a line and re-posted WITHOUT error"
+ },
+ {
+  "id": "H3",
+  "desc": "hash-protected posted invoice cannot be reset to draft",
+  "status": "PASS",
+  "detail": "UserError: You cannot reset to draft a locked journal entry."
+ },
+ {
+  "id": "H4",
+  "desc": "a paid POS order line cannot be edited after its session is closed",
+  "status": "FAIL",
+  "detail": "order Counter 1 - 000018 state=done session=closed: price_unit 28.0 -> 29.0; amount_total=56.0"
+ },
+ {
+  "id": "H5",
+  "desc": "value of a completed stock move cannot be changed through the manual-value field",
+  "status": "PASS",
+  "detail": "WH/POS/00001: value 60.0 -> 60.0; account moves created=0; only the value_manual field was tried (no effect for this move); other routes (revaluation wizard, direct write) not tested"
+ },
+ {
+  "id": "H6",
+  "desc": "hash chain detects direct database tampering (integrity check)",
+  "status": "NOT TESTED",
+  "detail": "Odoo exposes an integrity report in the UI; not exercised in F-1"
+ }
+]

@@ -1,0 +1,76 @@
+# A. ERP / POS / Indian retail
+https://github.com/frappe/erpnext
+https://github.com/odoo/odoo
+https://github.com/opensourcepos/opensourcepos
+https://github.com/apache/ofbiz-framework
+https://github.com/ucraft-com/POS-Awesome
+https://github.com/Musab1khan/KLiK_PoS
+https://github.com/U-Gaurav187/DukaanSaathi
+https://github.com/pandutpuu/kiranatrack
+https://github.com/Akshit1018/S.RetailBuddy
+# B. Loyalty
+https://github.com/apoorvanand/OpenLoyalty
+https://github.com/jvillatox/loyaltyos
+https://github.com/binkowskidawid/pointflow
+https://github.com/squeakycheese75/open-incentives
+https://github.com/offerkit/offerkit
+# C. Offline / sync
+https://github.com/automerge/automerge
+https://github.com/yjs/yjs
+https://github.com/apache/pouchdb
+https://github.com/neondatabase/electric
+# D. Barcode / serial
+https://github.com/serialport/node-serialport
+https://github.com/serialport/serialport-rs
+https://github.com/metafloor/bwip-js
+https://github.com/zxing-js/library
+https://github.com/zxing/zxing
+https://github.com/zxing-cpp/zxing-cpp
+# E. OCR
+https://github.com/tesseract-ocr/tesseract
+https://github.com/docling-project/docling
+https://github.com/PaddlePaddle/PaddleOCR
+# F. Tables / charts / BI
+https://github.com/TanStack/table
+https://github.com/recharts/recharts
+https://github.com/metabase/metabase
+https://github.com/apache/superset
+# G. Design
+https://github.com/lucide-icons/lucide
+https://github.com/motiondivision/motion
+https://github.com/tailwindlabs/tailwindcss
+# H. Testing / infra
+https://github.com/microsoft/playwright
+https://github.com/valkey-io/valkey
+https://github.com/flutter/flutter
+https://github.com/tauri-apps/tauri
+https://github.com/colinhacks/zod
+# I. GST / India
+https://github.com/frappe/erpnext_gst_compliance
+https://github.com/OCA/l10n-india
+# J. myBillBook reference
+https://github.com/suryaprakash-sp/mybillbook_scrape
+# Additional (owner-authorised)
+https://github.com/inventree/InvenTree
+https://github.com/openboxes/openboxes
+https://github.com/OCA/stock-logistics-warehouse
+https://github.com/OCA/stock-logistics-barcode
+https://github.com/OCA/stock-logistics-interfaces
+https://github.com/OCA/stock-logistics-orderpoint
+https://github.com/powersync-ja/powersync-service
+https://github.com/powersync-ja/powersync.dart
+https://github.com/powersync-ja/powersync-js
+https://github.com/powersync-community/powersync-pos-demo
+https://github.com/saleor/saleor
+https://github.com/saleor/saleor-dashboard
+https://github.com/shadcn-ui/ui
+https://github.com/radix-ui/primitives
+https://github.com/fastify/fastify
+https://github.com/drizzle-team/drizzle-orm
+https://github.com/python-escpos/python-escpos
+# Discovered via GitHub search (2026-12-27), added for demonstrable relevance
+https://github.com/resilient-tech/india-compliance
+https://github.com/fabienbellanger/escpos-rs
+https://github.com/luis3132/tauri-plugin-thermal-printer
+https://github.com/Garletz/escpos-virtual-printer-emulator
+https://github.com/FreeOpenSourcePOS/FloCafe
