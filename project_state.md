@@ -1,6 +1,6 @@
 # KoshOS — project_state.md
 
-Last updated: 2026-12-27 (UTC). Owner instruction: "Proceed with Gate 1 and 2 from the master prompt alone." Current position: **Gates 1 and 2 first pass done (limited); Gate 0 still incomplete.**
+Last updated: 2026-12-27 (UTC). Owner instructions: "Proceed with Gate 1 and 2 from the master prompt alone", then "Proceed to Gate 3 with the unknowns listed". Current position: **Gates 1–3 first pass done (limited); Gate 0 still incomplete.**
 
 ## 1. Gate status
 | Gate | Status |
@@ -8,7 +8,8 @@ Last updated: 2026-12-27 (UTC). Owner instruction: "Proceed with Gate 1 and 2 fr
 | 0 Context recovery | Partial. Shared conversation NOT read. Six prior docs and evidence bundles NOT available. |
 | 1 Audit | First pass in `audit.md`, **covering only what the master prompt says about V1**. Re-run when V1 files arrive. |
 | 2 Research | First pass in `research.md`. Direct reads: Vyapar, GoFrugal, myBillBook pages and the PIB GST document. Marg not opened (TLS failure). Official GST pages mostly via search summaries. 23 repositories inspected at metadata/README level only. Not exhaustive. |
-| 3–5 | Not started. |
+| 3 Product definition | Draft `PRD.md` v0.1: personas, 11 workflows, ~130 requirements with P0/P1/P2, pilot scope, 16 unknowns (U-01–U-16), 7 owner decisions (O-01–O-07). Proposed, not approved. |
+| 4–5 | Not started. `TRD.md`, `design.md`, `phases.md`, `implementation_plan.md` do not exist yet. |
 | 6 Owner approval | Not requested. No production code written. |
 
 ## 2. Source-access log (what was actually attempted)
@@ -51,6 +52,7 @@ Playwright (runtime) is available. Connector tools for Gmail, Google Drive, Supa
 23 repositories inspected at the level stated in `research.md` §4 (tags, last commit, LICENSE, README head, file list). No source code was reviewed or run. No skill or tool from them was installed. The one skill-list correction: `open-gsd/gsd-core` is the live upstream; `gsd-build/get-shit-done` is an archived redirect (verified in its README).
 
 ## 7. Decisions awaiting the owner
+- Gate 3 answers: unknowns U-01–U-16 and decisions O-01–O-07 in `PRD.md` §2.1 and §9. The assumed defaults are listed there.
 - Still outstanding: the conversation export and V1 files (section 3). Gate 1 and Gate 2 results are provisional until they arrive.
 - Whether to proceed to Gate 3 (product definition) on the same basis, or first obtain the pilot-store facts (hardware models, GST registration type, languages, current software, team size).
 - Decisions D-01 to D-07 in `audit.md` §2 need discussion before Gate 4; D-03 and D-04 need an accountant/CA.

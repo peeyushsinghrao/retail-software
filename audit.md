@@ -49,6 +49,7 @@ Status of every recommendation: `PROPOSED` unless stated. Nothing here is an app
 | D-05 | PostgreSQL major version | Current vs older | Choose after support-window check |
 | D-06 | ORM | Drizzle (pre-1.0 stable) vs SQL-first migrations + query builder | Spike with RLS test |
 | D-07 | Desktop E2E strategy | Playwright on the web layer plus Windows-specific driver tests | Validate on Windows |
+| D-08 | How counters in one store stay consistent when the internet is down (PRD O-03, SYN-007) | (a) one counter or a store PC acts as a local hub over the LAN; (b) peer-to-peer between counters; (c) each counter fully independent, reconcile via cloud later | Depends on U-03 (store network). (a) gives the strongest guarantee; needs a hub-failure story. Decide at Gate 4 |
 
 ## 3. What this audit could not check
 
